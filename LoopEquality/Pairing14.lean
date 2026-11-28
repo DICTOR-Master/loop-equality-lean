@@ -147,4 +147,59 @@ theorem count_sym {τ : ℤ → ZMod 3} {k : ℤ} {c : ℤ × ℤ} (hc : GoodCen
     rw [gP_gP, gM_gM, card_gP] at hm
     exact ⟨pairMap k c G, ⟨hm, hCond _ _ _ hG' hC⟩, pairMap_pairMap hc hG'⟩
 
+/-! ## The two conditions the pairing map keeps -/
+
+theorem htA_upA_self (k : ℤ) (p : ℤ × ℤ) : htA (p + p) (upA k p) = upA k p := by
+  unfold htA upA; simp
+
+/-- `v` is a crossing point: the half-turn about it keeps it in the linkage. -/
+theorem cond_end {τ : ℤ → ZMod 3} {k : ℤ} {p0 : ℤ × ℤ} (Q : Finset (ℤ × ℤ)) (N : Finset ((ℤ × ℤ) × (ℤ × ℤ)))
+    (F : Finset (Sym2 Atom)) (_hF : F ∈ FarSet τ k Q N Q.card) (hC : ∃ e ∈ F, upA k p0 ∈ e) :
+    ∃ e ∈ pairMap k (p0 + p0) F, upA k p0 ∈ e := by
+  obtain ⟨e, he, hpe⟩ := hC
+  refine ⟨Sym2.map (swapAt k (F.image (htS (p0 + p0)))) (htS (p0 + p0) e),
+    swapF_mem.mpr ⟨_, Finset.mem_image_of_mem _ he, rfl⟩, ?_⟩
+  rw [← swapAt_upA k (F.image (htS (p0 + p0))) p0]
+  refine Sym2.mem_map.mpr ⟨upA k p0, ?_, rfl⟩
+  rw [← htA_upA_self k p0]
+  exact Sym2.mem_map.mpr ⟨upA k p0, hpe, rfl⟩
+
+/-- `v` is the middle `(k + 1, m0, 0)` of the arc `p, q`: the half-turn about the arc's midpoint keeps that arc's
+middle at `v`. -/
+theorem cond_mid {τ : ℤ → ZMod 3} {k : ℤ} {p q m0 : ℤ × ℤ} (hc : GoodCentre τ k (p + q)) (hpq : p ≠ q)
+    (Q : Finset (ℤ × ℤ)) (N : Finset ((ℤ × ℤ) × (ℤ × ℤ))) (F : Finset (Sym2 Atom)) (hF : F ∈ FarSet τ k Q N Q.card)
+    (hC : s(upA k p, ((k + 1, m0, 0) : Atom)) ∈ F ∧ s(upA k q, ((k + 1, m0, 0) : Atom)) ∈ F) :
+    s(upA k p, ((k + 1, m0, 0) : Atom)) ∈ pairMap k (p + q) F ∧ s(upA k q, ((k + 1, m0, 0) : Atom)) ∈ pairMap k (p + q) F := by
+  set c := p + q
+  have h1 := farSet_htS hc hF
+  have hG : MinF (flipAt τ k) k (gP c Q) (F.image (htS c)) := ⟨h1.1, by rw [h1.2.1, card_gP]⟩
+  have hpQ : p ∈ Q := by
+    have hm := (minF_edge ⟨hF.1, hF.2.1⟩ hC.1)
+    obtain ⟨p', hp', m', he, -⟩ := hm
+    rcases Sym2.eq_iff.mp he with ⟨h, -⟩ | ⟨h, -⟩
+    · rw [upA_inj h]; exact hp'
+    · exact absurd h upA_ne_mid
+  have hqQ : q ∈ Q := by
+    obtain ⟨q', hq', m', he, -⟩ := minF_edge ⟨hF.1, hF.2.1⟩ hC.2
+    rcases Sym2.eq_iff.mp he with ⟨h, -⟩ | ⟨h, -⟩
+    · rw [upA_inj h]; exact hq'
+    · exact absurd h upA_ne_mid
+  -- the two edges after the half-turn: q and p at the middle c - m0
+  have eq1 : htS c s(upA k p, ((k + 1, m0, 0) : Atom)) = s(upA k q, ((k + 1, c - m0, 0) : Atom)) := by
+    rw [htS_mk]; show s(upA k (c - p), _) = _; congr 2; show p + q - p = q; abel
+  have eq2 : htS c s(upA k q, ((k + 1, m0, 0) : Atom)) = s(upA k p, ((k + 1, c - m0, 0) : Atom)) := by
+    rw [htS_mk]; show s(upA k (c - q), _) = _; congr 2; show p + q - q = p; abel
+  have hq' : s(upA k q, ((k + 1, c - m0, 0) : Atom)) ∈ F.image (htS c) := Finset.mem_image.mpr ⟨_, hC.1, eq1⟩
+  have hp' : s(upA k p, ((k + 1, c - m0, 0) : Atom)) ∈ F.image (htS c) := Finset.mem_image.mpr ⟨_, hC.2, eq2⟩
+  have hqg : q ∈ gP c Q := mem_gP.mpr (by show p + q - q ∈ Q; rw [add_sub_cancel_right]; exact hpQ)
+  have hpg : p ∈ gP c Q := mem_gP.mpr (by show p + q - p ∈ Q; rw [add_sub_cancel_left]; exact hqQ)
+  have hd := mid_deg hG hqg hpg (fun h => hpq h.symm) hq' hp'
+  have hm : q + p - (c - m0) = m0 := by show q + p - (p + q - m0) = m0; abel
+  rw [hm] at hd
+  have a1 : s(upA k q, ((k + 1, m0, 0) : Atom)) ∈ (swapF k (F.image (htS c))).filter (fun e => ((k + 1, m0, 0) : Atom) ∈ e) := by
+    rw [hd]; simp
+  have a2 : s(upA k p, ((k + 1, m0, 0) : Atom)) ∈ (swapF k (F.image (htS c))).filter (fun e => ((k + 1, m0, 0) : Atom) ∈ e) := by
+    rw [hd]; simp
+  exact ⟨(Finset.mem_filter.mp a2).1, (Finset.mem_filter.mp a1).1⟩
+
 end LoopEqualityProof
