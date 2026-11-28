@@ -138,4 +138,127 @@ theorem path_linkage : ∀ (t : List Atom) (a b : Atom), (a :: b :: t).Nodup →
     · rw [pathEdges_cons2]
       exact Relation.ReflTransGen.head ⟨Finset.mem_insert_self _ _, hab⟩ (conn_mono (Finset.subset_insert _ _) hconn)
 
+/-! ## Every arc is a simple path -/
+
+/-- In a linkage on two ends, the ends are joined. -/
+theorem conn_two_ends {F : Finset (Sym2 Atom)} {x y : Atom} (hF : IsLinkageOn F {x, y}) (hxy : x ≠ y) :
+    Conn F x y := by
+  have hle : ∀ w, degS F w ≤ 2 := by
+    intro w
+    by_cases hw : w ∈ ({x, y} : Finset Atom)
+    · rw [hF.1 w hw]; omega
+    · rcases hF.2.1 w hw with h | h <;> omega
+  obtain ⟨z, hzx, hz1, hc⟩ := partner_exists F hF.2.2.2 hle (hF.1 x (by simp))
+  by_cases hz : z ∈ ({x, y} : Finset Atom)
+  · rcases Finset.mem_insert.mp hz with rfl | hz
+    · exact absurd rfl hzx
+    · rwa [Finset.mem_singleton.mp hz] at hc
+  · rcases hF.2.1 z hz with h | h <;> omega
+
+theorem mem_path_deg : ∀ {l : List Atom}, 2 ≤ l.length → ∀ {w : Atom}, w ∈ l → 0 < degS (pathEdges l) w
+  | a :: b :: t, _, w, hw => by
+    rw [pathEdges_cons2]
+    rcases List.mem_cons.mp hw with rfl | hw
+    · exact degS_pos_of' (Finset.mem_insert_self _ _) (Sym2.mem_mk_left _ _)
+    · rcases List.mem_cons.mp hw with rfl | hw
+      · exact degS_pos_of' (Finset.mem_insert_self _ _) (Sym2.mem_mk_right _ _)
+      · cases t with
+        | nil => simp at hw
+        | cons c t' =>
+          have := mem_path_deg (l := b :: c :: t') (by simp) (List.mem_cons_of_mem _ hw)
+          exact lt_of_lt_of_le this (degS_mono (Finset.subset_insert _ _) _)
+
+/-- **Every arc is a simple path.** A linkage on two distinct ends `x, y` is the edge set of a simple path from `x`
+to `y`. -/
+theorem arc_to_path : ∀ (n : ℕ) (F : Finset (Sym2 Atom)) (x y : Atom), F.card = n → IsLinkageOn F {x, y} → x ≠ y →
+    ∃ l : List Atom, l.head? = some x ∧ l.getLast? = some y ∧ l.Nodup ∧ 2 ≤ l.length ∧ pathEdges l = F := by
+  intro n
+  induction n using Nat.strong_induction_on with
+  | _ n ih =>
+  intro F x y hn hF hxy
+  have hx1 : degS F x = 1 := hF.1 x (by simp)
+  obtain ⟨e, he⟩ := Finset.card_eq_one.mp hx1
+  have hmem : e ∈ F.filter (fun f => x ∈ f) := by rw [he]; exact Finset.mem_singleton_self e
+  have heF : e ∈ F := (Finset.mem_filter.mp hmem).1
+  have hxe : x ∈ e := (Finset.mem_filter.mp hmem).2
+  obtain ⟨b, rfl⟩ : ∃ b, e = s(x, b) := by
+    induction e using Sym2.ind with
+    | _ u w => rcases Sym2.mem_iff.mp hxe with rfl | rfl
+               · exact ⟨w, rfl⟩
+               · exact ⟨u, Sym2.eq_swap⟩
+  have hbx : b ≠ x := fun h => hF.2.2.2 _ heF (by rw [h]; exact Sym2.mk_isDiag_iff.mpr rfl)
+  set F' := F.erase s(x, b)
+  have hdeg : ∀ w, degS F' w + (if w ∈ s(x, b) then 1 else 0) = degS F w := degS_erase F heF
+  have hF'x : degS F' x = 0 := by have := hdeg x; rw [if_pos (Sym2.mem_mk_left _ _), hx1] at this; omega
+  have hins : insert s(x, b) F' = F := Finset.insert_erase heF
+  have hcard' : F'.card + 1 = n := by rw [← hn]; exact Finset.card_erase_add_one heF
+  by_cases hby : b = y
+  · subst hby
+    -- the rest is closed, hence empty
+    have hcl : Closed F' := by
+      intro w
+      have := hdeg w
+      by_cases hw : w ∈ ({x, b} : Finset Atom)
+      · rcases Finset.mem_insert.mp hw with rfl | hw
+        · rw [hF'x]; exact Even.zero
+        · rw [Finset.mem_singleton.mp hw] at this ⊢
+          rw [if_pos (Sym2.mem_mk_right _ _), hF.1 b (by simp)] at this
+          have : degS F' b = 0 := by omega
+          rw [this]; exact Even.zero
+      · rw [if_neg (by intro hm; rcases Sym2.mem_iff.mp hm with rfl | rfl <;> simp at hw), add_zero] at this
+        rw [this]
+        rcases hF.2.1 w hw with h | h <;> rw [h]
+        · exact Even.zero
+        · exact even_two
+    have hempty : F' = ∅ := by
+      by_contra hne
+      exact hF.2.2.1 F' (Finset.erase_subset _ _) (Finset.nonempty_iff_ne_empty.mpr hne) hcl
+    refine ⟨[x, b], rfl, rfl, by simp [hbx.symm], by simp, ?_⟩
+    rw [← hins, hempty]; simp [pathEdges]
+  · -- the rest is an arc from b to y
+    have hb1 : degS F' b = 1 := by
+      have := hdeg b
+      rw [if_pos (Sym2.mem_mk_right _ _)] at this
+      have hbn : b ∉ ({x, y} : Finset Atom) := by simp [hbx, hby]
+      rcases hF.2.1 b hbn with h | h
+      · omega
+      · omega
+    have hF' : IsLinkageOn F' {b, y} := by
+      refine ⟨?_, ?_, ?_, ?_⟩
+      · intro w hw
+        rcases Finset.mem_insert.mp hw with rfl | hw
+        · exact hb1
+        · rw [Finset.mem_singleton.mp hw]
+          have := hdeg y
+          have hyn : y ∉ s(x, b) := by
+            intro hm; rcases Sym2.mem_iff.mp hm with h | h
+            · exact hxy h.symm
+            · exact hby h.symm
+          rw [if_neg hyn, add_zero, hF.1 y (by simp)] at this
+          exact this
+      · intro w hw
+        have := hdeg w
+        by_cases hwx : w = x
+        · subst hwx; left; exact hF'x
+        · have hwn : w ∉ s(x, b) := by
+            intro hm; rcases Sym2.mem_iff.mp hm with h | h
+            · exact hwx h
+            · exact hw (by simp [h])
+          rw [if_neg hwn, add_zero] at this
+          rw [this]; exact hF.2.1 w (by simp at hw ⊢; tauto)
+      · intro G hG hne hcl; exact hF.2.2.1 G (hG.trans (Finset.erase_subset _ _)) hne hcl
+      · intro e he; exact hF.2.2.2 e (Finset.mem_of_mem_erase he)
+    obtain ⟨l, hh, hl, hnd, hlen, hE⟩ := ih F'.card (by omega) F' b y rfl hF' hby
+    have hxl : x ∉ l := by
+      intro hm
+      have := mem_path_deg hlen hm
+      rw [hE, hF'x] at this; omega
+    obtain ⟨t, rfl⟩ : ∃ t, l = b :: t := by
+      cases l with
+      | nil => simp at hh
+      | cons c t => simp at hh; exact ⟨t, by rw [hh]⟩
+    refine ⟨x :: b :: t, rfl, ?_, List.nodup_cons.mpr ⟨hxl, hnd⟩, by simp, ?_⟩
+    · rw [List.getLast?_cons_cons]; exact hl
+    · rw [pathEdges_cons2, hE, hins]
+
 end LoopEqualityProof
