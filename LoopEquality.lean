@@ -45,3 +45,4 @@ public import LoopEquality.ArcCounts
 public import LoopEquality.Weighted
 public import LoopEquality.ShapeVal
 public import LoopEquality.ArcLen
+public import LoopEquality.Height
