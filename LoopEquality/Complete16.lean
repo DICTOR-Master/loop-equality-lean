@@ -124,4 +124,128 @@ theorem meet_in_cand {τ : ℤ → ZMod 3} {k : ℤ} {a b e f b₀ : ℤ × ℤ}
     simp only [Finset.image_insert, Finset.image_singleton]
     rw [show b + t = b₀ by simp [t]]
 
+/-! ## Completeness -/
+
+section
+open Classical
+
+theorem goodVec_eq_sc {d : ℤ × ℤ} (h : GoodVec d) : d = sc (d.1 / 3, d.2 / 3) := by
+  have h1 := (ZMod.intCast_zmod_eq_zero_iff_dvd d.1 3).mp h.1
+  have h2 := (ZMod.intCast_zmod_eq_zero_iff_dvd d.2 3).mp h.2
+  unfold sc; ext <;> simp <;> omega
+
+theorem nrm_good {d : ℤ × ℤ} (h : GoodVec d) {P : Finset (ℤ × ℤ)} (hP : P.Nonempty) : nrm (trP d P) = nrm P := by
+  rw [goodVec_eq_sc h]; exact nrm_trP hP _
+
+theorem goodVec_of_res {σ : ℤ → ZMod 3} {k : ℤ} {x y : ℤ × ℤ} (hx : (x.1 : ZMod 3) = σ k ∧ (x.2 : ZMod 3) = σ k)
+    (hy : (y.1 : ZMod 3) = σ k ∧ (y.2 : ZMod 3) = σ k) : GoodVec (x - y) := by
+  unfold GoodVec; simp [hx.1, hx.2, hy.1, hy.2]
+
+theorem mod3_of_res {σ : ℤ → ZMod 3} {k : ℤ} {x y : ℤ × ℤ} (hx : (x.1 : ZMod 3) = σ k ∧ (x.2 : ZMod 3) = σ k)
+    (hy : (y.1 : ZMod 3) = σ k ∧ (y.2 : ZMod 3) = σ k) : (x - y).1 % 3 = 0 ∧ (x - y).2 % 3 = 0 := by
+  have h := goodVec_of_res hx hy
+  have h1 := (ZMod.intCast_zmod_eq_zero_iff_dvd (x - y).1 3).mp h.1
+  have h2 := (ZMod.intCast_zmod_eq_zero_iff_dvd (x - y).2 3).mp h.2
+  exact ⟨by omega, by omega⟩
+
+/-- From a non-zero far asymmetry at a labelled four-point set to the class being in `Z`. -/
+theorem class_in_Z {σ : ℤ → ZMod 3} {k : ℤ} {c : ℤ × ℤ} (hc : GoodCentre σ k c) {b₀ : ℤ × ℤ}
+    (hb₀ : (b₀.1 : ZMod 3) = σ k ∧ (b₀.2 : ZMod 3) = σ k) {Z : Finset (Finset (ℤ × ℤ))}
+    (hcheck : ∀ q ∈ candQuads σ k b₀, nrm (toSet q) ∈ Z ∧ nrm (gP c (toSet q)) ∈ Z)
+    {x y z t : ℤ × ℤ} (hD : Dist4 x y z t)
+    (hV : ∀ p ∈ ({x, y, z, t} : Finset (ℤ × ℤ)), (p.1 : ZMod 3) = σ k ∧ (p.2 : ZMod 3) = σ k)
+    (hA : Af σ k c {x, y, z, t} (pr2 x y ∪ pr2 z t) 6 ≠ 0) : nrm {x, y, z, t} ∈ Z := by
+  obtain ⟨hxy, hxz, hxt, hyz, hyt, hzt⟩ := hD
+  have hdis : ∀ p ∈ ({x, y} : Finset (ℤ × ℤ)), ∀ q ∈ ({z, t} : Finset (ℤ × ℤ)), p ≠ q := by
+    intro p hp q hq; simp only [Finset.mem_insert, Finset.mem_singleton] at hp hq
+    rcases hp with rfl | rfl <;> rcases hq with rfl | rfl <;> assumption
+  rw [Af_four_enum hc hV hdis hxy hzt] at hA
+  have hne : ({x, y, z, t} : Finset (ℤ × ℤ)).Nonempty := ⟨x, by simp⟩
+  -- residues of the points and of their half-turns
+  have gc : ∀ p ∈ ({x, y, z, t} : Finset (ℤ × ℤ)), ((c - p).1 : ZMod 3) = σ k ∧ ((c - p).2 : ZMod 3) = σ k := by
+    intro p hp; obtain ⟨h1, h2⟩ := hV p hp; unfold GoodCentre at hc
+    simp only [Prod.fst_sub, Prod.snd_sub, Int.cast_sub, hc.1, hc.2, h1, h2]; constructor <;> ring
+  -- a non-zero meeting count gives a meeting pair
+  have pick : ∀ {a b e f : ℤ × ℤ}, a ≠ b → e ≠ f → meetCountL σ k a b e f 6 ≠ 0 →
+      ∃ i, (i = 2 ∨ i = 4) ∧ ∃ l₁ ∈ arcList σ k a b i, ∃ l₂ ∈ arcList σ k e f (6 - i), disjB l₁ l₂ = false := by
+    intro a b e f hab hef h
+    rw [meetCountL_eq hab hef] at h
+    unfold meet4 at h
+    simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, add_zero] at h
+    by_cases h2 : ((((arcList σ k a b 2) ×ˢ (arcList σ k e f (6 - 2))).filter (fun x => !disjB x.1 x.2)).length : ℤ) = 0
+    · rw [h2, zero_add] at h
+      obtain ⟨⟨l₁, l₂⟩, hm⟩ := List.exists_mem_of_length_pos (by exact_mod_cast Nat.pos_of_ne_zero (by exact_mod_cast h))
+      obtain ⟨hp, hd⟩ := List.mem_filter.mp hm
+      obtain ⟨h1, h2'⟩ := List.mem_product.mp hp
+      exact ⟨4, Or.inr rfl, l₁, h1, l₂, h2', by simpa using hd⟩
+    · obtain ⟨⟨l₁, l₂⟩, hm⟩ := List.exists_mem_of_length_pos (by exact_mod_cast Nat.pos_of_ne_zero (by exact_mod_cast h2))
+      obtain ⟨hp, hd⟩ := List.mem_filter.mp hm
+      obtain ⟨h1, h2'⟩ := List.mem_product.mp hp
+      exact ⟨2, Or.inl rfl, l₁, h1, l₂, h2', by simpa using hd⟩
+  by_cases hP : meetCountL σ k x y z t 6 = 0
+  · -- the half-turned set carries the meeting pair
+    rw [hP, sub_zero] at hA
+    obtain ⟨i, hi, l₁, h1, l₂, h2, hm⟩ := pick (by intro h; exact hxy (by simpa using h))
+      (by intro h; exact hzt (by simpa using h)) hA
+    have hy' := gc y (by simp); have ht' := gc t (by simp)
+    obtain ⟨q, hq, hqs⟩ := meet_in_cand hi h1 h2 hm (goodVec_of_res hb₀ hy') (mod3_of_res ht' hy')
+    have := (hcheck q hq).2
+    rw [hqs] at this
+    have hg : gP c (trP (b₀ - (c - y)) {c - x, c - y, c - z, c - t}) = trP (-(b₀ - (c - y))) {x, y, z, t} := by
+      rw [gP_trP, ← gP_quad, gP_gP]
+    rw [hg, nrm_good (goodVec_neg (goodVec_of_res hb₀ hy')) hne] at this
+    exact this
+  · obtain ⟨i, hi, l₁, h1, l₂, h2, hm⟩ := pick hxy hzt hP
+    have hy' := hV y (by simp); have ht' := hV t (by simp)
+    obtain ⟨q, hq, hqs⟩ := meet_in_cand hi h1 h2 hm (goodVec_of_res hb₀ hy') (mod3_of_res ht' hy')
+    have := (hcheck q hq).1
+    rwa [hqs, nrm_good (goodVec_of_res hb₀ hy') hne] at this
+
+end
+
+section
+open Classical
+
+theorem quad_perm2 (a b c d : ℤ × ℤ) : ({a, b, c, d} : Finset (ℤ × ℤ)) = {a, c, b, d} := by
+  ext q; simp only [Finset.mem_insert, Finset.mem_singleton]; tauto
+
+theorem quad_perm3 (a b c d : ℤ × ℤ) : ({a, b, c, d} : Finset (ℤ × ℤ)) = {a, d, b, c} := by
+  ext q; simp only [Finset.mem_insert, Finset.mem_singleton]; tauto
+
+theorem exists_four {P : Finset (ℤ × ℤ)} (h : P.card = 4) : ∃ a b c d, Dist4 a b c d ∧ P = {a, b, c, d} := by
+  obtain ⟨a, T, haT, rfl, hT⟩ := Finset.card_eq_succ.mp h
+  obtain ⟨b, c, d, hbc, hbd, hcd, rfl⟩ := Finset.card_eq_three.mp hT
+  simp only [Finset.mem_insert, Finset.mem_singleton, not_or] at haT
+  exact ⟨a, b, c, d, ⟨haT.1, haT.2.1, haT.2.2, hbc, hbd, hcd⟩, rfl⟩
+
+/-- **Completeness of the shape list at l = 16.** -/
+theorem G16_complete {σ : ℤ → ZMod 3} {k : ℤ} {c : ℤ × ℤ} (hc : GoodCentre σ k c) (v : Atom) {b₀ : ℤ × ℤ}
+    (hb₀ : (b₀.1 : ZMod 3) = σ k ∧ (b₀.2 : ZMod 3) = σ k) {Z : Finset (Finset (ℤ × ℤ))}
+    (hcheck : ∀ q ∈ candQuads σ k b₀, nrm (toSet q) ∈ Z ∧ nrm (gP c (toSet q)) ∈ Z) :
+    ∀ P, G16 σ k c v P ≠ 0 → nrm P ∈ Z := by
+  intro P h
+  unfold G16 at h
+  obtain ⟨x, -, hne⟩ := Finset.exists_ne_zero_of_sum_ne_zero h
+  split_ifs at hne with hcond
+  swap
+  · exact absurd rfl hne
+  have hW := left_ne_zero_of_mul hne
+  have hA := right_ne_zero_of_mul hne
+  rw [hcond.2.2] at hA
+  obtain ⟨p₁, p₂, p₃, p₄, hD, rfl⟩ := exists_four hcond.1
+  have hV : ∀ p ∈ ({p₁, p₂, p₃, p₄} : Finset (ℤ × ℤ)), (p.1 : ZMod 3) = σ k ∧ (p.2 : ZMod 3) = σ k :=
+    fun p hp => bondS_vert_iff.mp (bonds_of_Wc hW p hp)
+  have hN := Af_ne_zero_mem hD hA
+  obtain ⟨h12, h13, h14, h23, h24, h34⟩ := hD
+  unfold Mt at hN
+  simp only [Finset.mem_insert, Finset.mem_singleton] at hN
+  rcases hN with e | e | e <;> rw [e] at hA
+  · exact class_in_Z hc hb₀ hcheck ⟨h12, h13, h14, h23, h24, h34⟩ hV hA
+  · rw [quad_perm2] at hA hV ⊢
+    exact class_in_Z hc hb₀ hcheck ⟨h13, h12, h14, h23.symm, h34, h24⟩ hV hA
+  · rw [quad_perm3] at hA hV ⊢
+    exact class_in_Z hc hb₀ hcheck ⟨h14, h12, h13, h24.symm, h34.symm, h23⟩ hV hA
+
+end
+
 end LoopEqualityProof
