@@ -380,6 +380,8 @@ theorem minF_conn {τ : ℤ → ZMod 3} {k : ℤ} {Q : Finset (ℤ × ℤ)} {G :
 theorem upA_ne_mid {k : ℤ} {p m : ℤ × ℤ} : upA k p ≠ ((k + 1, m, 0) : Atom) := fun h => by
   have := congrArg (fun a : Atom => a.1) h; simp [upA] at this
 
+theorem mid_ne_upA {k : ℤ} {p m : ℤ × ℤ} : ((k + 1, m, 0) : Atom) ≠ upA k p := fun h => upA_ne_mid h.symm
+
 theorem swapF_mem {k : ℤ} {F : Finset (Sym2 Atom)} {e' : Sym2 Atom} :
     e' ∈ swapF k F ↔ ∃ e ∈ F, Sym2.map (swapAt k F) e = e' := by
   unfold swapF; rw [Finset.mem_image]
@@ -407,5 +409,173 @@ theorem swap_bond {τ : ℤ → ZMod 3} {k : ℤ} {Q : Finset (ℤ × ℤ)} {F :
   · show (p + q - m) - (upA k p).2.1 ∈ shortVecs
     rw [show (upA k p).2.1 = p from rfl, show p + q - m - p = -(m - q) by abel]
     exact neg_mem_shortVecs hmq
+
+theorem swap_inj {τ : ℤ → ZMod 3} {k : ℤ} {Q : Finset (ℤ × ℤ)} {F : Finset (Sym2 Atom)} (hF : MinF τ k Q F) :
+    Set.InjOn (Sym2.map (swapAt k F)) F := by
+  intro e1 he1 e2 he2 h
+  obtain ⟨p1, hp1, q1, -, m1, -, rfl, -, i1, -, -⟩ := swap_edge hF he1
+  obtain ⟨p2, hp2, q2, -, m2, -, rfl, -, i2, -, -⟩ := swap_edge hF he2
+  have h' := i1.symm.trans (h.trans i2)
+  have hp : p1 = p2 := by
+    rcases Sym2.eq_iff.mp h' with ⟨h1, -⟩ | ⟨h1, -⟩
+    · exact upA_inj h1
+    · exact absurd h1 upA_ne_mid
+  subst hp
+  exact end_edge_unique hF.1 hp1 he1 he2 (Sym2.mem_mk_left _ _) (Sym2.mem_mk_left _ _)
+
+/-- The two edges at a middle atom. -/
+theorem mid_pair {τ : ℤ → ZMod 3} {k : ℤ} {Q : Finset (ℤ × ℤ)} {F : Finset (Sym2 Atom)} (hF : MinF τ k Q F)
+    {p q m : ℤ × ℤ} (hpq : p ≠ q) (hpF : s(upA k p, (k + 1, m, 0)) ∈ F) (hqF : s(upA k q, (k + 1, m, 0)) ∈ F)
+    {f : Sym2 Atom} (hf : f ∈ F) (hmf : ((k + 1, m, 0) : Atom) ∈ f) :
+    f = s(upA k p, (k + 1, m, 0)) ∨ f = s(upA k q, (k + 1, m, 0)) := by
+  have hw : ((k + 1, m, 0) : Atom) ∈ atomsOf F := mem_atomsOf.mpr ⟨_, hpF, Sym2.mem_mk_right _ _⟩
+  obtain ⟨a, -, b, -, hab, hfil⟩ := minF_mid hF hw
+  have mem : ∀ g ∈ F, ((k + 1, m, 0) : Atom) ∈ g → g = s(upA k a, (k + 1, m, 0)) ∨ g = s(upA k b, (k + 1, m, 0)) :=
+    fun g hg hmg => by
+      have : g ∈ F.filter (fun e => ((k + 1, m, 0) : Atom) ∈ e) := Finset.mem_filter.mpr ⟨hg, hmg⟩
+      rw [hfil] at this; simpa using this
+  have ep := mem _ hpF (Sym2.mem_mk_right _ _); have eq := mem _ hqF (Sym2.mem_mk_right _ _)
+  have ef := mem f hf hmf
+  have inj : ∀ {r t : ℤ × ℤ}, s(upA k r, ((k + 1, m, 0) : Atom)) = s(upA k t, (k + 1, m, 0)) → r = t := fun h => by
+    rcases Sym2.eq_iff.mp h with ⟨h1, -⟩ | ⟨h1, -⟩
+    · exact upA_inj h1
+    · exact absurd h1 upA_ne_mid
+  rcases ef with rfl | rfl <;> rcases ep with h1 | h1 <;> rcases eq with h2 | h2
+  all_goals first
+    | (left; exact h1.symm) | (right; exact h2.symm)
+    | exact absurd ((inj h1).trans (inj h2).symm) hpq
+
+/-- The edges of the swapped linkage at a swapped middle atom are the images of the two edges at the middle atom. -/
+theorem mid_deg {τ : ℤ → ZMod 3} {k : ℤ} {Q : Finset (ℤ × ℤ)} {F : Finset (Sym2 Atom)} (hF : MinF τ k Q F)
+    {p q m : ℤ × ℤ} (hp : p ∈ Q) (hq : q ∈ Q) (hpq : p ≠ q) (hpF : s(upA k p, (k + 1, m, 0)) ∈ F)
+    (hqF : s(upA k q, (k + 1, m, 0)) ∈ F) :
+    (swapF k F).filter (fun e => ((k + 1, p + q - m, 0) : Atom) ∈ e) =
+      {s(upA k p, (k + 1, p + q - m, 0)), s(upA k q, (k + 1, p + q - m, 0))} := by
+  set x : Atom := (k + 1, p + q - m, 0)
+  -- the image of q's edge
+  have img : ∀ {r : ℤ × ℤ}, r ∈ Q → s(upA k r, ((k + 1, m, 0) : Atom)) ∈ F →
+      ∃ t, (t = p ∨ t = q) ∧ t ≠ r ∧ Sym2.map (swapAt k F) s(upA k r, (k + 1, m, 0)) = s(upA k r, (k + 1, r + t - m, 0)) :=
+    fun {r} hr hrF => by
+      obtain ⟨r', -, t, -, n, hrt, he, htF, himg, -, -⟩ := swap_edge hF hrF
+      have hr' : r' = r := by
+        rcases Sym2.eq_iff.mp he with ⟨h1, -⟩ | ⟨h1, -⟩
+        · exact (upA_inj h1).symm
+        · exact absurd h1 upA_ne_mid
+      have hn : n = m := by
+        rcases Sym2.eq_iff.mp he with ⟨-, h2⟩ | ⟨h1, -⟩
+        · have := congrArg (fun a : Atom => a.2.1) h2; simpa using this.symm
+        · exact absurd h1 upA_ne_mid
+      subst hr'; subst hn
+      have ht := mid_pair hF hpq hpF hqF htF (Sym2.mem_mk_right _ _)
+      refine ⟨t, ?_, fun h => hrt h.symm, himg⟩
+      rcases ht with h | h
+      · left; rcases Sym2.eq_iff.mp h with ⟨h1, -⟩ | ⟨h1, -⟩
+        · exact upA_inj h1
+        · exact absurd h1 upA_ne_mid
+      · right; rcases Sym2.eq_iff.mp h with ⟨h1, -⟩ | ⟨h1, -⟩
+        · exact upA_inj h1
+        · exact absurd h1 upA_ne_mid
+  obtain ⟨tp, htp, htp', ip⟩ := img hp hpF
+  obtain ⟨tq, htq, htq', iq⟩ := img hq hqF
+  have tp_q : tp = q := htp.resolve_left htp'
+  have tq_p : tq = p := htq.resolve_right htq'
+  rw [tp_q] at ip; rw [tq_p] at iq
+  have ep : s(upA k p, x) ∈ swapF k F := swapF_mem.mpr ⟨_, hpF, ip⟩
+  have eq : s(upA k q, x) ∈ swapF k F := swapF_mem.mpr ⟨_, hqF, by rw [iq, add_comm q p]⟩
+  ext e'
+  simp only [Finset.mem_filter, Finset.mem_insert, Finset.mem_singleton]
+  constructor
+  · rintro ⟨he', hxe'⟩
+    obtain ⟨f, hf, rfl⟩ := swapF_mem.mp he'
+    obtain ⟨r, hr, t, ht, n, hrt, rfl, htF, himg, -, -⟩ := swap_edge hF hf
+    rw [himg] at hxe' ⊢
+    have hx : p + q - m = r + t - n := by
+      rcases Sym2.mem_iff.mp hxe' with h | h
+      · exact absurd h mid_ne_upA
+      · have := congrArg (fun a : Atom => a.2.1) h; simpa using this
+    have hn : m = n := swap_mid_inj hF hp hq hr ht hpq hrt hpF hqF hf htF hx
+    subst hn
+    rw [← hx]
+    rcases mid_pair hF hpq hpF hqF hf (Sym2.mem_mk_right _ _) with h | h
+    · left; rcases Sym2.eq_iff.mp h with ⟨h1, -⟩ | ⟨h1, -⟩
+      · rw [upA_inj h1]
+      · exact absurd h1 upA_ne_mid
+    · right; rcases Sym2.eq_iff.mp h with ⟨h1, -⟩ | ⟨h1, -⟩
+      · rw [upA_inj h1]
+      · exact absurd h1 upA_ne_mid
+  · rintro (rfl | rfl)
+    · exact ⟨ep, Sym2.mem_mk_right _ _⟩
+    · exact ⟨eq, Sym2.mem_mk_right _ _⟩
+
+theorem swapF_minF {τ : ℤ → ZMod 3} {k : ℤ} {Q : Finset (ℤ × ℤ)} {F : Finset (Sym2 Atom)} (hF : MinF τ k Q F) :
+    MinF (flipAt τ k) k Q (swapF k F) := by
+  have hinj := swap_inj hF
+  have hcard : (swapF k F).card = F.card := Finset.card_image_of_injOn hinj
+  -- every edge of swapF
+  have shape : ∀ e' ∈ swapF k F, ∃ e ∈ F, ∃ p ∈ Q, ∃ q ∈ Q, ∃ m : ℤ × ℤ, p ≠ q ∧ e = s(upA k p, (k + 1, m, 0)) ∧
+      s(upA k q, (k + 1, m, 0)) ∈ F ∧ e' = s(upA k p, (k + 1, p + q - m, 0)) := by
+    intro e' he'
+    obtain ⟨e, he, rfl⟩ := swapF_mem.mp he'
+    obtain ⟨p, hp, q, hq, m, hpq, rfl, hqF, himg, -, -⟩ := swap_edge hF he
+    exact ⟨_, he, p, hp, q, hq, m, hpq, rfl, hqF, himg⟩
+  have endDeg : ∀ p ∈ Q, degS (swapF k F) (upA k p) = 1 := by
+    intro p hp
+    have h1 := hF.1.1.1 _ (Finset.mem_image_of_mem _ hp)
+    obtain ⟨e, he⟩ := Finset.card_pos.mp (by unfold degS at h1; omega : 0 < (F.filter (fun e => upA k p ∈ e)).card)
+    obtain ⟨heF, hpe⟩ := Finset.mem_filter.mp he
+    unfold degS; rw [Finset.card_eq_one]
+    refine ⟨Sym2.map (swapAt k F) e, ?_⟩
+    ext e'
+    simp only [Finset.mem_filter, Finset.mem_singleton]
+    constructor
+    · rintro ⟨he', hpe'⟩
+      obtain ⟨f, hf, rfl⟩ := swapF_mem.mp he'
+      obtain ⟨r, hr, q, -, m, -, rfl, -, himg, -, -⟩ := swap_edge hF hf
+      rw [himg] at hpe'
+      have hrp : r = p := by
+        rcases Sym2.mem_iff.mp hpe' with h | h
+        · exact (upA_inj h).symm
+        · exact absurd h upA_ne_mid
+      subst hrp
+      rw [end_edge_unique hF.1 hr hf heF (Sym2.mem_mk_left _ _) hpe]
+    · rintro rfl
+      refine ⟨swapF_mem.mpr ⟨e, heF, rfl⟩, ?_⟩
+      have : swapAt k F (upA k p) = upA k p := swapAt_upA k F p
+      rw [← this]; exact Sym2.mem_map.mpr ⟨_, hpe, rfl⟩
+  refine ⟨⟨⟨fun b hb => ?_, fun y hy => ?_, fun G hG hGne hGcl => ?_, fun e' he' hd => ?_⟩, ?_, ?_⟩, ?_⟩
+  · obtain ⟨p, hp, rfl⟩ := Finset.mem_image.mp hb; exact endDeg p hp
+  · by_cases hex : ∃ e' ∈ swapF k F, y ∈ e'
+    · right
+      obtain ⟨e', he', hye'⟩ := hex
+      obtain ⟨e, he, p, hp, q, hq, m, hpq, rfl, hqF, rfl⟩ := shape e' he'
+      have hy : y = (k + 1, p + q - m, 0) := by
+        rcases Sym2.mem_iff.mp hye' with rfl | rfl
+        · exact absurd (Finset.mem_image_of_mem _ hp) hy
+        · rfl
+      subst hy
+      unfold degS
+      rw [mid_deg hF hp hq hpq he hqF, Finset.card_pair (fun h => hpq (by
+        rcases Sym2.eq_iff.mp h with ⟨h1, -⟩ | ⟨h1, -⟩
+        · exact upA_inj h1
+        · exact absurd h1 upA_ne_mid))]
+    · left
+      unfold degS; rw [Finset.card_eq_zero, Finset.filter_eq_empty_iff]
+      intro e' he' hye'; exact hex ⟨e', he', hye'⟩
+  · obtain ⟨e', he'⟩ := hGne
+    obtain ⟨e, -, p, hp, q, -, m, -, -, -, rfl⟩ := shape e' (hG he')
+    have h1 : 0 < degS G (upA k p) := Finset.card_pos.mpr ⟨_, Finset.mem_filter.mpr ⟨he', Sym2.mem_mk_left _ _⟩⟩
+    have h2 : degS G (upA k p) ≤ 1 := (degS_mono hG _).trans (endDeg p hp).le
+    obtain ⟨t, ht⟩ := hGcl (upA k p); omega
+  · obtain ⟨e, -, p, -, q, -, m, -, -, -, rfl⟩ := shape e' he'
+    exact upA_ne_mid (Sym2.mk_isDiag_iff.mp hd)
+  · intro e' he' w hw
+    obtain ⟨e, -, p, -, q, -, m, -, -, -, rfl⟩ := shape e' he'
+    rcases Sym2.mem_iff.mp hw with rfl | rfl
+    · exact isFar_upA k p
+    · left; show k < k + 1; omega
+  · intro e' he'
+    obtain ⟨e, he, p, -, q, -, m, -, rfl, hqF, rfl⟩ := shape e' he'
+    rw [bondS_mk]; exact swap_bond hF he hqF
+  · rw [hcard]; exact hF.2
 
 end LoopEqualityProof
