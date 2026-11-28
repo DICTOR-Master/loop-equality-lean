@@ -47,3 +47,4 @@ public import LoopEquality.ShapeVal
 public import LoopEquality.ArcLen
 public import LoopEquality.Height
 public import LoopEquality.LetterLocal
+public import LoopEquality.Complete16
