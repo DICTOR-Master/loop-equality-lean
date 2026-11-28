@@ -375,4 +375,37 @@ theorem minF_conn {τ : ℤ → ZMod 3} {k : ℤ} {Q : Finset (ℤ × ℤ)} {G :
         have := congrArg (fun a : Atom => a.1) h; simp [upA] at this⟩
       exact (Relation.ReflTransGen.single a1).tail a2
 
+/-! ## The swapped linkage is a minimal far linkage of the flipped stacking -/
+
+theorem upA_ne_mid {k : ℤ} {p m : ℤ × ℤ} : upA k p ≠ ((k + 1, m, 0) : Atom) := fun h => by
+  have := congrArg (fun a : Atom => a.1) h; simp [upA] at this
+
+theorem swapF_mem {k : ℤ} {F : Finset (Sym2 Atom)} {e' : Sym2 Atom} :
+    e' ∈ swapF k F ↔ ∃ e ∈ F, Sym2.map (swapAt k F) e = e' := by
+  unfold swapF; rw [Finset.mem_image]
+
+theorem swap_bond {τ : ℤ → ZMod 3} {k : ℤ} {Q : Finset (ℤ × ℤ)} {F : Finset (Sym2 Atom)} (hF : MinF τ k Q F)
+    {p q m : ℤ × ℤ} (hpF : s(upA k p, (k + 1, m, 0)) ∈ F) (hqF : s(upA k q, (k + 1, m, 0)) ∈ F) :
+    Bond (flipAt τ k) (upA k p) (k + 1, p + q - m, 0) := by
+  have b1 := bondS_mk.mp (hF.1.2.2 _ hpF); have b2 := bondS_mk.mp (hF.1.2.2 _ hqF)
+  obtain ⟨sp, sm⟩ := site_of_bond_upA b1; obtain ⟨sq, -⟩ := site_of_bond_upA b2
+  obtain ⟨-, -, hb⟩ := b2
+  have hmq : m - q ∈ shortVecs := by
+    unfold upA at hb; simp only at hb
+    rcases hb with ⟨h1, -, -⟩ | ⟨-, -, -, h4⟩ | ⟨-, -, h3, -⟩
+    · omega
+    · exact h4
+    · exact absurd h3 (by decide)
+  have fk : flipAt τ k k = τ k := flipAt_of_le le_rfl
+  have fk1 : flipAt τ k (k + 1) = tog (τ k) (τ (k + 1)) := flipAt_of_lt (by omega)
+  refine ⟨?_, ?_, Or.inr (Or.inl ⟨rfl, rfl, rfl, ?_⟩)⟩
+  · unfold IsSite upA; simp only; rw [fk]; exact sp
+  · unfold IsSite; simp only; rw [fk1]; unfold tog
+    simp only [Prod.fst_sub, Prod.snd_sub, Prod.fst_add, Prod.snd_add, Int.cast_sub, Int.cast_add, sp.1, sp.2,
+      sq.1, sq.2, sm.1, sm.2]
+    constructor <;> ring
+  · show (p + q - m) - (upA k p).2.1 ∈ shortVecs
+    rw [show (upA k p).2.1 = p from rfl, show p + q - m - p = -(m - q) by abel]
+    exact neg_mem_shortVecs hmq
+
 end LoopEqualityProof
