@@ -3,6 +3,7 @@ module
 public import Mathlib
 public import LoopEquality.Split
 public import LoopEquality.Degree
+public import LoopEquality.FourPoint
 
 @[expose] public section
 
@@ -303,5 +304,66 @@ theorem path_unique : ∀ (l₁ l₂ : List Atom) (x : Atom), l₁.head? = some 
         have := path_unique (b₁ :: c :: t) (b₁ :: c' :: t') b₁ rfl rfl (List.nodup_cons.mp n1).2
           (List.nodup_cons.mp n2).2 (by simp) (by simp) hE'
         rw [this]
+
+/-! ## Arcs are counted by paths -/
+
+theorem exists_edge_of_degS' {F : Finset (Sym2 Atom)} {w : Atom} (h : 0 < degS F w) : ∃ e ∈ F, w ∈ e := by
+  obtain ⟨e, he⟩ := Finset.card_pos.mp h
+  exact ⟨e, (Finset.mem_filter.mp he).1, (Finset.mem_filter.mp he).2⟩
+
+theorem path_linkage' {l : List Atom} {x y : Atom} (hlen : 2 ≤ l.length) (hnd : l.Nodup) (hh : l.head? = some x)
+    (hl : l.getLast? = some y) :
+    IsLinkageOn (pathEdges l) {x, y} ∧ (pathEdges l).card + 1 = l.length ∧ Conn (pathEdges l) x y := by
+  match l, hlen with
+  | a :: b :: t, _ =>
+    simp only [List.head?_cons, Option.some.injEq] at hh
+    subst hh
+    have hy : (b :: t).getLast (List.cons_ne_nil _ _) = y := by
+      rw [List.getLast?_cons_cons, List.getLast?_eq_getLast (List.cons_ne_nil _ _)] at hl
+      exact Option.some.inj hl
+    obtain ⟨h1, h2, h3⟩ := path_linkage t a b hnd
+    rw [hy] at h1 h3
+    exact ⟨h1, by rw [h2]; simp, h3⟩
+
+/-- Simple far paths from `upA a` to `upA b` with `i` edges. -/
+def FarPaths (τ : ℤ → ZMod 3) (k : ℤ) (a b : ℤ × ℤ) (i : ℕ) : Set (List Atom) :=
+  {l | l.head? = some (upA k a) ∧ l.getLast? = some (upA k b) ∧ l.Nodup ∧ l.length = i + 1 ∧
+    (∀ e ∈ pathEdges l, BondS τ e) ∧ ∀ w ∈ l, IsFar k w}
+
+/-- **Arcs are counted by paths.** -/
+theorem fc_two_paths {τ : ℤ → ZMod 3} {k : ℤ} {a b : ℤ × ℤ} (hab : a ≠ b) (i : ℕ) :
+    Fc τ k {a, b} (pr2 a b) i = (FarPaths τ k a b i).ncard := by
+  have hne : upA k a ≠ upA k b := upA_ne hab
+  unfold Fc; congr 1; symm
+  apply Set.ncard_congr (fun l _ => pathEdges l)
+  · rintro l ⟨hh, hl, hnd, hlen, hb, hf⟩
+    have h2 : 2 ≤ l.length := by
+      rcases l with _ | ⟨x, _ | ⟨y, t⟩⟩
+      · simp at hh
+      · simp at hh hl; exact absurd (hh.symm.trans hl) hne
+      · simp
+    obtain ⟨hL, hc, hconn⟩ := path_linkage' h2 hnd hh hl
+    refine ⟨⟨by rw [image_pair]; exact hL, fun e he w hw => hf w (atom_of_pathEdges he w hw), hb⟩, by omega,
+      pairF_full hconn⟩
+  · intro l₁ l₂ h1 h2 hE
+    obtain ⟨hh1, hl1, hn1, -, -, -⟩ := h1
+    obtain ⟨hh2, hl2, hn2, -, -, -⟩ := h2
+    have len : ∀ l : List Atom, l.head? = some (upA k a) → l.getLast? = some (upA k b) → 2 ≤ l.length := by
+      intro l hh hl
+      rcases l with _ | ⟨x, _ | ⟨y, t⟩⟩
+      · simp at hh
+      · simp at hh hl; exact absurd (hh.symm.trans hl) hne
+      · simp
+    exact path_unique l₁ l₂ _ hh1 hh2 hn1 hn2 (len _ hh1 hl1) (len _ hh2 hl2) hE
+  · rintro F ⟨⟨hL, hfar, hb⟩, hs, -⟩
+    rw [image_pair] at hL
+    obtain ⟨l, hh, hl, hnd, hlen, hE⟩ := arc_to_path F.card F _ _ rfl hL hne
+    obtain ⟨-, hc, -⟩ := path_linkage' hlen hnd hh hl
+    refine ⟨l, ⟨hh, hl, hnd, by rw [hE] at hc; omega, by rw [hE]; exact hb, ?_⟩, hE⟩
+    intro w hw
+    have := mem_path_deg hlen hw
+    rw [hE] at this
+    obtain ⟨e, he, hwe⟩ := exists_edge_of_degS' this
+    exact hfar e he w hwe
 
 end LoopEqualityProof
