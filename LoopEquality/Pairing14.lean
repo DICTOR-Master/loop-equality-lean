@@ -103,4 +103,48 @@ theorem swapF_htS {τ : ℤ → ZMod 3} {k : ℤ} {c : ℤ × ℤ} (hc : GoodCen
     show s(upA k (c - p), ((k + 1, c - (p + q - m), 0) : Atom)) = s(upA k (c - p), (k + 1, (c - p) + (c - q) - (c - m), 0))
     congr 2; congr 1; abel
 
+/-! ## The pairing map: half-turn, then middle swap -/
+
+noncomputable def pairMap (k : ℤ) (c : ℤ × ℤ) (F : Finset (Sym2 Atom)) : Finset (Sym2 Atom) :=
+  swapF k (F.image (htS c))
+
+theorem pairMap_mem {τ : ℤ → ZMod 3} {k : ℤ} {c : ℤ × ℤ} (hc : GoodCentre τ k c) {P : Finset (ℤ × ℤ)}
+    {N : Finset ((ℤ × ℤ) × (ℤ × ℤ))} {F : Finset (Sym2 Atom)} (hF : F ∈ FarSet τ k P N P.card) :
+    pairMap k c F ∈ FarSet τ k (gP c P) (gM c N) P.card := by
+  have h1 := farSet_htS hc hF
+  have hG : MinF (flipAt τ k) k (gP c P) (F.image (htS c)) := ⟨h1.1, by rw [h1.2.1, card_gP]⟩
+  obtain ⟨h2, h3⟩ := swapF_minF hG
+  rw [flipAt_flipAt] at h2
+  exact ⟨h2, by unfold pairMap; rw [h3, card_gP], by unfold pairMap; rw [swapF_pair hG, h1.2.2]⟩
+
+theorem pairMap_pairMap {τ : ℤ → ZMod 3} {k : ℤ} {c : ℤ × ℤ} (hc : GoodCentre τ k c) {P : Finset (ℤ × ℤ)}
+    {N : Finset ((ℤ × ℤ) × (ℤ × ℤ))} {F : Finset (Sym2 Atom)} (hF : F ∈ FarSet τ k P N P.card) :
+    pairMap k c (pairMap k c F) = F := by
+  have hinv := htA_invol c
+  have hS : htS c = Sym2.map (htA c) := rfl
+  have h1 := farSet_htS hc hF
+  have hG : MinF (flipAt τ k) k (gP c P) (F.image (htS c)) := ⟨h1.1, by rw [h1.2.1, card_gP]⟩
+  unfold pairMap
+  rw [swapF_htS (goodCentre_flipAt hc) hG]
+  rw [show (F.image (htS c)).image (htS c) = F by rw [hS]; exact image_image_invol hinv F]
+  exact swapF_swapF ⟨hF.1, hF.2.1⟩
+
+/-- **Counts with a condition kept by the pairing map are the same at `P` and at its half-turn.** -/
+theorem count_sym {τ : ℤ → ZMod 3} {k : ℤ} {c : ℤ × ℤ} (hc : GoodCentre τ k c) (Cond : Finset (Sym2 Atom) → Prop)
+    (hCond : ∀ (Q : Finset (ℤ × ℤ)) (N : Finset ((ℤ × ℤ) × (ℤ × ℤ))) (F : Finset (Sym2 Atom)),
+      F ∈ FarSet τ k Q N Q.card → Cond F → Cond (pairMap k c F))
+    (P : Finset (ℤ × ℤ)) (N : Finset ((ℤ × ℤ) × (ℤ × ℤ))) :
+    ({F | F ∈ FarSet τ k P N P.card ∧ Cond F} : Set (Finset (Sym2 Atom))).ncard =
+      ({F | F ∈ FarSet τ k (gP c P) (gM c N) P.card ∧ Cond F} : Set (Finset (Sym2 Atom))).ncard := by
+  apply Set.ncard_congr (fun F _ => pairMap k c F)
+  · rintro F ⟨hF, hC⟩; exact ⟨pairMap_mem hc hF, hCond _ _ _ hF hC⟩
+  · rintro F₁ F₂ ⟨h1, -⟩ ⟨h2, -⟩ h
+    have := congrArg (pairMap k c) h
+    rwa [pairMap_pairMap hc h1, pairMap_pairMap hc h2] at this
+  · rintro G ⟨hG, hC⟩
+    have hG' : G ∈ FarSet τ k (gP c P) (gM c N) (gP c P).card := by rw [card_gP]; exact hG
+    have hm := pairMap_mem hc hG'
+    rw [gP_gP, gM_gM, card_gP] at hm
+    exact ⟨pairMap k c G, ⟨hm, hCond _ _ _ hG' hC⟩, pairMap_pairMap hc hG'⟩
+
 end LoopEqualityProof
