@@ -58,10 +58,13 @@ theorem mem_offs {d : ℤ} (h : |d| ≤ 12) : d ∈ offs := by
   exact List.mem_map.mpr ⟨(d + 12).toNat, List.mem_range.mpr (by omega), by omega⟩
 
 /-- Crossing points `(a, b₀, e, f)` of meeting pairs: an arc from `b₀` to `a` and an arc from `f` to `e`. -/
+def dist4B (q : (ℤ × ℤ) × (ℤ × ℤ) × (ℤ × ℤ) × (ℤ × ℤ)) : Bool :=
+  q.1 != q.2.1 && q.1 != q.2.2.1 && q.1 != q.2.2.2 && q.2.1 != q.2.2.1 && q.2.1 != q.2.2.2 && q.2.2.1 != q.2.2.2
+
 def candQuads (τ : ℤ → ZMod 3) (k : ℤ) (b₀ : ℤ × ℤ) : List ((ℤ × ℤ) × (ℤ × ℤ) × (ℤ × ℤ) × (ℤ × ℤ)) :=
-  [2, 4].flatMap (fun i => ((ext τ k i [upA k b₀]).filter (headEnd k)).flatMap (fun l₁ =>
+  ([2, 4].flatMap (fun i => ((ext τ k i [upA k b₀]).filter (headEnd k)).flatMap (fun l₁ =>
     (boxPts b₀).flatMap (fun f => ((((ext τ k (6 - i) [upA k f]).filter (headEnd k)).filter
-      (fun l₂ => !disjB l₁ l₂)).map (fun l₂ => (headPos l₁, b₀, headPos l₂, f))))))
+      (fun l₂ => !disjB l₁ l₂)).map (fun l₂ => (headPos l₁, b₀, headPos l₂, f))))))).filter dist4B
 
 def toSet (q : (ℤ × ℤ) × (ℤ × ℤ) × (ℤ × ℤ) × (ℤ × ℤ)) : Finset (ℤ × ℤ) := {q.1, q.2.1, q.2.2.1, q.2.2.2}
 
@@ -91,7 +94,7 @@ theorem disjB_map {t : ℤ × ℤ} (l₁ l₂ : List Atom) : disjB (l₁.map (po
   exact ⟨fun ⟨y, hy, hxy⟩ => hinj hxy ▸ hy, fun h => ⟨x, h, rfl⟩⟩
 
 /-- **A meeting pair, moved to start at `b₀`, is a candidate.** -/
-theorem meet_in_cand {τ : ℤ → ZMod 3} {k : ℤ} {a b e f b₀ : ℤ × ℤ} {i : ℕ} (hi : i = 2 ∨ i = 4)
+theorem meet_in_cand {τ : ℤ → ZMod 3} {k : ℤ} {a b e f b₀ : ℤ × ℤ} (hD : Dist4 a b e f) {i : ℕ} (hi : i = 2 ∨ i = 4)
     {l₁ l₂ : List Atom} (h1 : l₁ ∈ arcList τ k a b i) (h2 : l₂ ∈ arcList τ k e f (6 - i)) (hm : disjB l₁ l₂ = false)
     (ht : GoodVec (b₀ - b)) (hf3 : ((f - b).1) % 3 = 0 ∧ ((f - b).2) % 3 = 0) :
     ∃ q ∈ candQuads τ k b₀, toSet q = trP (b₀ - b) {a, b, e, f} := by
@@ -116,6 +119,13 @@ theorem meet_in_cand {τ : ℤ → ZMod 3} {k : ℤ} {a b e f b₀ : ℤ × ℤ}
     · simp only [Prod.snd_add, t, Prod.snd_sub]; simp only [Prod.snd_sub] at hf3; omega
   refine ⟨(a + t, b₀, e + t, f + t), ?_, ?_⟩
   · unfold candQuads
+    refine List.mem_filter.mpr ⟨?_, ?_⟩
+    swap
+    · obtain ⟨h12, h13, h14, h23, h24, h34⟩ := hD
+      have hb : b₀ = b + t := by simp [t]
+      simp only [dist4B, Bool.and_eq_true, bne_iff_ne, ne_eq]
+      rw [hb]
+      refine ⟨⟨⟨⟨⟨?_, ?_⟩, ?_⟩, ?_⟩, ?_⟩, ?_⟩ <;> intro h <;> simp_all
     simp only [List.mem_flatMap, List.mem_map, List.mem_filter, Bool.not_eq_eq_eq_not, Bool.not_true]
     refine ⟨i, by rcases hi with rfl | rfl <;> simp, l₁.map (posA t), ⟨arcList_ext h1', (arcList_head h1').1⟩,
       f + t, hbox, l₂.map (posA t), ⟨⟨arcList_ext h2', (arcList_head h2').1⟩, by rw [disjB_map]; exact hm⟩, ?_⟩
@@ -188,7 +198,8 @@ theorem class_in_Z {σ : ℤ → ZMod 3} {k : ℤ} {c : ℤ × ℤ} (hc : GoodCe
     obtain ⟨i, hi, l₁, h1, l₂, h2, hm⟩ := pick (by intro h; exact hxy (by simpa using h))
       (by intro h; exact hzt (by simpa using h)) hA
     have hy' := gc y (by simp); have ht' := gc t (by simp)
-    obtain ⟨q, hq, hqs⟩ := meet_in_cand hi h1 h2 hm (goodVec_of_res hb₀ hy') (mod3_of_res ht' hy')
+    have hDg : Dist4 (c - x) (c - y) (c - z) (c - t) := dist4_g c ⟨hxy, hxz, hxt, hyz, hyt, hzt⟩
+    obtain ⟨q, hq, hqs⟩ := meet_in_cand hDg hi h1 h2 hm (goodVec_of_res hb₀ hy') (mod3_of_res ht' hy')
     have := (hcheck q hq).2
     rw [hqs] at this
     have hg : gP c (trP (b₀ - (c - y)) {c - x, c - y, c - z, c - t}) = trP (-(b₀ - (c - y))) {x, y, z, t} := by
@@ -197,7 +208,8 @@ theorem class_in_Z {σ : ℤ → ZMod 3} {k : ℤ} {c : ℤ × ℤ} (hc : GoodCe
     exact this
   · obtain ⟨i, hi, l₁, h1, l₂, h2, hm⟩ := pick hxy hzt hP
     have hy' := hV y (by simp); have ht' := hV t (by simp)
-    obtain ⟨q, hq, hqs⟩ := meet_in_cand hi h1 h2 hm (goodVec_of_res hb₀ hy') (mod3_of_res ht' hy')
+    obtain ⟨q, hq, hqs⟩ := meet_in_cand ⟨hxy, hxz, hxt, hyz, hyt, hzt⟩ hi h1 h2 hm (goodVec_of_res hb₀ hy')
+      (mod3_of_res ht' hy')
     have := (hcheck q hq).1
     rwa [hqs, nrm_good (goodVec_of_res hb₀ hy') hne] at this
 
