@@ -1,0 +1,136 @@
+module
+
+public import Mathlib
+public import LoopEquality.Defs
+public import LoopEquality.Twist
+public import LoopEquality.Polygons
+public import LoopEquality.TheoremA
+public import LoopEquality.Linkage
+public import LoopEquality.Parts
+public import LoopEquality.Counting
+public import LoopEquality.Pairings
+public import LoopEquality.BSym
+public import LoopEquality.Lemma7
+public import LoopEquality.SingleArc
+
+@[expose] public section
+
+/-!
+# Linkages of minimal size (Lean paper, L5, far side): structure
+
+A far linkage ending at the upper atoms of `Q` with exactly `|Q|` edges:
+* `edge_has_end`: every edge contains an end;
+* `far_edge_shape`: an edge at the end `upA k p` is `s(upA k p, (k + 1, m, 0))` with `m - p ∈ shortVecs`;
+* the other atoms (middles) are lower atoms of bilayer `k + 1`, each of degree 2.
+
+With Claude (Anthropic).
+-/
+
+namespace LoopEqualityProof
+
+open Classical
+
+theorem edge_has_end {L : Finset (Sym2 Atom)} {B : Finset Atom} (hL : IsLinkageOn L B)
+    (hno : ∀ e ∈ L, ∀ a ∈ B, ∀ b ∈ B, a ∈ e → b ∈ e → a = b) (hcard : L.card = B.card) :
+    ∀ e ∈ L, ∃ b ∈ B, b ∈ e := by
+  have hone : ∀ b ∈ B, ∃ e ∈ L, b ∈ e := fun b hb => by
+    have := hL.1 b hb
+    obtain ⟨e, he⟩ := Finset.card_pos.mp (by unfold degS at this; omega : 0 < (L.filter (fun e => b ∈ e)).card)
+    exact ⟨e, (Finset.mem_filter.mp he).1, (Finset.mem_filter.mp he).2⟩
+  choose! f hfL hfb using hone
+  have hinj : Set.InjOn f B := fun a ha b hb hab => hno (f a) (hfL a ha) a ha b hb (hfb a ha) (hab ▸ hfb b hb)
+  have himg : B.image f = L := by
+    apply Finset.eq_of_subset_of_card_le
+    · intro e he; obtain ⟨b, hb, rfl⟩ := Finset.mem_image.mp he; exact hfL b hb
+    · rw [Finset.card_image_of_injOn hinj, hcard]
+  intro e he
+  rw [← himg] at he
+  obtain ⟨b, hb, rfl⟩ := Finset.mem_image.mp he
+  exact ⟨b, hb, hfb b hb⟩
+
+theorem far_bond_shape {τ : ℤ → ZMod 3} {k : ℤ} {p : ℤ × ℤ} {w : Atom} (hb : Bond τ (upA k p) w)
+    (hw : IsFar k w) : ∃ m : ℤ × ℤ, w = (k + 1, m, 0) ∧ m - p ∈ shortVecs := by
+  obtain ⟨-, -, h⟩ := hb
+  obtain ⟨j, m, u⟩ := w
+  unfold upA at h
+  simp only at h
+  rcases h with ⟨h1, h2, h3⟩ | ⟨h1, -, h3, h4⟩ | ⟨-, -, h3, -⟩
+  · subst h1; subst h2
+    unfold IsFar at hw; simp only at hw
+    have : u = 1 := by simpa using hw
+    exact absurd this.symm h3
+  · exact ⟨m, by rw [h1, h3], h4⟩
+  · exact absurd h3 (by decide)
+
+/-- A far linkage of `G τ` ending at the upper atoms of `Q` with exactly `|Q|` edges. -/
+def MinF (τ : ℤ → ZMod 3) (k : ℤ) (Q : Finset (ℤ × ℤ)) (F : Finset (Sym2 Atom)) : Prop :=
+  FarL τ k Q F ∧ F.card = Q.card
+
+theorem minF_no2 {τ : ℤ → ZMod 3} {k : ℤ} {Q : Finset (ℤ × ℤ)} {F : Finset (Sym2 Atom)} (hF : FarL τ k Q F) :
+    ∀ e ∈ F, ∀ a ∈ Q.image (upA k), ∀ b ∈ Q.image (upA k), a ∈ e → b ∈ e → a = b := by
+  intro e he a ha b hb hae hbe
+  obtain ⟨p, -, rfl⟩ := Finset.mem_image.mp ha; obtain ⟨q, -, rfl⟩ := Finset.mem_image.mp hb
+  by_contra hne
+  have hbd := hF.2.2 e he
+  induction e using Sym2.ind with
+  | _ x y =>
+    rw [bondS_mk] at hbd
+    rcases Sym2.mem_iff.mp hae with rfl | rfl <;> rcases Sym2.mem_iff.mp hbe with h | h
+    · exact hne h.symm
+    · subst h; exact not_bond_upA hbd
+    · subst h; exact not_bond_upA hbd
+    · exact hne h.symm
+
+/-- Every edge of a minimal far linkage is `s(upA k p, (k + 1, m, 0))` for an end point `p ∈ Q`. -/
+theorem minF_edge {τ : ℤ → ZMod 3} {k : ℤ} {Q : Finset (ℤ × ℤ)} {F : Finset (Sym2 Atom)} (hF : MinF τ k Q F)
+    {e : Sym2 Atom} (he : e ∈ F) : ∃ p ∈ Q, ∃ m : ℤ × ℤ, e = s(upA k p, (k + 1, m, 0)) ∧ m - p ∈ shortVecs := by
+  have hcard : F.card = (Q.image (upA k)).card := by
+    rw [hF.2, Finset.card_image_of_injective _ (fun a b h => upA_inj h)]
+  obtain ⟨b, hb, hbe⟩ := edge_has_end hF.1.1 (minF_no2 hF.1) hcard e he
+  obtain ⟨p, hp, rfl⟩ := Finset.mem_image.mp hb
+  have hbd := hF.1.2.2 e he
+  have hfs := hF.1.2.1 e he
+  induction e using Sym2.ind with
+  | _ x y =>
+    rw [bondS_mk] at hbd
+    rcases Sym2.mem_iff.mp hbe with rfl | rfl
+    · obtain ⟨m, rfl, hm⟩ := far_bond_shape hbd (hfs y (Sym2.mem_mk_right _ _))
+      exact ⟨p, hp, m, rfl, hm⟩
+    · obtain ⟨m, rfl, hm⟩ := far_bond_shape (bond_symm hbd) (hfs x (Sym2.mem_mk_left _ _))
+      exact ⟨p, hp, m, Sym2.eq_swap, hm⟩
+
+theorem mid_not_end {k : ℤ} {Q : Finset (ℤ × ℤ)} (m : ℤ × ℤ) : ((k + 1, m, 0) : Atom) ∉ Q.image (upA k) := by
+  intro h; obtain ⟨p, -, hp⟩ := Finset.mem_image.mp h
+  have := congrArg (fun a : Atom => a.1) hp; simp [upA] at this
+
+/-- A middle atom of a minimal far linkage has exactly two edges, to two different ends. -/
+theorem minF_mid {τ : ℤ → ZMod 3} {k : ℤ} {Q : Finset (ℤ × ℤ)} {F : Finset (Sym2 Atom)} (hF : MinF τ k Q F)
+    {m : ℤ × ℤ} (hm : ((k + 1, m, 0) : Atom) ∈ atomsOf F) :
+    ∃ p ∈ Q, ∃ q ∈ Q, p ≠ q ∧ F.filter (fun e => ((k + 1, m, 0) : Atom) ∈ e) =
+      {s(upA k p, (k + 1, m, 0)), s(upA k q, (k + 1, m, 0))} := by
+  set w : Atom := (k + 1, m, 0)
+  have hdeg : degS F w = 2 := by
+    rcases hF.1.1.2.1 w (mid_not_end m) with h | h
+    · obtain ⟨e, he, hwe⟩ := mem_atomsOf.mp hm
+      have : 0 < degS F w := Finset.card_pos.mpr ⟨e, Finset.mem_filter.mpr ⟨he, hwe⟩⟩
+      omega
+    · exact h
+  obtain ⟨e1, e2, hne, heq⟩ := Finset.card_eq_two.mp hdeg
+  have h1 : e1 ∈ F.filter (fun e => w ∈ e) := by rw [heq]; simp
+  have h2 : e2 ∈ F.filter (fun e => w ∈ e) := by rw [heq]; simp
+  obtain ⟨p, hp, m1, he1, -⟩ := minF_edge hF (Finset.mem_filter.mp h1).1
+  obtain ⟨q, hq, m2, he2, -⟩ := minF_edge hF (Finset.mem_filter.mp h2).1
+  have hw1 := (Finset.mem_filter.mp h1).2; have hw2 := (Finset.mem_filter.mp h2).2
+  rw [he1, Sym2.mem_iff] at hw1; rw [he2, Sym2.mem_iff] at hw2
+  have hm1 : m1 = m := by
+    rcases hw1 with h | h
+    · have := congrArg (fun a : Atom => a.1) h; simp [upA, w] at this
+    · have := congrArg (fun a : Atom => a.2.1) h; simpa [w] using this.symm
+  have hm2 : m2 = m := by
+    rcases hw2 with h | h
+    · have := congrArg (fun a : Atom => a.1) h; simp [upA, w] at this
+    · have := congrArg (fun a : Atom => a.2.1) h; simpa [w] using this.symm
+  subst hm1; subst hm2
+  refine ⟨p, hp, q, hq, fun hpq => hne (by rw [he1, he2, hpq]), by rw [heq, he1, he2]⟩
+
+end LoopEqualityProof
