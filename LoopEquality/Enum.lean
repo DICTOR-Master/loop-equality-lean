@@ -128,4 +128,76 @@ theorem mem_ext {σ : ℤ → ZMod 3} {k : ℤ} : ∀ (n : ℕ) (p : List Atom),
         ⟨q', by rw [hrest], by simpa using hq, by rw [hrest]; exact hnd', fun y hy => hf y (by simp [hy]),
           by rw [hrest]; exact hc'⟩
 
+/-! ## No path is listed twice -/
+
+theorem cand_nodup (w : Atom) : (cand w).Nodup := by
+  obtain ⟨j, p, u⟩ := w
+  unfold cand
+  simp only
+  have hinj1 : Function.Injective (fun d : ℤ × ℤ => ((j + 1, p + d, (0 : Fin 2)) : Atom)) := by
+    intro d e h; simpa using h
+  have hinj2 : Function.Injective (fun d : ℤ × ℤ => ((j - 1, p - d, (1 : Fin 2)) : Atom)) := by
+    intro d e h; simpa using h
+  have hsv : svList.Nodup := by decide
+  refine List.nodup_cons.mpr ⟨?_, List.nodup_append.mpr ⟨hsv.map hinj1, hsv.map hinj2, ?_⟩⟩
+  · simp only [List.mem_append, List.mem_map, not_or, not_exists, not_and]
+    constructor <;> intro d _ h <;> simp only [Prod.mk.injEq] at h <;> omega
+  · intro x hx y hy hxy
+    obtain ⟨d, -, rfl⟩ := List.mem_map.mp hx
+    obtain ⟨e, -, rfl⟩ := List.mem_map.mp hy
+    simp only [Prod.mk.injEq] at hxy; omega
+
+theorem nbrs_nodup (σ : ℤ → ZMod 3) (w : Atom) : (nbrs σ w).Nodup := (cand_nodup w).filter _
+
+theorem ext_nodup {σ : ℤ → ZMod 3} {k : ℤ} : ∀ (n : ℕ) (p : List Atom), p ≠ [] → p.Nodup → BondChain σ p →
+    (ext σ k n p).Nodup
+  | 0, p, _, _, _ => List.nodup_singleton _
+  | n + 1, [], hne, _, _ => absurd rfl hne
+  | n + 1, h :: r, _, hnd, hc => by
+    simp only [ext]
+    refine List.nodup_flatMap.mpr ⟨?_, ?_⟩
+    · intro x hx
+      split_ifs with hxf
+      · exact ext_nodup n (x :: h :: r) (List.cons_ne_nil _ _) (List.nodup_cons.mpr ⟨hxf.2, hnd⟩)
+          ⟨bond_symm (mem_nbrs.mp hx), hc⟩
+      · exact List.nodup_nil
+    · refine (nbrs_nodup σ h).imp_of_mem ?_
+      intro x y hx hy hxy
+      simp only [Function.onFun]
+      split_ifs with h1 h2 h2
+      · rw [List.disjoint_left]
+        intro l hl1 hl2
+        have s1 := (mem_ext n (x :: h :: r) (List.cons_ne_nil _ _) (List.nodup_cons.mpr ⟨h1.2, hnd⟩)
+          ⟨bond_symm (mem_nbrs.mp hx), hc⟩ l).mp hl1
+        have s2 := (mem_ext n (y :: h :: r) (List.cons_ne_nil _ _) (List.nodup_cons.mpr ⟨h2.2, hnd⟩)
+          ⟨bond_symm (mem_nbrs.mp hy), hc⟩ l).mp hl2
+        obtain ⟨q, e1, hq, -⟩ := s1
+        obtain ⟨q', e2, hq', -⟩ := s2
+        have := List.append_inj (e1.symm.trans e2) (hq.trans hq'.symm)
+        exact hxy (List.cons.inj this.2).1
+      all_goals simp
+
+/-- **Arcs from the enumeration.** -/
+theorem fc_two_enum {τ : ℤ → ZMod 3} {k : ℤ} {a b : ℤ × ℤ} (hab : a ≠ b) (i : ℕ) :
+    Fc τ k {a, b} (pr2 a b) i = ((ext τ k i [upA k b]).filter (fun l => l.head? == some (upA k a))).length := by
+  rw [fc_two_paths hab]
+  have hnd := ext_nodup (σ := τ) (k := k) i [upA k b] (List.cons_ne_nil _ _) (List.nodup_singleton _) trivial
+  rw [← List.toFinset_card_of_nodup (hnd.filter _), ← Set.ncard_coe_finset]
+  congr 2; ext l
+  simp only [FarPaths, Set.mem_setOf_eq, List.coe_toFinset, List.mem_filter, beq_iff_eq]
+  rw [mem_ext i [upA k b] (List.cons_ne_nil _ _) (List.nodup_singleton _) trivial]
+  constructor
+  · rintro ⟨hh, hl, hnd', hlen, hbond, hfar⟩
+    obtain ⟨q, rfl⟩ : ∃ q, l = q ++ [upA k b] := by
+      rcases List.eq_nil_or_concat l with h0 | ⟨q, x, h0⟩
+      · rw [h0] at hh; simp at hh
+      · refine ⟨q, ?_⟩; rw [h0] at hl ⊢; simp at hl; rw [List.concat_eq_append, hl]
+    refine ⟨⟨q, rfl, by simpa using hlen, hnd', fun x hx => hfar x (by simp [hx]), (bondChain_iff_edges _).mpr hbond⟩, hh⟩
+  · rintro ⟨⟨q, rfl, hq, hnd', hfar, hc⟩, hh⟩
+    refine ⟨hh, by simp, hnd', by simp [hq], (bondChain_iff_edges _).mp hc, ?_⟩
+    intro x hx
+    rcases List.mem_append.mp hx with hx | hx
+    · exact hfar x hx
+    · rw [List.mem_singleton.mp hx]; exact isFar_upA k b
+
 end LoopEqualityProof
