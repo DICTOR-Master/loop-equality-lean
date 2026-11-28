@@ -578,4 +578,61 @@ theorem swapF_minF {τ : ℤ → ZMod 3} {k : ℤ} {Q : Finset (ℤ × ℤ)} {F 
     rw [bondS_mk]; exact swap_bond hF he hqF
   · rw [hcard]; exact hF.2
 
+/-! ## Same pairing, the swap undoes itself, equal counts -/
+
+theorem share_iff {τ : ℤ → ZMod 3} {k : ℤ} {Q : Finset (ℤ × ℤ)} {F : Finset (Sym2 Atom)} (hF : MinF τ k Q F)
+    {p q : ℤ × ℤ} (hp : p ∈ Q) (hq : q ∈ Q) (hpq : p ≠ q) :
+    (∃ m : ℤ × ℤ, s(upA k p, (k + 1, m, 0)) ∈ swapF k F ∧ s(upA k q, (k + 1, m, 0)) ∈ swapF k F) ↔
+      (∃ m : ℤ × ℤ, s(upA k p, (k + 1, m, 0)) ∈ F ∧ s(upA k q, (k + 1, m, 0)) ∈ F) := by
+  constructor
+  · rintro ⟨x, hpx, hqx⟩
+    obtain ⟨f1, hf1, i1⟩ := swapF_mem.mp hpx
+    obtain ⟨r1, hr1, t1, ht1, n1, hrt1, rfl, htF1, img1, -, -⟩ := swap_edge hF hf1
+    obtain ⟨f2, hf2, i2⟩ := swapF_mem.mp hqx
+    obtain ⟨r2, hr2, t2, ht2, n2, hrt2, rfl, htF2, img2, -, -⟩ := swap_edge hF hf2
+    rw [img1] at i1; rw [img2] at i2
+    have e1 : r1 = p ∧ r1 + t1 - n1 = x := by
+      rcases Sym2.eq_iff.mp i1 with ⟨h1, h2⟩ | ⟨h1, -⟩
+      · exact ⟨upA_inj h1, by have := congrArg (fun a : Atom => a.2.1) h2; simpa using this⟩
+      · exact absurd h1 upA_ne_mid
+    have e2 : r2 = q ∧ r2 + t2 - n2 = x := by
+      rcases Sym2.eq_iff.mp i2 with ⟨h1, h2⟩ | ⟨h1, -⟩
+      · exact ⟨upA_inj h1, by have := congrArg (fun a : Atom => a.2.1) h2; simpa using this⟩
+      · exact absurd h1 upA_ne_mid
+    have hn : n1 = n2 := swap_mid_inj hF hr1 ht1 hr2 ht2 hrt1 hrt2 hf1 htF1 hf2 htF2 (e1.2.trans e2.2.symm)
+    refine ⟨n1, ?_, ?_⟩
+    · rw [← e1.1]; exact hf1
+    · rw [← e2.1, hn]; exact hf2
+  · rintro ⟨m, hpF, hqF⟩
+    refine ⟨p + q - m, ?_, ?_⟩
+    · have := mid_deg hF hp hq hpq hpF hqF
+      have h : s(upA k p, ((k + 1, p + q - m, 0) : Atom)) ∈ (swapF k F).filter
+          (fun e => ((k + 1, p + q - m, 0) : Atom) ∈ e) := by rw [this]; simp
+      exact (Finset.mem_filter.mp h).1
+    · have := mid_deg hF hp hq hpq hpF hqF
+      have h : s(upA k q, ((k + 1, p + q - m, 0) : Atom)) ∈ (swapF k F).filter
+          (fun e => ((k + 1, p + q - m, 0) : Atom) ∈ e) := by rw [this]; simp
+      exact (Finset.mem_filter.mp h).1
+
+theorem swapF_pair {τ : ℤ → ZMod 3} {k : ℤ} {Q : Finset (ℤ × ℤ)} {F : Finset (Sym2 Atom)} (hF : MinF τ k Q F) :
+    pairF k (swapF k F) Q = pairF k F Q := by
+  have hF' := swapF_minF hF
+  ext ⟨p, q⟩
+  simp only [pairF, Finset.mem_filter, Finset.mem_product]
+  constructor
+  · rintro ⟨⟨hp, hq⟩, hc⟩
+    refine ⟨⟨hp, hq⟩, (minF_conn hF hp hq).mpr ?_⟩
+    rcases (minF_conn hF' hp hq).mp hc with h | h
+    · left; exact h
+    · by_cases hpq : p = q
+      · left; exact hpq
+      · right; exact (share_iff hF hp hq hpq).mp h
+  · rintro ⟨⟨hp, hq⟩, hc⟩
+    refine ⟨⟨hp, hq⟩, (minF_conn hF' hp hq).mpr ?_⟩
+    rcases (minF_conn hF hp hq).mp hc with h | h
+    · left; exact h
+    · by_cases hpq : p = q
+      · left; exact hpq
+      · right; exact (share_iff hF hp hq hpq).mpr h
+
 end LoopEqualityProof
