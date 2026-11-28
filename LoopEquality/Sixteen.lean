@@ -3,6 +3,7 @@ module
 public import Mathlib
 public import LoopEquality.Regroup
 public import LoopEquality.MinRoot
+public import LoopEquality.Split
 
 @[expose] public section
 
@@ -145,5 +146,55 @@ theorem sumWc_16_iff {σ : ℤ → ZMod 3} {v : Atom} {k : ℤ} {c : ℤ × ℤ}
   simp only [Finset.sum_add_distrib]
   rw [minRoot_zero hc hv, zero_add]
   rfl
+
+/-! ## The shifts of `v` that can matter for a shape -/
+
+/-- Shifts `f` with `v + 3 f` within 12 of a point of `S`. -/
+def T16 (v : Atom) (S : Finset (ℤ × ℤ)) : Finset (ℤ × ℤ) :=
+  S.biUnion (fun p =>
+    Finset.Icc ((p.1 - v.2.1.1 - 12) / 3 - 1) ((p.1 - v.2.1.1 + 12) / 3 + 1) ×ˢ
+    Finset.Icc ((p.2 - v.2.1.2 - 12) / 3 - 1) ((p.2 - v.2.1.2 + 12) / 3 + 1))
+
+/-- An atom on a root linkage with `r` edges at `S` lies within `2 r` of a point of `S`. -/
+theorem near_of_Wc {σ : ℤ → ZMod 3} {a : Atom} {k : ℤ} {S : Finset (ℤ × ℤ)} {M : Finset ((ℤ × ℤ) × (ℤ × ℤ))}
+    {r : ℕ} (h : Wc σ a k S M r ≠ 0) :
+    ∃ p ∈ S, |a.2.1.1 - p.1| ≤ 2 * r ∧ |a.2.1.2 - p.2| ≤ 2 * r := by
+  rw [Wc_mir] at h
+  obtain ⟨F, hF, hw⟩ := Set.nonempty_of_ncard_ne_zero (by exact_mod_cast h)
+  obtain ⟨e, he, hae⟩ := exists_edge_of_degS hw
+  have hbox := farL_in_box hF.1 he
+  rw [hF.2.1] at hbox
+  induction e using Sym2.ind with
+  | _ x y =>
+    rw [Finset.mk_mem_sym2_iff] at hbox
+    have hin : mirA a ∈ S.biUnion (fun p => box (upA (-k) p) (2 * r)) := by
+      rcases Sym2.mem_iff.mp hae with h1 | h1
+      · rw [h1]; exact hbox.1
+      · rw [h1]; exact hbox.2
+    obtain ⟨p, hp, hb⟩ := Finset.mem_biUnion.mp hin
+    simp only [box, upA, mirA, Finset.mem_product, Finset.mem_Icc, Finset.mem_univ, and_true] at hb
+    refine ⟨p, hp, ?_, ?_⟩ <;> rw [abs_le] <;> constructor <;> omega
+
+theorem mem_T16 {σ : ℤ → ZMod 3} {k : ℤ} {c : ℤ × ℤ} {v : Atom} {S : Finset (ℤ × ℤ)} {f : ℤ × ℤ}
+    (h : G16 σ k c (posA (sc f) v) S ≠ 0) : f ∈ T16 v S := by
+  unfold G16 at h
+  obtain ⟨x, -, hne⟩ := Finset.exists_ne_zero_of_sum_ne_zero h
+  split_ifs at hne with hcond
+  · have hW := left_ne_zero_of_mul hne
+    obtain ⟨p, hp, h1, h2⟩ := near_of_Wc hW
+    rw [hcond.2.1] at h1 h2
+    simp only [posA, sc, Prod.fst_add, Prod.snd_add] at h1 h2
+    rw [abs_le] at h1 h2
+    refine Finset.mem_biUnion.mpr ⟨p, hp, Finset.mem_product.mpr ⟨Finset.mem_Icc.mpr ⟨?_, ?_⟩, Finset.mem_Icc.mpr ⟨?_, ?_⟩⟩⟩ <;>
+      push_cast at h1 h2 <;> omega
+  · exact absurd rfl hne
+
+/-- **Regrouped form of the (6, 6) sum**, for any list `Z` of class representatives containing every class that
+carries a non-zero term. -/
+theorem sum16_regroup {σ : ℤ → ZMod 3} {k : ℤ} {c : ℤ × ℤ} (hc : GoodCentre σ k c) {v : Atom} (hv : ¬ IsFar k v)
+    (Z : Finset (Finset (ℤ × ℤ))) (hZ : ∀ P, G16 σ k c v P ≠ 0 → nrm P ∈ Z) (hZn : ∀ S ∈ Z, nrm S = S) :
+    ∑ P ∈ famP σ v 16 k c, G16 σ k c v P = ∑ S ∈ Z, ∑ f ∈ T16 v S, G16 σ k c (posA (sc f) v) S :=
+  regroup (G16 σ k c) v (fun f a P => G16_translate σ k c (goodVec_sc f) a P) _ (fun P h => (G16_support hc hv h).1)
+    (fun P h => (G16_support hc hv h).2) Z hZ hZn (T16 v) (fun S f h => mem_T16 h)
 
 end LoopEqualityProof
