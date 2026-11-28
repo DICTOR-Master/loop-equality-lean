@@ -14,6 +14,7 @@ public import LoopEquality.BSym
 public import LoopEquality.SingleArc
 public import LoopEquality.Minimal
 public import LoopEquality.Translate
+public import LoopEquality.Relabel
 
 @[expose] public section
 
@@ -201,5 +202,75 @@ theorem cond_mid {τ : ℤ → ZMod 3} {k : ℤ} {p q m0 : ℤ × ℤ} (hc : Goo
   have a2 : s(upA k p, ((k + 1, m0, 0) : Atom)) ∈ (swapF k (F.image (htS c))).filter (fun e => ((k + 1, m0, 0) : Atom) ∈ e) := by
     rw [hd]; simp
   exact ⟨(Finset.mem_filter.mp a2).1, (Finset.mem_filter.mp a1).1⟩
+
+/-! ## The root side by the mirror -/
+
+theorem mirA_loA (k : ℤ) (p : ℤ × ℤ) : mirA (loA k p) = upA (-k) p := by
+  unfold mirA loA upA; simp
+
+theorem mirS_mirS' (σ : ℤ → ZMod 3) : mirS (mirS σ) = σ := by funext i; simp [mirS]
+
+/-- A root linkage, mirrored, is a far linkage of the mirrored stacking with the same ends, pairing and size. -/
+theorem rootL_mir {σ : ℤ → ZMod 3} {k : ℤ} {P : Finset (ℤ × ℤ)} {R : Finset (Sym2 Atom)} (hR : RootL σ k P R) :
+    FarL (mirS σ) (-k) P (R.image mirE) ∧ pairF (-k) (R.image mirE) P = pairR k R P := by
+  have hinv : ∀ a, mirA (mirA a) = a := mirA_mirA
+  have hends : (P.image (loA k)).image mirA = P.image (upA (-k)) := by
+    rw [Finset.image_image]; exact Finset.image_congr (fun p _ => mirA_loA k p)
+  refine ⟨⟨?_, ?_, ?_⟩, ?_⟩
+  · rw [← hends]; exact linkage_image hinv hR.1
+  · intro e he w hw
+    obtain ⟨f, hf, rfl⟩ := Finset.mem_image.mp he
+    obtain ⟨a, ha, rfl⟩ := Sym2.mem_map.mp hw
+    exact isFar_mirA.mpr (hR.2.1 f hf a ha)
+  · intro e he
+    obtain ⟨f, hf, rfl⟩ := Finset.mem_image.mp he
+    have hb := hR.2.2 f hf
+    induction f using Sym2.ind with
+    | _ a b => rw [bondS_mk] at hb; show BondS _ s(mirA a, mirA b); rw [bondS_mk]; exact bond_mirA hb
+  · ext ⟨p, q⟩
+    simp only [pairF, pairR, Finset.mem_filter, Finset.mem_product]
+    rw [← mirA_loA, ← mirA_loA]
+    exact and_congr_right (fun _ => (conn_image hinv R (loA k p) (loA k q)).symm)
+
+theorem farL_mir {σ : ℤ → ZMod 3} {k : ℤ} {P : Finset (ℤ × ℤ)} {F : Finset (Sym2 Atom)}
+    (hF : FarL (mirS σ) (-k) P F) : RootL σ k P (F.image mirE) := by
+  have hinv : ∀ a, mirA (mirA a) = a := mirA_mirA
+  have hends : (P.image (upA (-k))).image mirA = P.image (loA k) := by
+    rw [Finset.image_image]; apply Finset.image_congr; intro p _
+    show mirA (upA (-k) p) = loA k p
+    have := mirA_loA k p; rw [← this, mirA_mirA]
+  refine ⟨?_, ?_, ?_⟩
+  · rw [← hends]; exact linkage_image hinv hF.1
+  · intro e he w hw
+    obtain ⟨f, hf, rfl⟩ := Finset.mem_image.mp he
+    obtain ⟨a, ha, rfl⟩ := Sym2.mem_map.mp hw
+    intro h
+    have : IsFar (-k) (mirA (mirA a)) := by rw [mirA_mirA]; exact hF.2.1 f hf a ha
+    exact (isFar_mirA.mp this) h
+  · intro e he
+    obtain ⟨f, hf, rfl⟩ := Finset.mem_image.mp he
+    have hb := hF.2.2 f hf
+    induction f using Sym2.ind with
+    | _ a b =>
+      rw [bondS_mk] at hb; show BondS _ s(mirA a, mirA b); rw [bondS_mk]
+      have := bond_mirA hb; rwa [mirS_mirS'] at this
+
+/-- **Root counts through `v` are far counts through the mirrored `v`.** -/
+theorem Wc_mir (σ : ℤ → ZMod 3) (v : Atom) (k : ℤ) (P : Finset (ℤ × ℤ)) (M : Finset ((ℤ × ℤ) × (ℤ × ℤ))) (r : ℕ) :
+    Wc σ v k P M r = ({F | F ∈ FarSet (mirS σ) (-k) P M r ∧ 0 < degS F (mirA v)} : Set (Finset (Sym2 Atom))).ncard := by
+  unfold Wc; congr 1
+  apply Set.ncard_congr (fun R _ => R.image mirE)
+  · rintro R ⟨hR, hv, hr, hM⟩
+    obtain ⟨h1, h2⟩ := rootL_mir hR
+    exact ⟨⟨h1, by rw [Finset.card_image_of_injective _ mirE_injective, hr], by rw [h2, hM]⟩, by rw [degS_mirE]; exact hv⟩
+  · intro R₁ R₂ _ _ h; exact Finset.image_injective mirE_injective h
+  · rintro F ⟨⟨hF, hs, hN⟩, hv⟩
+    have hR := farL_mir hF
+    refine ⟨F.image mirE, ⟨hR, ?_, ?_, ?_⟩, image_mirE_mirE F⟩
+    · have h := degS_mirE F (mirA v)
+      rw [mirA_mirA] at h; rw [h]; exact hv
+    · rw [Finset.card_image_of_injective _ mirE_injective, hs]
+    · have := (rootL_mir hR).2
+      rw [image_mirE_mirE] at this; rw [← this, hN]
 
 end LoopEqualityProof
