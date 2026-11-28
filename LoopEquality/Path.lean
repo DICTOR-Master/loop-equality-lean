@@ -261,4 +261,47 @@ theorem arc_to_path : ∀ (n : ℕ) (F : Finset (Sym2 Atom)) (x y : Atom), F.car
     · rw [List.getLast?_cons_cons]; exact hl
     · rw [pathEdges_cons2, hE, hins]
 
+/-! ## The path of an arc is unique -/
+
+theorem pathEdges_ne_empty {l : List Atom} (h : 2 ≤ l.length) : pathEdges l ≠ ∅ := by
+  match l, h with
+  | a :: b :: t, _ => rw [pathEdges_cons2]; exact Finset.insert_ne_empty _ _
+
+/-- **Uniqueness.** Two simple paths from the same atom with the same edges are equal. -/
+theorem path_unique : ∀ (l₁ l₂ : List Atom) (x : Atom), l₁.head? = some x → l₂.head? = some x → l₁.Nodup → l₂.Nodup →
+    2 ≤ l₁.length → 2 ≤ l₂.length → pathEdges l₁ = pathEdges l₂ → l₁ = l₂
+  | y :: b₁ :: t₁, z :: b₂ :: t₂, x, h1, h2, n1, n2, _, _, hE => by
+    simp only [List.head?_cons, Option.some.injEq] at h1 h2
+    have hyz : z = y := h2.trans h1.symm
+    rw [hyz] at n2 hE ⊢
+    have hx1 : y ∉ b₁ :: t₁ := (List.nodup_cons.mp n1).1
+    have hx2 : y ∉ b₂ :: t₂ := (List.nodup_cons.mp n2).1
+    have hmem : s(y, b₁) ∈ pathEdges (y :: b₂ :: t₂) := by rw [← hE, pathEdges_cons2]; exact Finset.mem_insert_self _ _
+    rw [pathEdges_cons2, Finset.mem_insert] at hmem
+    have hb : b₁ = b₂ := by
+      rcases hmem with h | h
+      · rcases Sym2.eq_iff.mp h with ⟨-, h⟩ | ⟨h, -⟩
+        · exact h
+        · exact absurd (h ▸ List.mem_cons_self) hx2
+      · exact absurd (atom_of_pathEdges h y (Sym2.mem_mk_left _ _)) hx2
+    rw [← hb] at n2 hE hx2 ⊢
+    have hn1 : s(y, b₁) ∉ pathEdges (b₁ :: t₁) := fun h => hx1 (atom_of_pathEdges h y (Sym2.mem_mk_left _ _))
+    have hn2 : s(y, b₁) ∉ pathEdges (b₁ :: t₂) := fun h => hx2 (atom_of_pathEdges h y (Sym2.mem_mk_left _ _))
+    have hE' : pathEdges (b₁ :: t₁) = pathEdges (b₁ :: t₂) := by
+      have e1 := Finset.erase_insert hn1; have e2 := Finset.erase_insert hn2
+      rw [pathEdges_cons2, pathEdges_cons2] at hE
+      rw [← e1, ← e2, hE]
+    cases t₁ with
+    | nil =>
+      cases t₂ with
+      | nil => rfl
+      | cons c t => exact absurd hE'.symm (pathEdges_ne_empty (l := b₁ :: c :: t) (by simp))
+    | cons c t =>
+      cases t₂ with
+      | nil => exact absurd hE' (pathEdges_ne_empty (l := b₁ :: c :: t) (by simp))
+      | cons c' t' =>
+        have := path_unique (b₁ :: c :: t) (b₁ :: c' :: t') b₁ rfl rfl (List.nodup_cons.mp n1).2
+          (List.nodup_cons.mp n2).2 (by simp) (by simp) hE'
+        rw [this]
+
 end LoopEqualityProof
