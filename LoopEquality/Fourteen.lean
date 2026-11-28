@@ -201,4 +201,204 @@ theorem Wcen_bad {σ : ℤ → ZMod 3} {k : ℤ} {v : Atom} {c' : ℤ × ℤ} {P
     constructor <;> ring
   rw [this]; simp
 
+/-! ## The cancellation -/
+
+/-- The surviving terms at one centre. -/
+noncomputable def f14 (σ : ℤ → ZMod 3) (v : Atom) (k : ℤ) (c c' : ℤ × ℤ) (P : Finset (ℤ × ℤ)) : ℤ :=
+  ∑ x ∈ idxSet 14 P P (OneCycleRel P),
+    if P.card = 4 ∧ x.2.1 = 4 then Wcen (mirS σ) (-k) (mirA v) c' P x.1.1 * Af σ k c P x.1.2 x.2.2 else 0
+
+theorem f14_g {σ : ℤ → ZMod 3} {v : Atom} {k : ℤ} {c c' : ℤ × ℤ} (hc : GoodCentre σ k c) (hc' : GoodCentre σ k c')
+    (P : Finset (ℤ × ℤ)) : f14 σ v k c c' (gP c' P) = - f14 σ v k c c' P := by
+  unfold f14
+  rw [← Finset.sum_neg_distrib]
+  symm
+  apply Finset.sum_nbij' (fun x => ((gM c' x.1.1, gM c' x.1.2), x.2)) (fun x => ((gM c' x.1.1, gM c' x.1.2), x.2))
+  · intro x hx; exact idx_g_mem hx
+  · intro x hx; have := idx_g_mem (c := c') hx; rwa [gP_gP] at this
+  · intro x _; simp [gM_gM]
+  · intro x _; simp [gM_gM]
+  · intro x _
+    simp only [card_gP]
+    split_ifs
+    · rw [Wcen_g (good_mirS hc'), Af_any_centre hc hc']; ring
+    · simp
+
+theorem f14_support {σ : ℤ → ZMod 3} {v : Atom} {k : ℤ} {c c' : ℤ × ℤ} (hc : GoodCentre σ k c)
+    (hv : ¬ IsFar k v) {P : Finset (ℤ × ℤ)} (hP : P.Nonempty) (hV : ∀ p ∈ P, BondS σ (vert k p))
+    (h : f14 σ v k c c' P ≠ 0) : P ⊆ window v 14 := by
+  unfold f14 at h
+  obtain ⟨x, hx, hne⟩ := Finset.exists_ne_zero_of_sum_ne_zero h
+  split_ifs at hne with hcond
+  · have hW := left_ne_zero_of_mul hne
+    have hA := right_ne_zero_of_mul hne
+    have hx' := Finset.mem_filter.mp hx
+    have hWc : Wc σ v k P x.1.1 x.2.1 ≠ 0 := by
+      unfold Wcen at hW
+      obtain ⟨F, hF, hw, -⟩ := Set.nonempty_of_ncard_ne_zero (by exact_mod_cast hW)
+      rw [show x.2.1 = P.card by omega, Wc_mir]
+      have hfin : ({F | F ∈ FarSet (mirS σ) (-k) P x.1.1 P.card ∧ 0 < degS F (mirA v)} :
+          Set (Finset (Sym2 Atom))).Finite := (minFar_finite _ _ P x.1.1).subset (fun F hF => hF.1)
+      have := (Set.ncard_pos hfin).mpr ⟨F, hF, hw⟩
+      exact_mod_cast this.ne'
+    have := window_of_term hc hv hP hV hx'.2.2 hWc hA
+    rwa [hx'.2.1] at this
+  · exact absurd rfl hne
+
+theorem f14_sum {σ : ℤ → ZMod 3} {v : Atom} {k : ℤ} {c c' : ℤ × ℤ} (hc : GoodCentre σ k c)
+    (hc' : GoodCentre σ k c') (hv : ¬ IsFar k v) : ∑ P ∈ famP σ v 14 k c, f14 σ v k c c' P = 0 := by
+  rw [← Finset.sum_filter_ne_zero]
+  apply Finset.sum_involution (fun P _ => gP c' P)
+  · intro P _; rw [f14_g hc hc']; ring
+  · intro P _ hne heq
+    have := f14_g (v := v) hc hc' P; rw [heq] at this
+    exact hne (by linarith)
+  · intro P hP
+    obtain ⟨hP1, hP2⟩ := Finset.mem_filter.mp hP
+    simp only [famP, Finset.mem_filter, Finset.mem_powerset] at hP1
+    obtain ⟨-, hne, hV⟩ := hP1
+    have hV' : ∀ p ∈ gP c' P, BondS σ (vert k p) := fun p hp => by
+      have := bondS_vert_g hc' (hV _ (mem_gP.mp hp)); rwa [sub_sub_cancel] at this
+    have hne' : (gP c' P).Nonempty := by
+      obtain ⟨q, hq⟩ := hne; exact ⟨c' - q, mem_gP.mpr (by rwa [sub_sub_cancel])⟩
+    have hf : f14 σ v k c c' (gP c' P) ≠ 0 := by rw [f14_g hc hc']; exact neg_ne_zero.mpr hP2
+    refine Finset.mem_filter.mpr ⟨?_, hf⟩
+    simp only [famP, Finset.mem_filter, Finset.mem_powerset]
+    exact ⟨(f14_support hc hv hne' hV' hf).trans Finset.subset_union_left, hne', hV'⟩
+  · intro P _; exact gP_gP c' P
+
+/-- At `l = 14` each term is its surviving part, split by the centre. -/
+theorem term14 {σ : ℤ → ZMod 3} {v : Atom} {k : ℤ} {c : ℤ × ℤ} (hc : GoodCentre σ k c) {P : Finset (ℤ × ℤ)}
+    (hP : P ∈ famP σ v 14 k c) {x} (hx : x ∈ idxSet 14 P P (OneCycleRel P)) :
+    Wc σ v k P x.1.1 x.2.1 * Af σ k c P x.1.2 x.2.2 =
+      ∑ c' ∈ cenSet (mirA v), (if P.card = 4 ∧ x.2.1 = 4 then
+        Wcen (mirS σ) (-k) (mirA v) c' P x.1.1 * Af σ k c P x.1.2 x.2.2 else 0) := by
+  have hsum := (Finset.mem_filter.mp hx).2.1
+  simp only [famP, Finset.mem_filter] at hP
+  obtain ⟨-, hne, hV⟩ := hP
+  by_cases hcond : P.card = 4 ∧ x.2.1 = 4
+  · simp only [if_pos hcond]
+    rw [← Finset.sum_mul, ← Wc_cen]
+    congr 2; omega
+  · simp only [if_neg hcond, Finset.sum_const_zero]
+    by_cases hr : x.2.1 < P.card
+    · rw [Wc_zero hr, zero_mul]
+    by_cases hs : x.2.2 < P.card
+    · rw [Af_zero hs, mul_zero]
+    by_cases hev : Even P.card
+    swap
+    · rw [Af_odd hev, mul_zero]
+    have hpos : 0 < P.card := Finset.card_pos.mpr hne
+    obtain ⟨t, ht⟩ := hev
+    have h24 : P.card = 2 ∨ P.card = 4 := by omega
+    rcases h24 with h2 | h4
+    · obtain ⟨a, b, hab, rfl⟩ := Finset.card_eq_two.mp h2
+      have ha := bondS_vert_iff.mp (hV a (by simp)); have hb := bondS_vert_iff.mp (hV b (by simp))
+      have : Af σ k c {a, b} x.1.2 x.2.2 = 0 := by unfold Af; rw [Fc_two hc ha hb]; simp
+      rw [this, mul_zero]
+    · by_cases hodd : Even x.2.1
+      swap
+      · rw [Wc_odd_size hodd, zero_mul]
+      obtain ⟨u, hu⟩ := hodd
+      have : x.2.2 = P.card := by omega
+      rw [this, Af_min hc, mul_zero]
+
+theorem sumWc_14 {σ : ℤ → ZMod 3} {v : Atom} {k : ℤ} {c : ℤ × ℤ} (hc : GoodCentre σ k c) (hv : ¬ IsFar k v) :
+    ∑ P ∈ famP σ v 14 k c, ∑ x ∈ idxSet 14 P P (OneCycleRel P), Wc σ v k P x.1.1 x.2.1 * Af σ k c P x.1.2 x.2.2 = 0 := by
+  have e1 : ∀ P ∈ famP σ v 14 k c,
+      ∑ x ∈ idxSet 14 P P (OneCycleRel P), Wc σ v k P x.1.1 x.2.1 * Af σ k c P x.1.2 x.2.2 =
+      ∑ c' ∈ cenSet (mirA v), ∑ x ∈ idxSet 14 P P (OneCycleRel P), (if P.card = 4 ∧ x.2.1 = 4 then
+        Wcen (mirS σ) (-k) (mirA v) c' P x.1.1 * Af σ k c P x.1.2 x.2.2 else 0) := fun P hP => by
+    rw [Finset.sum_congr rfl (fun x hx => term14 hc hP hx)]; exact Finset.sum_comm
+  rw [Finset.sum_congr rfl e1, Finset.sum_comm]
+  apply Finset.sum_eq_zero; intro c' _
+  by_cases hg : GoodCentre σ k c'
+  · have := f14_sum (v := v) hc hg hv; unfold f14 at this; exact this
+  · apply Finset.sum_eq_zero; intro P hP; apply Finset.sum_eq_zero; intro x _
+    simp only [famP, Finset.mem_filter] at hP
+    split_ifs
+    · rw [Wcen_bad hP.2.2 hg, zero_mul]
+    · rfl
+
+/-- **One flip keeps the polygons of length 14** through any atom below the cut. -/
+theorem flip_keeps_14 (σ : ℤ → ZMod 3) (k : ℤ) {v : Atom} (hv : ¬ IsFar k v) :
+    (Polys (flipAt σ k) v 14).ncard = (Polys σ v 14).ncard := by
+  set c := cDefault σ k
+  have hc : GoodCentre σ k c := goodCentre_cDefault σ k
+  have h := theoremB_sym (σ := σ) (v := v) (l := 14) hc hv
+  have hK := sumWc_14 (v := v) hc hv
+  have hz : ∑ P ∈ famP σ v 14 k c, ∑ x ∈ idxSet 14 P P (OneCycleRel P),
+      Aw σ v k c P x.1.1 x.2.1 * Af σ k c P x.1.2 x.2.2 = 0 := by
+    simp only [Aw, sub_mul, Finset.sum_sub_distrib]
+    have h2 : ∑ P ∈ famP σ v 14 k c, ∑ x ∈ idxSet 14 P P (OneCycleRel P),
+        Wc σ v k (gP c P) (gM c x.1.1) x.2.1 * Af σ k c P x.1.2 x.2.2 = 0 := by
+      have e : ∀ P, ∑ x ∈ idxSet 14 P P (OneCycleRel P), Wc σ v k (gP c P) (gM c x.1.1) x.2.1 * Af σ k c P x.1.2 x.2.2 =
+          - ∑ x ∈ idxSet 14 (gP c P) (gP c P) (OneCycleRel (gP c P)),
+            Wc σ v k (gP c P) x.1.1 x.2.1 * Af σ k c (gP c P) x.1.2 x.2.2 := fun P => by rw [sum_g]; ring
+      rw [Finset.sum_congr rfl (fun P _ => e P), Finset.sum_neg_distrib, neg_eq_zero, ← hK]
+      apply Finset.sum_nbij' (gP c) (gP c)
+      · intro P hP; exact famP_g hc hP
+      · intro P hP; exact famP_g hc hP
+      · intro P _; exact gP_gP c P
+      · intro P _; exact gP_gP c P
+      · intro P _; rfl
+    rw [hK, h2, sub_zero]
+  rw [hz] at h; omega
+
+/-! ## Theorem 5 (a) at l = 14 -/
+
+/-- From a one-flip law at `l`, Theorem 5 (a) at `l` (the assembly of `theorem5a_12`, for any `l`). -/
+theorem theorem5a_of_law {l : ℕ} (hF : FlipLaw (fun _ => True) l) {σ : ℤ → ZMod 3} (hσ : IsStacking σ) {v : Atom}
+    (hv : IsSite σ v) : (Polys σ v l).ncard = (Polys diamond (0, (0, 0), 0) l).ncard := by
+  have hFm : FlipLaw (mirQ (fun _ => True)) l := by rw [mirQ_true]; exact hF
+  rw [← polysQ_true, ← polysQ_true]
+  obtain ⟨j, p, u⟩ := v
+  set σ1 : ℤ → ZMod 3 := fun i => σ (i - -j) with hσ1
+  have h1 := ncard_true_shift σ (-j) (j, p, u) l
+  have hs1 : shiftA (-j) (j, p, u) = (0, p, u) := by simp [shiftA]
+  rw [hs1] at h1
+  have hσ1s : IsStacking σ1 := by
+    intro i h
+    apply hσ (i + j)
+    have h' : σ (i + 1 - -j) = σ (i - -j) := h
+    rwa [show i + 1 - -j = i + j + 1 by ring, show i - -j = i + j by ring] at h'
+  have hv1 : IsSite σ1 (0, p, u) := by unfold IsSite at hv ⊢; simpa [hσ1] using hv
+  obtain ⟨σ2, hσ2s, hv2, h2⟩ : ∃ σ2 : ℤ → ZMod 3, IsStacking σ2 ∧ IsSite σ2 (0, p, 0) ∧
+      (PolysQ (fun _ => True) σ1 (0, p, u) l).ncard = (PolysQ (fun _ => True) σ2 (0, p, 0) l).ncard := by
+    fin_cases u
+    · exact ⟨σ1, hσ1s, hv1, rfl⟩
+    · refine ⟨mirS σ1, mirS_isStacking hσ1s, ?_, ?_⟩
+      · have := isSite_mirA hv1; simpa [mirA] using this
+      · have := ncard_polysQ_mirror (fun _ => True) σ1 (0, p, 1) l
+        rw [mirQ_true] at this; simpa [mirA] using this
+  have hd : ((-p).1 : ZMod 3) = -σ2 0 ∧ ((-p).2 : ZMod 3) = -σ2 0 := by
+    unfold IsSite at hv2; simp only at hv2
+    refine ⟨?_, ?_⟩ <;> simp only [Prod.fst_neg, Prod.snd_neg, Int.cast_neg, hv2.1, hv2.2] <;> rfl
+  have h3 := ncard_true_pos σ2 hd (0, p, 0) l
+  have hp : posA (-p) (0, p, 0) = (0, (0, 0), 0) := by simp [posA]; rfl
+  rw [hp] at h3
+  set σ3 : ℤ → ZMod 3 := fun i => σ2 i + -σ2 0 with hσ3
+  have hσ3s : IsStacking σ3 := fun i h => hσ2s i (add_right_cancel h)
+  have hv3 : IsSite σ3 (0, (0, 0), 0) := by
+    unfold IsSite
+    refine ⟨?_, ?_⟩ <;> simp only [hσ3, Int.cast_zero] <;> exact (add_neg_cancel _).symm
+  have hvd : IsSite diamond (0, (0, 0), 0) := by unfold IsSite diamond; simp
+  have h4 := corollaryFL hF hFm hσ3s diamond_isStacking hv3 hvd
+  rw [h1, h2, h3, h4]
+
+theorem flipLaw_14 : FlipLaw (fun _ => True) 14 := by
+  intro τ k w hw; rw [polysQ_true, polysQ_true]; exact (flip_keeps_14 τ k hw).symm
+
+/-- **Theorem 5 (a) of #102 at l = 14.** -/
+theorem theorem5a_14 {σ : ℤ → ZMod 3} (hσ : IsStacking σ) {v : Atom} (hv : IsSite σ v) :
+    (Polys σ v 14).ncard = (Polys diamond (0, (0, 0), 0) 14).ncard := theorem5a_of_law flipLaw_14 hσ hv
+
+/-- **Theorem 5 (a) of #102 for l ≤ 15.** -/
+theorem theorem5a_upto15 {σ : ℤ → ZMod 3} (hσ : IsStacking σ) {v : Atom} (hv : IsSite σ v) {l : ℕ} (hl : l ≤ 15) :
+    (Polys σ v l).ncard = (Polys diamond (0, (0, 0), 0) l).ncard := by
+  rcases (show l ≤ 13 ∨ l = 14 ∨ l = 15 by omega) with h | rfl | rfl
+  · exact theorem5a_upto13 hσ hv h
+  · exact theorem5a_14 hσ hv
+  · exact theorem5a_odd σ diamond v _ (by decide)
+
 end LoopEqualityProof

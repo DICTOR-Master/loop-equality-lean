@@ -28,3 +28,4 @@ public import LoopEquality.Twelve
 public import LoopEquality.Theorem5
 public import LoopEquality.Translate
 import LoopEquality.Pairing14
+import LoopEquality.Fourteen
