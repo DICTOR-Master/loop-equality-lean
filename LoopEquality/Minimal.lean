@@ -303,4 +303,76 @@ theorem swap_mid_inj {τ : ℤ → ZMod 3} {k : ℤ} {Q : Finset (ℤ × ℤ)} {
   have := three_short r
   omega
 
+/-! ## Paths in a minimal far linkage -/
+
+theorem minF_conn {τ : ℤ → ZMod 3} {k : ℤ} {Q : Finset (ℤ × ℤ)} {G : Finset (Sym2 Atom)} (hG : MinF τ k Q G)
+    {p q : ℤ × ℤ} (hp : p ∈ Q) (hq : q ∈ Q) :
+    Conn G (upA k p) (upA k q) ↔ p = q ∨ ∃ m : ℤ × ℤ, s(upA k p, (k + 1, m, 0)) ∈ G ∧ s(upA k q, (k + 1, m, 0)) ∈ G := by
+  constructor
+  · intro h
+    -- the edge at p, its middle w and the partner q0
+    have h1 := hG.1.1.1 _ (Finset.mem_image_of_mem _ hp)
+    obtain ⟨e, he⟩ := Finset.card_pos.mp (by unfold degS at h1; omega : 0 < (G.filter (fun e => upA k p ∈ e)).card)
+    obtain ⟨heG, hpe⟩ := Finset.mem_filter.mp he
+    obtain ⟨p', hp', q0, hq0, m, hne, rfl, hq0G, -, -, -⟩ := swap_edge hG heG
+    have hpp : p' = p := by
+      rcases Sym2.mem_iff.mp hpe with h | h
+      · exact (upA_inj h).symm
+      · exact absurd h (fun h => by have := congrArg (fun a : Atom => a.1) h; simp [upA] at this)
+    subst hpp
+    set w : Atom := (k + 1, m, 0)
+    have hw : w ∈ atomsOf G := mem_atomsOf.mpr ⟨_, heG, Sym2.mem_mk_right _ _⟩
+    obtain ⟨a, ha, b, hb, hab, hfil⟩ := minF_mid hG hw
+    have reach : ∀ y, Conn G (upA k p') y → y = upA k p' ∨ y = w ∨ y = upA k q0 := by
+      intro y hy
+      induction hy with
+      | refl => left; rfl
+      | @tail b' y' _ hstep ih =>
+        obtain ⟨hbyG, hne'⟩ := hstep
+        rcases ih with rfl | rfl | rfl
+        · have := end_edge_unique hG.1 hp' hbyG heG (Sym2.mem_mk_left _ _) (Sym2.mem_mk_left _ _)
+          rcases Sym2.eq_iff.mp this with ⟨-, h2⟩ | ⟨h1, -⟩
+          · right; left; exact h2
+          · exact absurd h1 (fun h => by have := congrArg (fun a : Atom => a.1) h; simp [upA, w] at this)
+        · have : s(w, y') ∈ G.filter (fun e => w ∈ e) := Finset.mem_filter.mpr ⟨hbyG, Sym2.mem_mk_left _ _⟩
+          have hpw : s(upA k p', w) ∈ G.filter (fun e => w ∈ e) := Finset.mem_filter.mpr ⟨heG, Sym2.mem_mk_right _ _⟩
+          have hqw : s(upA k q0, w) ∈ G.filter (fun e => w ∈ e) := Finset.mem_filter.mpr ⟨hq0G, Sym2.mem_mk_right _ _⟩
+          have hdeg : (G.filter (fun e => w ∈ e)).card = 2 := by rw [hfil, Finset.card_pair (fun h => hab (by
+            rcases Sym2.eq_iff.mp h with ⟨h1, -⟩ | ⟨h1, h2⟩
+            · exact upA_inj h1
+            · exact absurd h2 (fun h => by have := congrArg (fun a : Atom => a.1) h; simp [upA, w] at this)))]
+          have hne2 : s(upA k p', w) ≠ s(upA k q0, w) := fun h => hne (by
+            rcases Sym2.eq_iff.mp h with ⟨h1, -⟩ | ⟨h1, h2⟩
+            · exact upA_inj h1
+            · exact absurd h2 (fun h => by have := congrArg (fun a : Atom => a.1) h; simp [upA, w] at this))
+          have hset : G.filter (fun e => w ∈ e) = {s(upA k p', w), s(upA k q0, w)} := by
+            symm; apply Finset.eq_of_subset_of_card_le
+            · intro x hx; simp only [Finset.mem_insert, Finset.mem_singleton] at hx
+              rcases hx with rfl | rfl; exacts [hpw, hqw]
+            · rw [hdeg, Finset.card_pair hne2]
+          rw [hset] at this
+          simp only [Finset.mem_insert, Finset.mem_singleton] at this
+          rcases this with h | h
+          · left; rcases Sym2.eq_iff.mp h with ⟨h1, -⟩ | ⟨-, h2⟩
+            · exact absurd h1 (fun h => by have := congrArg (fun a : Atom => a.1) h; simp [upA, w] at this)
+            · exact h2
+          · right; right; rcases Sym2.eq_iff.mp h with ⟨h1, -⟩ | ⟨-, h2⟩
+            · exact absurd h1 (fun h => by have := congrArg (fun a : Atom => a.1) h; simp [upA, w] at this)
+            · exact h2
+        · have := end_edge_unique hG.1 hq0 hbyG hq0G (Sym2.mem_mk_left _ _) (Sym2.mem_mk_left _ _)
+          rcases Sym2.eq_iff.mp this with ⟨-, h2⟩ | ⟨h1, -⟩
+          · right; left; exact h2
+          · exact absurd h1 (fun h => by have := congrArg (fun a : Atom => a.1) h; simp [upA, w] at this)
+    rcases reach _ h with h | h | h
+    · left; exact (upA_inj h).symm
+    · exact absurd h (fun h => by have := congrArg (fun a : Atom => a.1) h; simp [upA, w] at this)
+    · right; exact ⟨m, heG, (upA_inj h) ▸ hq0G⟩
+  · rintro (rfl | ⟨m, h1, h2⟩)
+    · exact Relation.ReflTransGen.refl
+    · have a1 : LAdj G (upA k p) (k + 1, m, 0) := ⟨h1, fun h => by
+        have := congrArg (fun a : Atom => a.1) h; simp [upA] at this⟩
+      have a2 : LAdj G (k + 1, m, 0) (upA k q) := ⟨by rw [Sym2.eq_swap]; exact h2, fun h => by
+        have := congrArg (fun a : Atom => a.1) h; simp [upA] at this⟩
+      exact (Relation.ReflTransGen.single a1).tail a2
+
 end LoopEqualityProof
