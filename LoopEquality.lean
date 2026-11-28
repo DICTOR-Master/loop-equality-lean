@@ -49,3 +49,5 @@ public import LoopEquality.Height
 public import LoopEquality.LetterLocal
 public import LoopEquality.Complete16
 public import LoopEquality.Final16
+public import LoopEquality.Data16
+public import LoopEquality.Law16
