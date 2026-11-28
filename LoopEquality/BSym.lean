@@ -141,4 +141,127 @@ theorem change_at {σ : ℤ → ZMod 3} {v : Atom} {l : ℕ} {k : ℤ} {c : ℤ 
   rw [ncard_flipParts_sum hc hP hV, ncard_partsCross_sum hP hV, ← Finset.sum_sub_distrib, ← Finset.sum_neg_distrib]
   apply Finset.sum_congr rfl; intro x _; unfold Af; ring
 
+/-! ## The family of crossing sets, closed under the half-turn -/
+
+theorem bondS_vert_iff {σ : ℤ → ZMod 3} {k : ℤ} {p : ℤ × ℤ} :
+    BondS σ (vert k p) ↔ ((p.1 : ZMod 3) = σ k ∧ (p.2 : ZMod 3) = σ k) := by
+  unfold vert; rw [bondS_mk]; unfold Bond IsSite
+  simp only
+  constructor
+  · rintro ⟨h, -, -⟩; exact h
+  · intro h; exact ⟨h, h, by simp⟩
+
+theorem bondS_vert_g {σ : ℤ → ZMod 3} {k : ℤ} {c : ℤ × ℤ} (hc : GoodCentre σ k c) {p : ℤ × ℤ}
+    (h : BondS σ (vert k p)) : BondS σ (vert k (c - p)) := by
+  rw [bondS_vert_iff] at h ⊢
+  unfold GoodCentre at hc
+  simp only [Prod.fst_sub, Prod.snd_sub, Int.cast_sub, hc.1, hc.2, h.1, h.2]
+  constructor <;> ring
+
+/-- The crossing sets of Theorem B, closed under the half-turn: nonempty subsets of the window and its half-turn
+whose vertical bonds are bonds. -/
+noncomputable def famP (σ : ℤ → ZMod 3) (v : Atom) (l : ℕ) (k : ℤ) (c : ℤ × ℤ) : Finset (Finset (ℤ × ℤ)) :=
+  (window v l ∪ gP c (window v l)).powerset.filter (fun P => P.Nonempty ∧ ∀ p ∈ P, BondS σ (vert k p))
+
+theorem famP_g {σ : ℤ → ZMod 3} {v : Atom} {l : ℕ} {k : ℤ} {c : ℤ × ℤ} (hc : GoodCentre σ k c)
+    {P : Finset (ℤ × ℤ)} (hP : P ∈ famP σ v l k c) : gP c P ∈ famP σ v l k c := by
+  simp only [famP, Finset.mem_filter, Finset.mem_powerset] at hP ⊢
+  obtain ⟨hsub, ⟨q, hq⟩, hV⟩ := hP
+  refine ⟨?_, ⟨c - q, mem_gP.mpr (by rwa [sub_sub_cancel])⟩, ?_⟩
+  · intro p hp
+    have h1 := hsub (mem_gP.mp hp)
+    rcases Finset.mem_union.mp h1 with h | h
+    · exact Finset.mem_union_right _ (mem_gP.mpr h)
+    · rw [mem_gP, sub_sub_cancel] at h; exact Finset.mem_union_left _ h
+  · intro p hp
+    have := bondS_vert_g hc (hV _ (mem_gP.mp hp)); rwa [sub_sub_cancel] at this
+
+theorem polysCross_window {σ : ℤ → ZMod 3} {v : Atom} {l : ℕ} {k : ℤ} {P : Finset (ℤ × ℤ)} {E : Finset (Sym2 Atom)}
+    (hE : E ∈ PolysCross σ v l k P) : P ⊆ window v l := by
+  obtain ⟨hpoly, hv, hcard, hP⟩ := hE
+  intro p hp
+  have hb := polygon_in_box hpoly hv ((hP p).mp hp)
+  rw [hcard, vert, Finset.mk_mem_sym2_iff] at hb
+  exact Finset.mem_image.mpr ⟨_, hb.1, rfl⟩
+
+/-- Outside the window the change vanishes. -/
+theorem change_zero {σ : ℤ → ZMod 3} {v : Atom} {l : ℕ} {k : ℤ} {c : ℤ × ℤ} (hc : GoodCentre σ k c)
+    (hv : ¬ IsFar k v) {P : Finset (ℤ × ℤ)} (hP : P.Nonempty) (hV : ∀ p ∈ P, BondS σ (vert k p))
+    (hw : ¬ P ⊆ window v l) :
+    ((FlipParts σ v l k P c).ncard : ℤ) - (PartsCross σ v l k P).ncard = 0 := by
+  rw [← theoremB_count hc hv hP hV, ← ncard_polysCross hv hP hV]
+  have e1 : PolysCross (flipAt σ k) v l k P = ∅ := Set.eq_empty_of_forall_notMem (fun E hE => hw (polysCross_window hE))
+  have e2 : PolysCross σ v l k P = ∅ := Set.eq_empty_of_forall_notMem (fun E hE => hw (polysCross_window hE))
+  rw [e1, e2]; simp
+
+/-! ## The symmetrisation -/
+
+theorem idx_g_mem {l : ℕ} {c : ℤ × ℤ} {P : Finset (ℤ × ℤ)} {x} (hx : x ∈ idxSet l P P (OneCycleRel P)) :
+    ((gM c x.1.1, gM c x.1.2), x.2) ∈ idxSet l (gP c P) (gP c P) (OneCycleRel (gP c P)) := by
+  simp only [idxSet, Finset.mem_filter, Finset.mem_product, Finset.mem_powerset] at hx ⊢
+  exact ⟨⟨⟨gM_sub hx.1.1.1, gM_sub hx.1.1.2⟩, hx.1.2⟩, by rw [card_gP]; exact hx.2.1, oneCycle_g hx.2.2⟩
+
+theorem sum_g (σ : ℤ → ZMod 3) (v : Atom) (l : ℕ) (k : ℤ) (c : ℤ × ℤ) (P : Finset (ℤ × ℤ)) :
+    ∑ x ∈ idxSet l (gP c P) (gP c P) (OneCycleRel (gP c P)), Wc σ v k (gP c P) x.1.1 x.2.1 * Af σ k c (gP c P) x.1.2 x.2.2 =
+      - ∑ x ∈ idxSet l P P (OneCycleRel P), Wc σ v k (gP c P) (gM c x.1.1) x.2.1 * Af σ k c P x.1.2 x.2.2 := by
+  rw [← Finset.sum_neg_distrib]
+  symm
+  apply Finset.sum_nbij' (fun x => ((gM c x.1.1, gM c x.1.2), x.2)) (fun x => ((gM c x.1.1, gM c x.1.2), x.2))
+  · intro x hx; exact idx_g_mem hx
+  · intro x hx; have := idx_g_mem (c := c) hx; rwa [gP_gP] at this
+  · intro x _; simp [gM_gM]
+  · intro x _; simp [gM_gM]
+  · intro x _; simp only; rw [Af_g]; ring
+
+/-- **Theorem B in #102's form.** For a good centre `c` of `σ` at `k` and `v` on the root side of `k`:
+`2 · (#polygons through v with l edges after the flip − before) = − Σ_P Σ_{(M, M', r, s)} A_w(P, M, r) · A_f(P, M', s)`,
+over the crossing sets `P` of `famP` (closed under the half-turn `g`) and the pairings `M, M'` of `P` closing into one
+cycle with `r + |P| + s = l`. -/
+theorem theoremB_sym {σ : ℤ → ZMod 3} {v : Atom} {l : ℕ} {k : ℤ} {c : ℤ × ℤ} (hc : GoodCentre σ k c)
+    (hv : ¬ IsFar k v) :
+    2 * (((Polys (flipAt σ k) v l).ncard : ℤ) - (Polys σ v l).ncard) =
+      - ∑ P ∈ famP σ v l k c, ∑ x ∈ idxSet l P P (OneCycleRel P), Aw σ v k c P x.1.1 x.2.1 * Af σ k c P x.1.2 x.2.2 := by
+  -- the change as a sum over famP
+  have hB := theoremB (v := v) (l := l) hc hv
+  have hext : ∑ P ∈ (window v l).powerset.filter (fun P => P.Nonempty ∧ ∀ p ∈ P, BondS σ (vert k p)),
+      (((FlipParts σ v l k P c).ncard : ℤ) - (PartsCross σ v l k P).ncard) =
+      ∑ P ∈ famP σ v l k c, (((FlipParts σ v l k P c).ncard : ℤ) - (PartsCross σ v l k P).ncard) := by
+    apply Finset.sum_subset
+    · intro P hP
+      simp only [famP, Finset.mem_filter, Finset.mem_powerset] at hP ⊢
+      exact ⟨hP.1.trans Finset.subset_union_left, hP.2⟩
+    · intro P hP hnot
+      simp only [famP, Finset.mem_filter, Finset.mem_powerset] at hP hnot
+      exact change_zero hc hv hP.2.1 hP.2.2 (fun h => hnot ⟨h, hP.2⟩)
+  have hD : ((Polys (flipAt σ k) v l).ncard : ℤ) - (Polys σ v l).ncard =
+      - ∑ P ∈ famP σ v l k c, ∑ x ∈ idxSet l P P (OneCycleRel P), Wc σ v k P x.1.1 x.2.1 * Af σ k c P x.1.2 x.2.2 := by
+    rw [hB, add_sub_cancel_left, hext, ← Finset.sum_neg_distrib]
+    apply Finset.sum_congr rfl
+    intro P hP
+    simp only [famP, Finset.mem_filter] at hP
+    exact change_at hc hP.2.1 hP.2.2
+  -- symmetrise: reindex P ↦ gP
+  set S := ∑ P ∈ famP σ v l k c, ∑ x ∈ idxSet l P P (OneCycleRel P), Wc σ v k P x.1.1 x.2.1 * Af σ k c P x.1.2 x.2.2
+  set S' := ∑ P ∈ famP σ v l k c, ∑ x ∈ idxSet l P P (OneCycleRel P),
+    Wc σ v k (gP c P) (gM c x.1.1) x.2.1 * Af σ k c P x.1.2 x.2.2
+  have hSS : S = - S' := by
+    have : S = ∑ P ∈ famP σ v l k c, ∑ x ∈ idxSet l (gP c P) (gP c P) (OneCycleRel (gP c P)),
+        Wc σ v k (gP c P) x.1.1 x.2.1 * Af σ k c (gP c P) x.1.2 x.2.2 := by
+      apply Finset.sum_nbij' (gP c) (gP c)
+      · intro P hP; exact famP_g hc hP
+      · intro P hP; exact famP_g hc hP
+      · intro P _; exact gP_gP c P
+      · intro P _; exact gP_gP c P
+      · intro P _; rw [gP_gP]
+    rw [this, ← Finset.sum_neg_distrib]
+    exact Finset.sum_congr rfl (fun P _ => sum_g σ v l k c P)
+  have hsum : ∑ P ∈ famP σ v l k c, ∑ x ∈ idxSet l P P (OneCycleRel P), Aw σ v k c P x.1.1 x.2.1 * Af σ k c P x.1.2 x.2.2
+      = S - S' := by
+    rw [← Finset.sum_sub_distrib]
+    apply Finset.sum_congr rfl; intro P _
+    rw [← Finset.sum_sub_distrib]
+    apply Finset.sum_congr rfl; intro x _
+    unfold Aw; ring
+  rw [hD, hsum, hSS]; ring
+
 end LoopEqualityProof
