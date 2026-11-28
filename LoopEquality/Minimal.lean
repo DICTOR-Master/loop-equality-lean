@@ -178,4 +178,51 @@ theorem minF_nb {τ : ℤ → ZMod 3} {k : ℤ} {Q : Finset (ℤ × ℤ)} {F : F
   rw [hset, Finset.sum_pair (fun h => hpq (upA_inj h))]
   rfl
 
+theorem three_short (r : ZMod 3) :
+    (shortVecs.filter (fun d : ℤ × ℤ => (d.1 : ZMod 3) = r ∧ (d.2 : ZMod 3) = r)).card ≤ 3 := by
+  revert r; decide
+
+/-- An edge of a minimal far linkage, its partner end, and its image under the swap. -/
+theorem swap_edge {τ : ℤ → ZMod 3} {k : ℤ} {Q : Finset (ℤ × ℤ)} {F : Finset (Sym2 Atom)} (hF : MinF τ k Q F)
+    {e : Sym2 Atom} (he : e ∈ F) : ∃ p ∈ Q, ∃ q ∈ Q, ∃ m : ℤ × ℤ, p ≠ q ∧ e = s(upA k p, (k + 1, m, 0)) ∧
+      s(upA k q, (k + 1, m, 0)) ∈ F ∧ Sym2.map (swapAt k F) e = s(upA k p, (k + 1, p + q - m, 0)) ∧
+      m - p ∈ shortVecs ∧ m - q ∈ shortVecs := by
+  obtain ⟨p, hp, m, rfl, hmp⟩ := minF_edge hF he
+  have hw : ((k + 1, m, 0) : Atom) ∈ atomsOf F := mem_atomsOf.mpr ⟨_, he, Sym2.mem_mk_right _ _⟩
+  obtain ⟨p', hp', q', hq', hne, hfil⟩ := minF_mid hF hw
+  have hsum := minF_nb hF hne hfil
+  have hin : s(upA k p, ((k + 1, m, 0) : Atom)) ∈ F.filter (fun e => ((k + 1, m, 0) : Atom) ∈ e) :=
+    Finset.mem_filter.mpr ⟨he, Sym2.mem_mk_right _ _⟩
+  rw [hfil] at hin
+  simp only [Finset.mem_insert, Finset.mem_singleton] at hin
+  have hmid : swapAt k F ((k + 1, m, 0) : Atom) = (k + 1, nbSum F (k + 1, m, 0) - m, 0) := by
+    unfold swapAt; simp
+  have mem2 : ∀ r, s(upA k r, ((k + 1, m, 0) : Atom)) ∈ F → m - r ∈ shortVecs := fun r hr => by
+    obtain ⟨r', -, m', h, h'⟩ := minF_edge hF hr
+    rcases Sym2.eq_iff.mp h with ⟨h1, h2⟩ | ⟨h1, -⟩
+    · rw [upA_inj h1]; have : m' = m := by have := congrArg (fun a : Atom => a.2.1) h2; simpa using this.symm
+      rw [← this]; exact h'
+    · exact absurd h1 (fun h => by have := congrArg (fun a : Atom => a.1) h; simp [upA] at this)
+  have hp'F : s(upA k p', ((k + 1, m, 0) : Atom)) ∈ F := (Finset.mem_filter.mp (by rw [hfil]; simp :
+    s(upA k p', ((k + 1, m, 0) : Atom)) ∈ F.filter (fun e => ((k + 1, m, 0) : Atom) ∈ e))).1
+  have hq'F : s(upA k q', ((k + 1, m, 0) : Atom)) ∈ F := (Finset.mem_filter.mp (by rw [hfil]; simp :
+    s(upA k q', ((k + 1, m, 0) : Atom)) ∈ F.filter (fun e => ((k + 1, m, 0) : Atom) ∈ e))).1
+  rcases hin with h | h
+  · have hpp : p = p' := by
+      rcases Sym2.eq_iff.mp h with ⟨h1, -⟩ | ⟨h1, -⟩
+      · exact upA_inj h1
+      · exact absurd h1 (fun h => by have := congrArg (fun a : Atom => a.1) h; simp [upA] at this)
+    subst hpp
+    refine ⟨p, hp, q', hq', m, hne, rfl, hq'F, ?_, hmp, mem2 q' hq'F⟩
+    show s(swapAt k F (upA k p), swapAt k F (k + 1, m, 0)) = _
+    rw [swapAt_upA, hmid, hsum]
+  · have hpp : p = q' := by
+      rcases Sym2.eq_iff.mp h with ⟨h1, -⟩ | ⟨h1, -⟩
+      · exact upA_inj h1
+      · exact absurd h1 (fun h => by have := congrArg (fun a : Atom => a.1) h; simp [upA] at this)
+    subst hpp
+    refine ⟨p, hp, p', hp', m, fun h => hne h.symm, rfl, hp'F, ?_, hmp, mem2 p' hp'F⟩
+    show s(swapAt k F (upA k p), swapAt k F (k + 1, m, 0)) = _
+    rw [swapAt_upA, hmid, hsum, add_comm p']
+
 end LoopEqualityProof
