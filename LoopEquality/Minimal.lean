@@ -225,4 +225,82 @@ theorem swap_edge {τ : ℤ → ZMod 3} {k : ℤ} {Q : Finset (ℤ × ℤ)} {F :
     show s(swapAt k F (upA k p), swapAt k F (k + 1, m, 0)) = _
     rw [swapAt_upA, hmid, hsum, add_comm p']
 
+/-- The edge at an end is unique. -/
+theorem end_edge_unique {τ : ℤ → ZMod 3} {k : ℤ} {Q : Finset (ℤ × ℤ)} {F : Finset (Sym2 Atom)} (hF : FarL τ k Q F)
+    {p : ℤ × ℤ} (hp : p ∈ Q) {e e' : Sym2 Atom} (he : e ∈ F) (he' : e' ∈ F) (hpe : upA k p ∈ e) (hpe' : upA k p ∈ e') :
+    e = e' := by
+  have h1 := hF.1.1 _ (Finset.mem_image_of_mem _ hp)
+  obtain ⟨x, hx⟩ := Finset.card_eq_one.mp h1
+  have a : e ∈ F.filter (fun e => upA k p ∈ e) := Finset.mem_filter.mpr ⟨he, hpe⟩
+  have b : e' ∈ F.filter (fun e => upA k p ∈ e) := Finset.mem_filter.mpr ⟨he', hpe'⟩
+  rw [hx, Finset.mem_singleton] at a b; rw [a, b]
+
+theorem site_of_bond_upA {τ : ℤ → ZMod 3} {k : ℤ} {p m : ℤ × ℤ} (h : Bond τ (upA k p) (k + 1, m, 0)) :
+    ((p.1 : ZMod 3) = τ k ∧ (p.2 : ZMod 3) = τ k) ∧ ((m.1 : ZMod 3) = τ (k + 1) ∧ (m.2 : ZMod 3) = τ (k + 1)) := by
+  obtain ⟨h1, h2, -⟩ := h; exact ⟨h1, h2⟩
+
+/-- The swapped middle atoms are different for different middle atoms (a point of bilayer `k + 1` has at most three
+neighbours among the crossing points). -/
+theorem swap_mid_inj {τ : ℤ → ZMod 3} {k : ℤ} {Q : Finset (ℤ × ℤ)} {F : Finset (Sym2 Atom)} (hF : MinF τ k Q F)
+    {p1 q1 m1 p2 q2 m2 : ℤ × ℤ} (hp1 : p1 ∈ Q) (hq1 : q1 ∈ Q) (hp2 : p2 ∈ Q) (hq2 : q2 ∈ Q) (hne1 : p1 ≠ q1)
+    (hne2 : p2 ≠ q2)
+    (e1 : s(upA k p1, (k + 1, m1, 0)) ∈ F) (f1 : s(upA k q1, (k + 1, m1, 0)) ∈ F)
+    (e2 : s(upA k p2, (k + 1, m2, 0)) ∈ F) (f2 : s(upA k q2, (k + 1, m2, 0)) ∈ F)
+    (hx : p1 + q1 - m1 = p2 + q2 - m2) : m1 = m2 := by
+  by_contra hm
+  -- the four ends are different: each end has one edge
+  have edge_m : ∀ {r a b : ℤ × ℤ}, r ∈ Q → s(upA k r, (k + 1, a, 0)) ∈ F → s(upA k r, (k + 1, b, 0)) ∈ F → a = b :=
+    fun hr ha hb => by
+      have := end_edge_unique hF.1 hr ha hb (Sym2.mem_mk_left _ _) (Sym2.mem_mk_left _ _)
+      rcases Sym2.eq_iff.mp this with ⟨-, h⟩ | ⟨h, -⟩
+      · have := congrArg (fun a : Atom => a.2.1) h; simpa using this
+      · exact absurd h (fun h => by have := congrArg (fun a : Atom => a.1) h; simp [upA] at this)
+  have d1 : p1 ≠ p2 := fun h => hm (edge_m hp1 e1 (h ▸ e2))
+  have d2 : p1 ≠ q2 := fun h => hm (edge_m hp1 e1 (h ▸ f2))
+  have d3 : q1 ≠ p2 := fun h => hm (edge_m hq1 f1 (h ▸ e2))
+  have d4 : q1 ≠ q2 := fun h => hm (edge_m hq1 f1 (h ▸ f2))
+  -- residues
+  have b1 := bondS_mk.mp (hF.1.2.2 _ e1); have b2 := bondS_mk.mp (hF.1.2.2 _ f1)
+  have b3 := bondS_mk.mp (hF.1.2.2 _ e2); have b4 := bondS_mk.mp (hF.1.2.2 _ f2)
+  obtain ⟨sp1, sm1⟩ := site_of_bond_upA b1; obtain ⟨sq1, -⟩ := site_of_bond_upA b2
+  obtain ⟨sp2, sm2⟩ := site_of_bond_upA b3; obtain ⟨sq2, -⟩ := site_of_bond_upA b4
+  have v1 := (minF_edge hF e1); have v2 := (minF_edge hF f1); have v3 := (minF_edge hF e2); have v4 := (minF_edge hF f2)
+  have sv : ∀ {r a : ℤ × ℤ}, s(upA k r, (k + 1, a, 0)) ∈ F → a - r ∈ shortVecs := fun {r a} h => by
+    obtain ⟨r', -, a', he, hs⟩ := minF_edge hF h
+    rcases Sym2.eq_iff.mp he with ⟨h1, h2⟩ | ⟨h1, -⟩
+    · rw [upA_inj h1]; have : a' = a := by have := congrArg (fun a : Atom => a.2.1) h2; simpa using this.symm
+      rw [← this]; exact hs
+    · exact absurd h1 (fun h => by have := congrArg (fun a : Atom => a.1) h; simp [upA] at this)
+  set x := p1 + q1 - m1 with hxdef
+  set r : ZMod 3 := τ k - τ (k + 1)
+  -- x - y ∈ shortVecs with residue r for y ∈ {p1, q1, p2, q2}
+  have memT : ∀ y ∈ ({p1, q1, p2, q2} : Finset (ℤ × ℤ)),
+      x - y ∈ shortVecs.filter (fun d : ℤ × ℤ => (d.1 : ZMod 3) = r ∧ (d.2 : ZMod 3) = r) := by
+    intro y hy
+    simp only [Finset.mem_insert, Finset.mem_singleton] at hy
+    rw [Finset.mem_filter]
+    have key : ∀ (b c : ℤ × ℤ), (b.1 : ZMod 3) = τ k → (b.2 : ZMod 3) = τ k → (c.1 : ZMod 3) = τ (k + 1) →
+        (c.2 : ZMod 3) = τ (k + 1) → c - b ∈ shortVecs →
+        -(c - b) ∈ shortVecs ∧ ((-(c - b)).1 : ZMod 3) = r ∧ ((-(c - b)).2 : ZMod 3) = r := by
+      intro b c b1 b2 c1 c2 hs
+      refine ⟨neg_mem_shortVecs hs, ?_, ?_⟩ <;> simp only [Prod.fst_neg, Prod.snd_neg, Prod.fst_sub, Prod.snd_sub,
+        Int.cast_neg, Int.cast_sub, b1, b2, c1, c2] <;> ring
+    rcases hy with h | h | h | h
+    · rw [show x - y = -(m1 - q1) by rw [h, hxdef]; abel]
+      exact key q1 m1 sq1.1 sq1.2 sm1.1 sm1.2 (sv f1)
+    · rw [show x - y = -(m1 - p1) by rw [h, hxdef]; abel]
+      exact key p1 m1 sp1.1 sp1.2 sm1.1 sm1.2 (sv e1)
+    · rw [show x - y = -(m2 - q2) by rw [h, hx]; abel]
+      exact key q2 m2 sq2.1 sq2.2 sm2.1 sm2.2 (sv f2)
+    · rw [show x - y = -(m2 - p2) by rw [h, hx]; abel]
+      exact key p2 m2 sp2.1 sp2.2 sm2.1 sm2.2 (sv e2)
+  have hcard4 : ({p1, q1, p2, q2} : Finset (ℤ × ℤ)).card = 4 := by
+    rw [Finset.card_insert_of_notMem (by simp [hne1, d1, d2]), Finset.card_insert_of_notMem (by simp [d3, d4]),
+      Finset.card_pair hne2]
+  have hle := Finset.card_le_card_of_injOn (fun y => x - y) (fun y hy => memT y hy)
+    (fun a _ b _ h => by simpa using h)
+  rw [hcard4] at hle
+  have := three_short r
+  omega
+
 end LoopEqualityProof
