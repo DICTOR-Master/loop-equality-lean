@@ -10,6 +10,7 @@ public import LoopEquality.Parts
 public import LoopEquality.Counting
 public import LoopEquality.Finiteness
 public import LoopEquality.TheoremB
+public import LoopEquality.Transfer
 
 @[expose] public section
 
@@ -124,5 +125,66 @@ theorem ncard_genParts {σ : ℤ → ZMod 3} {v : Atom} {l : ℕ} {k : ℤ} {P Q
     · ext1
       · exact hr.symm.trans hr'
       · exact hs.symm.trans hs'
+
+/-! ## The two counted sets of Theorem B in this form, and their finiteness -/
+
+theorem partsCross_eq_gen (σ : ℤ → ZMod 3) (v : Atom) (l : ℕ) (k : ℤ) (P : Finset (ℤ × ℤ)) :
+    PartsCross σ v l k P = GenParts σ v l k P P (OneCycleRel P) := by
+  ext RF
+  simp only [PartsCross, GenParts, Set.mem_setOf_eq, singleCycle_iff]
+
+/-- The half-turn on pairs of points. -/
+def gg (c : ℤ × ℤ) (pq : (ℤ × ℤ) × (ℤ × ℤ)) : (ℤ × ℤ) × (ℤ × ℤ) := (c - pq.1, c - pq.2)
+
+theorem pairF_image (c : ℤ × ℤ) (k : ℤ) (F : Finset (Sym2 Atom)) (P : Finset (ℤ × ℤ)) :
+    pairF k (F.image (htS c)) P = (pairF k F (P.image (fun p => c - p))).image (gg c) := by
+  ext ⟨p, q⟩
+  simp only [pairF, Finset.mem_filter, Finset.mem_product, Finset.mem_image, gg, Prod.mk.injEq]
+  have hconn : Conn F (upA k (c - p)) (upA k (c - q)) ↔ Conn (F.image (htS c)) (upA k p) (upA k q) := by
+    have := conn_image (htA_invol c) F (upA k (c - p)) (upA k (c - q))
+    rwa [htA_upA, htA_upA, sub_sub_cancel, sub_sub_cancel] at this
+  constructor
+  · rintro ⟨⟨hp, hq⟩, hc⟩
+    refine ⟨(c - p, c - q), ⟨⟨⟨p, hp, rfl⟩, ⟨q, hq, rfl⟩⟩, hconn.mpr hc⟩, sub_sub_cancel c p, sub_sub_cancel c q⟩
+  · rintro ⟨⟨a, b⟩, ⟨⟨⟨p', hp', rfl⟩, ⟨q', hq', rfl⟩⟩, hc⟩, h1, h2⟩
+    simp only at h1 h2 hc
+    rw [sub_sub_cancel] at h1 h2; subst h1; subst h2
+    exact ⟨⟨hp', hq'⟩, hconn.mp hc⟩
+
+theorem flipParts_eq_gen (σ : ℤ → ZMod 3) (v : Atom) (l : ℕ) (k : ℤ) (P : Finset (ℤ × ℤ)) (c : ℤ × ℤ) :
+    FlipParts σ v l k P c = GenParts σ v l k P (P.image (fun p => c - p)) (fun M N => OneCycleRel P M (N.image (gg c))) := by
+  ext RF
+  simp only [FlipParts, GenParts, Set.mem_setOf_eq, singleCycle_iff, pairF_image]
+
+theorem partsCross_finite {σ : ℤ → ZMod 3} {v : Atom} {l : ℕ} {k : ℤ} {P : Finset (ℤ × ℤ)}
+    (hP : P.Nonempty) (hV : ∀ p ∈ P, BondS σ (vert k p)) : (PartsCross σ v l k P).Finite := by
+  apply ((polys_finite σ v l).image (fun E => (E.filter (fun e => ∀ w ∈ e, ¬ IsFar k w),
+    E.filter (fun e => ∀ w ∈ e, IsFar k w)))).subset
+  rintro ⟨R, F⟩ ⟨⟨hRl, hRs, hRb⟩, ⟨hFl, hFs, hFb⟩, hdv, hcard, hsc⟩
+  refine ⟨R ∪ P.image (vert k) ∪ F, ⟨?_, ?_, ?_⟩, ?_⟩
+  · apply parts_to_polygon hP hRl hFl hRs hFs _ hsc
+    intro e he
+    rcases Finset.mem_union.mp he with h | h
+    · rcases Finset.mem_union.mp h with h | h
+      · exact hRb e h
+      · obtain ⟨p, hp, rfl⟩ := Finset.mem_image.mp h; exact hV p hp
+    · exact hFb e h
+  · exact (Finset.card_pos.mpr ⟨_, Finset.mem_filter.mpr ⟨Finset.mem_union_left _ (Finset.mem_union_left _
+      (Finset.mem_filter.mp (Finset.card_pos.mp hdv).choose_spec).1), (Finset.mem_filter.mp (Finset.card_pos.mp hdv).choose_spec).2⟩⟩)
+  · rw [card_three hRs hFs]; exact hcard
+  · simp only [filter_root_three hRs hFs, filter_far_three hRs hFs]
+
+theorem flipParts_finite {σ : ℤ → ZMod 3} {v : Atom} {l : ℕ} {k : ℤ} {c : ℤ × ℤ} (hc : GoodCentre σ k c)
+    {P : Finset (ℤ × ℤ)} (hP : P.Nonempty) (hV : ∀ p ∈ P, BondS σ (vert k p)) : (FlipParts σ v l k P c).Finite := by
+  have hinv := htA_invol c
+  have hS : htS c = Sym2.map (htA c) := rfl
+  apply ((partsCross_finite (σ := flipAt σ k) (v := v) (l := l) hP (fun p hp => bondS_vert_flip.mp (hV p hp))).image
+    (fun RF => (RF.1, RF.2.image (htS c)))).subset
+  rintro ⟨R, F⟩ ⟨hR, ⟨hFl, hFs, hFb⟩, hdv, hcard, hsc⟩
+  obtain ⟨t1, t2, t3, t4, -⟩ := flip_transfer hc hFl hFs hFb
+  rw [image_sub_sub] at t1
+  refine ⟨(R, F.image (htS c)), ⟨(rootL_flip hc).mp hR, ⟨t1, t2, t3⟩, hdv, by rw [t4]; exact hcard, hsc⟩, ?_⟩
+  simp only [Prod.mk.injEq, true_and]
+  rw [hS]; exact image_image_invol hinv F
 
 end LoopEqualityProof
