@@ -75,4 +75,98 @@ theorem Af_translate {σ : ℤ → ZMod 3} {k : ℤ} {c d : ℤ × ℤ} (hd : Go
   unfold Af
   rw [Fc_translate hd, gP_trP, gM_trM, Fc_translate (goodVec_neg hd)]
 
+/-! ## One representative per translation class -/
+
+/-- The lattice vector `3 f`. -/
+def sc (f : ℤ × ℤ) : ℤ × ℤ := (3 * f.1, 3 * f.2)
+
+theorem sc_add (f g : ℤ × ℤ) : sc (f + g) = sc f + sc g := by unfold sc; ext <;> simp <;> ring
+theorem sc_neg (f : ℤ × ℤ) : sc (-f) = - sc f := by unfold sc; ext <;> simp
+
+theorem trP_trP (d e : ℤ × ℤ) (P : Finset (ℤ × ℤ)) : trP d (trP e P) = trP (e + d) P := by
+  unfold trP; rw [Finset.image_image]; congr 1; funext p; simp [add_assoc]
+
+theorem trP_zero (P : Finset (ℤ × ℤ)) : trP 0 P = P := by unfold trP; simp
+
+def psum (P : Finset (ℤ × ℤ)) : ℤ × ℤ := ∑ p ∈ P, p
+
+theorem psum_trP (d : ℤ × ℤ) (P : Finset (ℤ × ℤ)) : psum (trP d P) = psum P + (P.card : ℤ) • d := by
+  unfold psum trP
+  rw [Finset.sum_image (fun p _ q _ h => by simpa using h), Finset.sum_add_distrib, Finset.sum_const]
+  simp
+
+/-- The class shift: `nrm P = trP (sc (shift P)) P` has its coordinate sum in `[0, 3|P|)²`. -/
+def shift (P : Finset (ℤ × ℤ)) : ℤ × ℤ :=
+  (-((psum P).1 / (3 * P.card)), -((psum P).2 / (3 * P.card)))
+
+def nrm (P : Finset (ℤ × ℤ)) : Finset (ℤ × ℤ) := trP (sc (shift P)) P
+
+theorem shift_trP {P : Finset (ℤ × ℤ)} (hP : P.Nonempty) (f : ℤ × ℤ) : shift (trP (sc f) P) = shift P - f := by
+  have hpos : (0 : ℤ) < 3 * P.card := by have := hP.card_pos; omega
+  have hcard : (trP (sc f) P).card = P.card := by
+    unfold trP; exact Finset.card_image_of_injective _ (fun p q h => by simpa using h)
+  unfold shift
+  rw [psum_trP, hcard]
+  simp only [sc, Prod.fst_add, Prod.snd_add, Prod.smul_fst, Prod.smul_snd, smul_eq_mul, Prod.fst_sub, Prod.snd_sub]
+  have e1 : (psum P).1 + ↑P.card * (3 * f.1) = (psum P).1 + f.1 * (3 * ↑P.card) := by ring
+  have e2 : (psum P).2 + ↑P.card * (3 * f.2) = (psum P).2 + f.2 * (3 * ↑P.card) := by ring
+  rw [e1, e2, Int.add_mul_ediv_right _ _ hpos.ne', Int.add_mul_ediv_right _ _ hpos.ne']
+  ext <;> simp <;> ring
+
+theorem nrm_trP {P : Finset (ℤ × ℤ)} (hP : P.Nonempty) (f : ℤ × ℤ) : nrm (trP (sc f) P) = nrm P := by
+  unfold nrm; rw [shift_trP hP, trP_trP, ← sc_add]; congr 2; abel
+
+theorem trP_nonempty {P : Finset (ℤ × ℤ)} (d : ℤ × ℤ) : (trP d P).Nonempty ↔ P.Nonempty := by
+  unfold trP; exact Finset.image_nonempty
+
+theorem shift_nrm {P : Finset (ℤ × ℤ)} (hP : P.Nonempty) : shift (nrm P) = 0 := by
+  unfold nrm; rw [shift_trP hP]; simp
+
+/-- **Regrouping by translation class.** For `G` invariant under joint lattice translations of an atom and a
+crossing set: summing `G v` over crossing sets equals summing `G` over class representatives `S` and the translates
+`v + 3 f` of `v`. -/
+theorem regroup (G : Atom → Finset (ℤ × ℤ) → ℤ) (v : Atom)
+    (hG : ∀ f a P, G (posA (sc f) a) (trP (sc f) P) = G a P)
+    (A : Finset (Finset (ℤ × ℤ))) (hA : ∀ P, G v P ≠ 0 → P ∈ A) (hne : ∀ P, G v P ≠ 0 → P.Nonempty)
+    (Z : Finset (Finset (ℤ × ℤ))) (hZ : ∀ P, G v P ≠ 0 → nrm P ∈ Z) (hZn : ∀ S ∈ Z, nrm S = S)
+    (T : Finset (ℤ × ℤ) → Finset (ℤ × ℤ)) (hT : ∀ S f, G (posA (sc f) v) S ≠ 0 → f ∈ T S) :
+    ∑ P ∈ A, G v P = ∑ S ∈ Z, ∑ f ∈ T S, G (posA (sc f) v) S := by
+  have sc0 : sc 0 = 0 := by simp [sc]
+  have hinvP : ∀ f P, trP (sc (-f)) (trP (sc f) P) = P := fun f P => by
+    rw [trP_trP, ← sc_add, add_neg_cancel, sc0, trP_zero]
+  have hGv : ∀ f S, G (posA (sc f) v) S = G v (trP (sc (-f)) S) := fun f S => by
+    have := hG f v (trP (sc (-f)) S)
+    rw [trP_trP, ← sc_add, neg_add_cancel, sc0, trP_zero] at this
+    exact this
+  calc ∑ P ∈ A, G v P = ∑ P ∈ A.filter (fun P => G v P ≠ 0), G v P := (Finset.sum_filter_ne_zero _).symm
+    _ = ∑ x ∈ (Z.sigma T).filter (fun x => G (posA (sc x.2) v) x.1 ≠ 0), G (posA (sc x.2) v) x.1 := by
+      apply Finset.sum_nbij' (fun P => (⟨nrm P, shift P⟩ : (_ : Finset (ℤ × ℤ)) × (ℤ × ℤ)))
+        (fun x => trP (sc (-x.2)) x.1)
+      · intro P hP
+        obtain ⟨-, hP⟩ := Finset.mem_filter.mp hP
+        have e : G (posA (sc (shift P)) v) (nrm P) = G v P := hG (shift P) v P
+        exact Finset.mem_filter.mpr ⟨Finset.mem_sigma.mpr ⟨hZ P hP, hT _ _ (by rw [e]; exact hP)⟩,
+          by simp only; rw [e]; exact hP⟩
+      · rintro ⟨S, f⟩ hx
+        obtain ⟨-, hx⟩ := Finset.mem_filter.mp hx
+        simp only at hx ⊢
+        rw [hGv] at hx
+        exact Finset.mem_filter.mpr ⟨hA _ hx, hx⟩
+      · intro P hP
+        obtain ⟨-, hP⟩ := Finset.mem_filter.mp hP
+        simp only [nrm]; exact hinvP _ _
+      · rintro ⟨S, f⟩ hx
+        obtain ⟨hmem, hx⟩ := Finset.mem_filter.mp hx
+        obtain ⟨hS, -⟩ := Finset.mem_sigma.mp hmem
+        simp only at hx ⊢
+        rw [hGv] at hx
+        have hneS : S.Nonempty := (trP_nonempty _).mp (hne _ hx)
+        have hSn := hZn S hS
+        have h0 : shift S = 0 := by rw [← hSn]; exact shift_nrm hneS
+        rw [nrm_trP hneS, hSn, shift_trP hneS, h0, zero_sub, neg_neg]
+      · intro P _
+        exact (hG (shift P) v P).symm
+    _ = ∑ x ∈ Z.sigma T, G (posA (sc x.2) v) x.1 := Finset.sum_filter_ne_zero _
+    _ = ∑ S ∈ Z, ∑ f ∈ T S, G (posA (sc f) v) S := Finset.sum_sigma _ _ _
+
 end LoopEqualityProof
