@@ -133,4 +133,49 @@ theorem minF_mid {τ : ℤ → ZMod 3} {k : ℤ} {Q : Finset (ℤ × ℤ)} {F : 
   subst hm1; subst hm2
   refine ⟨p, hp, q, hq, fun hpq => hne (by rw [he1, he2, hpq]), by rw [heq, he1, he2]⟩
 
+/-! ## The swap of the middle atoms -/
+
+/-- The sum of the positions of the neighbours of `w` in `F`. -/
+noncomputable def nbSum (F : Finset (Sym2 Atom)) (w : Atom) : ℤ × ℤ :=
+  ∑ a ∈ (atomsOf F).filter (fun a => s(a, w) ∈ F), a.2.1
+
+/-- Each middle atom `(k + 1, m, 0)` moves to `(k + 1, p + q - m, 0)`, the centre of the other triangle on its two
+ends `p, q`; the ends stay. -/
+noncomputable def swapAt (k : ℤ) (F : Finset (Sym2 Atom)) (a : Atom) : Atom :=
+  if a.1 = k + 1 ∧ a.2.2 = 0 then (k + 1, nbSum F a - a.2.1, 0) else a
+
+noncomputable def swapF (k : ℤ) (F : Finset (Sym2 Atom)) : Finset (Sym2 Atom) := F.image (Sym2.map (swapAt k F))
+
+theorem swapAt_upA (k : ℤ) (F : Finset (Sym2 Atom)) (p : ℤ × ℤ) : swapAt k F (upA k p) = upA k p := by
+  unfold swapAt upA; simp
+
+theorem minF_nb {τ : ℤ → ZMod 3} {k : ℤ} {Q : Finset (ℤ × ℤ)} {F : Finset (Sym2 Atom)} (hF : MinF τ k Q F)
+    {m p q : ℤ × ℤ} (hpq : p ≠ q)
+    (hfil : F.filter (fun e => ((k + 1, m, 0) : Atom) ∈ e) = {s(upA k p, (k + 1, m, 0)), s(upA k q, (k + 1, m, 0))}) :
+    nbSum F (k + 1, m, 0) = p + q := by
+  set w : Atom := (k + 1, m, 0)
+  have hp : s(upA k p, w) ∈ F := (Finset.mem_filter.mp (by rw [hfil]; simp : s(upA k p, w) ∈ F.filter (fun e => w ∈ e))).1
+  have hq : s(upA k q, w) ∈ F := (Finset.mem_filter.mp (by rw [hfil]; simp : s(upA k q, w) ∈ F.filter (fun e => w ∈ e))).1
+  have hset : (atomsOf F).filter (fun a => s(a, w) ∈ F) = {upA k p, upA k q} := by
+    ext a
+    simp only [Finset.mem_filter, Finset.mem_insert, Finset.mem_singleton]
+    constructor
+    · rintro ⟨-, ha⟩
+      have : s(a, w) ∈ F.filter (fun e => w ∈ e) := Finset.mem_filter.mpr ⟨ha, Sym2.mem_mk_right _ _⟩
+      rw [hfil] at this
+      simp only [Finset.mem_insert, Finset.mem_singleton] at this
+      rcases this with h | h
+      · left; rcases Sym2.eq_iff.mp h with ⟨h1, -⟩ | ⟨h1, h2⟩
+        · exact h1
+        · exact absurd h2 (fun h => by have := congrArg (fun a : Atom => a.1) h; simp [w, upA] at this)
+      · right; rcases Sym2.eq_iff.mp h with ⟨h1, -⟩ | ⟨h1, h2⟩
+        · exact h1
+        · exact absurd h2 (fun h => by have := congrArg (fun a : Atom => a.1) h; simp [w, upA] at this)
+    · rintro (rfl | rfl)
+      · exact ⟨mem_atomsOf.mpr ⟨_, hp, Sym2.mem_mk_left _ _⟩, hp⟩
+      · exact ⟨mem_atomsOf.mpr ⟨_, hq, Sym2.mem_mk_left _ _⟩, hq⟩
+  unfold nbSum
+  rw [hset, Finset.sum_pair (fun h => hpq (upA_inj h))]
+  rfl
+
 end LoopEqualityProof
