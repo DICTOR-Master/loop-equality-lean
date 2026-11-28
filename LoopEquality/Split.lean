@@ -3,6 +3,7 @@ module
 public import Mathlib
 public import LoopEquality.Parts
 public import LoopEquality.Pairings
+public import LoopEquality.Finiteness
 
 @[expose] public section
 
@@ -191,5 +192,85 @@ theorem conn_union_left {L₁ L₂ : Finset (Sym2 Atom)} (hd : AtomDisj L₁ L�
       refine ⟨ih1.tail ⟨hin, hbc.2⟩, ?_⟩
       exact (hd c).resolve_left (degS_pos_of' hin (Sym2.mem_mk_right b c)).ne'
   exact key.1
+
+/-! ## Linkages are bounded: every atom lies within `2 |L|` of an end -/
+
+theorem level_cross {L : Finset (Sym2 Atom)} (f : Atom → ℤ) {a b : Atom} (h : Conn L a b) {t : ℤ}
+    (ha : f a ≤ t) (hb : t < f b) : ∃ u w, s(u, w) ∈ L ∧ f u ≤ t ∧ t < f w := by
+  induction h with
+  | refl => omega
+  | @tail c d _ hcd ih =>
+    by_cases hc : f c ≤ t
+    · exact ⟨c, d, hcd.1, hc, hb⟩
+    · exact ih (by omega)
+
+theorem conn_level_bound {L : Finset (Sym2 Atom)} (f : Atom → ℤ)
+    (hstep : ∀ u w, s(u, w) ∈ L → f w ≤ f u + 2 ∧ f u ≤ f w + 2) {a b : Atom} (h : Conn L a b) :
+    f b ≤ f a + 2 * L.card := by
+  by_contra hlt
+  push Not at hlt
+  -- each level t in [f a, f a + 2|L| + 1) is crossed by an edge; an edge crosses at most two levels
+  set T := Finset.Ico (f a) (f a + 2 * L.card + 1)
+  have hcross : ∀ t ∈ T, ∃ u w, s(u, w) ∈ L ∧ f u ≤ t ∧ t < f w := fun t ht => by
+    obtain ⟨h1, h2⟩ := Finset.mem_Ico.mp ht
+    exact level_cross f h h1 (by omega)
+  choose! U W hUW hU hW using hcross
+  have hmaps : ∀ t ∈ T, s(U t, W t) ∈ L := fun t ht => hUW t ht
+  have hfib : ∀ e ∈ L, (T.filter (fun t => s(U t, W t) = e)).card ≤ 2 := by
+    intro e he
+    induction e using Sym2.ind with
+    | _ x y =>
+      have hxy := hstep x y he
+      apply (Finset.card_le_card (t := Finset.Ico (min (f x) (f y)) (min (f x) (f y) + 2)) ?_).trans (by simp)
+      intro t htf
+      obtain ⟨htT, heq⟩ := Finset.mem_filter.mp htf
+      have h1 := hU t htT; have h2 := hW t htT
+      simp only [Finset.mem_Ico]
+      rcases Sym2.eq_iff.mp heq with ⟨e1, e2⟩ | ⟨e1, e2⟩
+      · rw [e1] at h1; rw [e2] at h2; constructor <;> omega
+      · rw [e1] at h1; rw [e2] at h2; constructor <;> omega
+  have hcard := Finset.card_le_mul_card_image_of_maps_to (f := fun t => s(U t, W t)) hmaps 2
+    (fun e he => hfib e he)
+  simp only [T, Int.card_Ico] at hcard
+  have : (f a + 2 * L.card + 1 - f a).toNat = 2 * L.card + 1 := by omega
+  rw [this] at hcard
+  omega
+
+/-- Every far linkage with `s` edges ending at `Q` lies in the boxes of radius `2 s` about its ends. -/
+theorem farL_in_box {τ : ℤ → ZMod 3} {k : ℤ} {Q : Finset (ℤ × ℤ)} {F : Finset (Sym2 Atom)} (hF : FarL τ k Q F) :
+    F ⊆ (Q.biUnion (fun p => box (upA k p) (2 * F.card))).sym2 := by
+  have hb : ∀ x, (∃ e ∈ F, x ∈ e) → x ∈ Q.biUnion (fun p => box (upA k p) (2 * F.card)) := by
+    rintro x ⟨e, he, hx⟩
+    obtain ⟨b, hbQ, hconn⟩ := reaches_end hF.1 he hx
+    obtain ⟨p, hp, rfl⟩ := Finset.mem_image.mp hbQ
+    have st : ∀ (f : Atom → ℤ), (∀ a b, Bond τ a b → f a ≤ f b + 2 ∧ f b ≤ f a + 2) →
+        f x ≤ f (upA k p) + 2 * F.card ∧ f (upA k p) ≤ f x + 2 * F.card := by
+      intro f hfb
+      have hs : ∀ u w, s(u, w) ∈ F → f w ≤ f u + 2 ∧ f u ≤ f w + 2 := fun u w h => by
+        have := hfb u w (bondS_mk.mp (hF.2.2 _ h)); omega
+      have hs' : ∀ u w, s(u, w) ∈ F → -f w ≤ -f u + 2 ∧ -f u ≤ -f w + 2 := fun u w h => by
+        have := hs u w h; omega
+      have c1 := conn_level_bound f hs (conn_symm hconn)
+      have c2 := conn_level_bound (fun y => -f y) hs' (conn_symm hconn)
+      omega
+    have h1 := st (fun y => y.1) (fun a b h => (bond_steps h).1)
+    have h2 := st (fun y => y.2.1.1) (fun a b h => (bond_steps h).2.1)
+    have h3 := st (fun y => y.2.1.2) (fun a b h => (bond_steps h).2.2)
+    refine Finset.mem_biUnion.mpr ⟨p, hp, ?_⟩
+    simp only [box, Finset.mem_product, Finset.mem_Icc, Finset.mem_univ, and_true]
+    push_cast
+    omega
+  intro e he
+  induction e using Sym2.ind with
+  | _ a b =>
+    rw [Finset.mk_mem_sym2_iff]
+    exact ⟨hb a ⟨_, he, Sym2.mem_mk_left a b⟩, hb b ⟨_, he, Sym2.mem_mk_right a b⟩⟩
+
+theorem farSet_finite (τ : ℤ → ZMod 3) (k : ℤ) (Q : Finset (ℤ × ℤ)) (N : Finset ((ℤ × ℤ) × (ℤ × ℤ))) (s : ℕ) :
+    (FarSet τ k Q N s).Finite := by
+  apply Set.Finite.subset (Finset.finite_toSet ((Q.biUnion (fun p => box (upA k p) (2 * s))).sym2.powerset))
+  rintro F ⟨hF, hs, -⟩
+  rw [Finset.mem_coe, Finset.mem_powerset]
+  have := farL_in_box hF; rwa [hs] at this
 
 end LoopEqualityProof
