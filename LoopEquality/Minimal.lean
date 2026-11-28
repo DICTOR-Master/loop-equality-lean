@@ -635,4 +635,50 @@ theorem swapF_pair {τ : ℤ → ZMod 3} {k : ℤ} {Q : Finset (ℤ × ℤ)} {F 
       · left; exact hpq
       · right; exact (share_iff hF hp hq hpq).mpr h
 
+theorem swapF_swapF {τ : ℤ → ZMod 3} {k : ℤ} {Q : Finset (ℤ × ℤ)} {F : Finset (Sym2 Atom)} (hF : MinF τ k Q F) :
+    swapF k (swapF k F) = F := by
+  have hF' := swapF_minF hF
+  unfold swapF
+  conv_rhs => rw [← Finset.image_id (s := F)]
+  rw [Finset.image_image]
+  apply Finset.image_congr
+  intro e he
+  obtain ⟨p, hp, q, hq, m, hpq, rfl, hqF, himg, -, -⟩ := swap_edge hF he
+  simp only [Function.comp_apply, id]
+  rw [himg]
+  have hpx : s(upA k p, ((k + 1, p + q - m, 0) : Atom)) ∈ swapF k F := swapF_mem.mpr ⟨_, he, himg⟩
+  have hnb := minF_nb hF' hpq (mid_deg hF hp hq hpq he hqF)
+  show s(swapAt k (swapF k F) (upA k p), swapAt k (swapF k F) (k + 1, p + q - m, 0)) = _
+  rw [swapAt_upA]
+  have : swapAt k (swapF k F) ((k + 1, p + q - m, 0) : Atom) = (k + 1, m, 0) := by
+    unfold swapAt; simp only [and_self, ↓reduceIte]
+    rw [hnb]; congr 1; congr 1; abel
+  rw [this]
+
+/-- **Minimal far linkages do not see the next letter.** For `n = |Q|`, the far linkages with `n` edges are as many in
+`G τ` as in the flipped stacking, for every pairing. -/
+theorem Fc_min_flip {τ : ℤ → ZMod 3} {k : ℤ} (Q : Finset (ℤ × ℤ)) (N : Finset ((ℤ × ℤ) × (ℤ × ℤ))) :
+    Fc τ k Q N Q.card = Fc (flipAt τ k) k Q N Q.card := by
+  unfold Fc; congr 1
+  apply Set.ncard_congr (fun F _ => swapF k F)
+  · rintro F ⟨hFl, hs, hN⟩
+    have hF : MinF τ k Q F := ⟨hFl, hs⟩
+    obtain ⟨h1, h2⟩ := swapF_minF hF
+    exact ⟨h1, h2, by rw [swapF_pair hF, hN]⟩
+  · rintro F₁ F₂ ⟨h1, s1, -⟩ ⟨h2, s2, -⟩ h
+    have := congrArg (swapF k) h
+    rwa [swapF_swapF ⟨h1, s1⟩, swapF_swapF ⟨h2, s2⟩] at this
+  · rintro G ⟨hGl, hs, hN⟩
+    have hG : MinF (flipAt τ k) k Q G := ⟨hGl, hs⟩
+    obtain ⟨h1, h2⟩ := swapF_minF hG
+    rw [flipAt_flipAt] at h1
+    exact ⟨swapF k G, ⟨h1, h2, by rw [swapF_pair hG, hN]⟩, swapF_swapF hG⟩
+
+/-- **L5, far side.** At the minimal size `|P|`, the far asymmetry vanishes. -/
+theorem Af_min {σ : ℤ → ZMod 3} {k : ℤ} {c : ℤ × ℤ} (hc : GoodCentre σ k c) (P : Finset (ℤ × ℤ))
+    (N : Finset ((ℤ × ℤ) × (ℤ × ℤ))) : Af σ k c P N P.card = 0 := by
+  unfold Af
+  rw [fc_transfer hc P N P.card, ← card_gP c P, Fc_min_flip (τ := flipAt σ k) (gP c P), flipAt_flipAt]
+  simp
+
 end LoopEqualityProof
