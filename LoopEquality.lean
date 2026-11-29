@@ -55,3 +55,4 @@ public import LoopEquality.ArcTable
 public import LoopEquality.FlipChange
 public import LoopEquality.Eighteen
 public import LoopEquality.Mt18
+public import LoopEquality.ShapeVal18
