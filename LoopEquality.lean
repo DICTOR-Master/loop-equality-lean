@@ -62,3 +62,14 @@ public import LoopEquality.CandTable
 public import LoopEquality.Prep18
 public import LoopEquality.Val18
 public import LoopEquality.Check18
+public import LoopEquality.CheckU
+public import LoopEquality.Cand2
+public import LoopEquality.CodeU
+public import LoopEquality.Data18T
+public import LoopEquality.Data18C
+public import LoopEquality.Data18V
+public import LoopEquality.Law18a
+public import LoopEquality.Law18b
+public import LoopEquality.Law18c
+public import LoopEquality.Law18d
+public import LoopEquality.Law18e
