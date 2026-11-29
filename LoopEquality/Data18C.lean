@@ -32,7 +32,23 @@ theorem U18_inR : U18.all inRQ = true := by decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem ch_1_0_6_2_0 : (List.range' 0 5).all (arcOK C18 T_1_0 6 2) = true := by decide +kernel
+theorem ch_1_0_6_2_0 : (List.range' 0 1).all (arcOK C18 T_1_0 6 2) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_1_0_6_2_1 : (List.range' 1 1).all (arcOK C18 T_1_0 6 2) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_1_0_6_2_2 : (List.range' 2 1).all (arcOK C18 T_1_0 6 2) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_1_0_6_2_3 : (List.range' 3 1).all (arcOK C18 T_1_0 6 2) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_1_0_6_2_4 : (List.range' 4 1).all (arcOK C18 T_1_0 6 2) = true := by decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
@@ -43,24 +59,36 @@ set_option maxHeartbeats 0 in
 theorem len_1_0_6_2 : ((T_1_0 2).filter (headEndZ 0)).length ≤ 6 := by decide +kernel
 
 theorem rng_1_0_6_2 : (List.range 6).all (arcOK C18 T_1_0 6 2) = true := by
-  rw [show List.range 6 = List.range' 0 5 ++ List.range' 5 1 from by decide]
-  simp only [List.all_append, ch_1_0_6_2_0, ch_1_0_6_2_5, Bool.and_self]
+  rw [show List.range 6 = List.range' 0 1 ++ List.range' 1 1 ++ List.range' 2 1 ++ List.range' 3 1 ++ List.range' 4 1 ++ List.range' 5 1 from by decide]
+  simp only [List.all_append, ch_1_0_6_2_0, ch_1_0_6_2_1, ch_1_0_6_2_2, ch_1_0_6_2_3, ch_1_0_6_2_4, ch_1_0_6_2_5, Bool.and_self]
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem ch_1_0_6_4_0 : (List.range' 0 23).all (arcOK C18 T_1_0 6 4) = true := by decide +kernel
+theorem ch_1_0_6_4_0 : (List.range' 0 5).all (arcOK C18 T_1_0 6 4) = true := by decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem ch_1_0_6_4_23 : (List.range' 23 1).all (arcOK C18 T_1_0 6 4) = true := by decide +kernel
+theorem ch_1_0_6_4_5 : (List.range' 5 5).all (arcOK C18 T_1_0 6 4) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_1_0_6_4_10 : (List.range' 10 5).all (arcOK C18 T_1_0 6 4) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_1_0_6_4_15 : (List.range' 15 5).all (arcOK C18 T_1_0 6 4) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_1_0_6_4_20 : (List.range' 20 4).all (arcOK C18 T_1_0 6 4) = true := by decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem len_1_0_6_4 : ((T_1_0 4).filter (headEndZ 0)).length ≤ 24 := by decide +kernel
 
 theorem rng_1_0_6_4 : (List.range 24).all (arcOK C18 T_1_0 6 4) = true := by
-  rw [show List.range 24 = List.range' 0 23 ++ List.range' 23 1 from by decide]
-  simp only [List.all_append, ch_1_0_6_4_0, ch_1_0_6_4_23, Bool.and_self]
+  rw [show List.range 24 = List.range' 0 5 ++ List.range' 5 5 ++ List.range' 10 5 ++ List.range' 15 5 ++ List.range' 20 4 from by decide]
+  simp only [List.all_append, ch_1_0_6_4_0, ch_1_0_6_4_5, ch_1_0_6_4_10, ch_1_0_6_4_15, ch_1_0_6_4_20, Bool.and_self]
 
 theorem hall_1_0_6 : (candZ2 T_1_0 [2, 4] 6).all (okC C18) = true :=
   candZ2_all (fun i hi => by
@@ -106,63 +134,227 @@ theorem rng_1_0_8_2 : (List.range 6).all (arcOK C18 T_1_0 8 2) = true := by
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem ch_1_0_8_4_0 : (List.range' 0 5).all (arcOK C18 T_1_0 8 4) = true := by decide +kernel
+theorem ch_1_0_8_4_0 : (List.range' 0 1).all (arcOK C18 T_1_0 8 4) = true := by decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem ch_1_0_8_4_5 : (List.range' 5 5).all (arcOK C18 T_1_0 8 4) = true := by decide +kernel
+theorem ch_1_0_8_4_1 : (List.range' 1 1).all (arcOK C18 T_1_0 8 4) = true := by decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem ch_1_0_8_4_10 : (List.range' 10 5).all (arcOK C18 T_1_0 8 4) = true := by decide +kernel
+theorem ch_1_0_8_4_2 : (List.range' 2 1).all (arcOK C18 T_1_0 8 4) = true := by decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem ch_1_0_8_4_15 : (List.range' 15 5).all (arcOK C18 T_1_0 8 4) = true := by decide +kernel
+theorem ch_1_0_8_4_3 : (List.range' 3 1).all (arcOK C18 T_1_0 8 4) = true := by decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem ch_1_0_8_4_20 : (List.range' 20 4).all (arcOK C18 T_1_0 8 4) = true := by decide +kernel
+theorem ch_1_0_8_4_4 : (List.range' 4 1).all (arcOK C18 T_1_0 8 4) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_1_0_8_4_5 : (List.range' 5 1).all (arcOK C18 T_1_0 8 4) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_1_0_8_4_6 : (List.range' 6 1).all (arcOK C18 T_1_0 8 4) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_1_0_8_4_7 : (List.range' 7 1).all (arcOK C18 T_1_0 8 4) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_1_0_8_4_8 : (List.range' 8 1).all (arcOK C18 T_1_0 8 4) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_1_0_8_4_9 : (List.range' 9 1).all (arcOK C18 T_1_0 8 4) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_1_0_8_4_10 : (List.range' 10 1).all (arcOK C18 T_1_0 8 4) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_1_0_8_4_11 : (List.range' 11 1).all (arcOK C18 T_1_0 8 4) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_1_0_8_4_12 : (List.range' 12 1).all (arcOK C18 T_1_0 8 4) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_1_0_8_4_13 : (List.range' 13 1).all (arcOK C18 T_1_0 8 4) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_1_0_8_4_14 : (List.range' 14 1).all (arcOK C18 T_1_0 8 4) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_1_0_8_4_15 : (List.range' 15 1).all (arcOK C18 T_1_0 8 4) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_1_0_8_4_16 : (List.range' 16 1).all (arcOK C18 T_1_0 8 4) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_1_0_8_4_17 : (List.range' 17 1).all (arcOK C18 T_1_0 8 4) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_1_0_8_4_18 : (List.range' 18 1).all (arcOK C18 T_1_0 8 4) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_1_0_8_4_19 : (List.range' 19 1).all (arcOK C18 T_1_0 8 4) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_1_0_8_4_20 : (List.range' 20 1).all (arcOK C18 T_1_0 8 4) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_1_0_8_4_21 : (List.range' 21 1).all (arcOK C18 T_1_0 8 4) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_1_0_8_4_22 : (List.range' 22 1).all (arcOK C18 T_1_0 8 4) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_1_0_8_4_23 : (List.range' 23 1).all (arcOK C18 T_1_0 8 4) = true := by decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem len_1_0_8_4 : ((T_1_0 4).filter (headEndZ 0)).length ≤ 24 := by decide +kernel
 
 theorem rng_1_0_8_4 : (List.range 24).all (arcOK C18 T_1_0 8 4) = true := by
-  rw [show List.range 24 = List.range' 0 5 ++ List.range' 5 5 ++ List.range' 10 5 ++ List.range' 15 5 ++ List.range' 20 4 from by decide]
-  simp only [List.all_append, ch_1_0_8_4_0, ch_1_0_8_4_5, ch_1_0_8_4_10, ch_1_0_8_4_15, ch_1_0_8_4_20, Bool.and_self]
+  rw [show List.range 24 = List.range' 0 1 ++ List.range' 1 1 ++ List.range' 2 1 ++ List.range' 3 1 ++ List.range' 4 1 ++ List.range' 5 1 ++ List.range' 6 1 ++ List.range' 7 1 ++ List.range' 8 1 ++ List.range' 9 1 ++ List.range' 10 1 ++ List.range' 11 1 ++ List.range' 12 1 ++ List.range' 13 1 ++ List.range' 14 1 ++ List.range' 15 1 ++ List.range' 16 1 ++ List.range' 17 1 ++ List.range' 18 1 ++ List.range' 19 1 ++ List.range' 20 1 ++ List.range' 21 1 ++ List.range' 22 1 ++ List.range' 23 1 from by decide]
+  simp only [List.all_append, ch_1_0_8_4_0, ch_1_0_8_4_1, ch_1_0_8_4_2, ch_1_0_8_4_3, ch_1_0_8_4_4, ch_1_0_8_4_5, ch_1_0_8_4_6, ch_1_0_8_4_7, ch_1_0_8_4_8, ch_1_0_8_4_9, ch_1_0_8_4_10, ch_1_0_8_4_11, ch_1_0_8_4_12, ch_1_0_8_4_13, ch_1_0_8_4_14, ch_1_0_8_4_15, ch_1_0_8_4_16, ch_1_0_8_4_17, ch_1_0_8_4_18, ch_1_0_8_4_19, ch_1_0_8_4_20, ch_1_0_8_4_21, ch_1_0_8_4_22, ch_1_0_8_4_23, Bool.and_self]
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem ch_1_0_8_6_0 : (List.range' 0 23).all (arcOK C18 T_1_0 8 6) = true := by decide +kernel
+theorem ch_1_0_8_6_0 : (List.range' 0 5).all (arcOK C18 T_1_0 8 6) = true := by decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem ch_1_0_8_6_23 : (List.range' 23 23).all (arcOK C18 T_1_0 8 6) = true := by decide +kernel
+theorem ch_1_0_8_6_5 : (List.range' 5 5).all (arcOK C18 T_1_0 8 6) = true := by decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem ch_1_0_8_6_46 : (List.range' 46 23).all (arcOK C18 T_1_0 8 6) = true := by decide +kernel
+theorem ch_1_0_8_6_10 : (List.range' 10 5).all (arcOK C18 T_1_0 8 6) = true := by decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem ch_1_0_8_6_69 : (List.range' 69 23).all (arcOK C18 T_1_0 8 6) = true := by decide +kernel
+theorem ch_1_0_8_6_15 : (List.range' 15 5).all (arcOK C18 T_1_0 8 6) = true := by decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem ch_1_0_8_6_92 : (List.range' 92 23).all (arcOK C18 T_1_0 8 6) = true := by decide +kernel
+theorem ch_1_0_8_6_20 : (List.range' 20 5).all (arcOK C18 T_1_0 8 6) = true := by decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem ch_1_0_8_6_115 : (List.range' 115 23).all (arcOK C18 T_1_0 8 6) = true := by decide +kernel
+theorem ch_1_0_8_6_25 : (List.range' 25 5).all (arcOK C18 T_1_0 8 6) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_1_0_8_6_30 : (List.range' 30 5).all (arcOK C18 T_1_0 8 6) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_1_0_8_6_35 : (List.range' 35 5).all (arcOK C18 T_1_0 8 6) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_1_0_8_6_40 : (List.range' 40 5).all (arcOK C18 T_1_0 8 6) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_1_0_8_6_45 : (List.range' 45 5).all (arcOK C18 T_1_0 8 6) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_1_0_8_6_50 : (List.range' 50 5).all (arcOK C18 T_1_0 8 6) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_1_0_8_6_55 : (List.range' 55 5).all (arcOK C18 T_1_0 8 6) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_1_0_8_6_60 : (List.range' 60 5).all (arcOK C18 T_1_0 8 6) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_1_0_8_6_65 : (List.range' 65 5).all (arcOK C18 T_1_0 8 6) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_1_0_8_6_70 : (List.range' 70 5).all (arcOK C18 T_1_0 8 6) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_1_0_8_6_75 : (List.range' 75 5).all (arcOK C18 T_1_0 8 6) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_1_0_8_6_80 : (List.range' 80 5).all (arcOK C18 T_1_0 8 6) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_1_0_8_6_85 : (List.range' 85 5).all (arcOK C18 T_1_0 8 6) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_1_0_8_6_90 : (List.range' 90 5).all (arcOK C18 T_1_0 8 6) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_1_0_8_6_95 : (List.range' 95 5).all (arcOK C18 T_1_0 8 6) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_1_0_8_6_100 : (List.range' 100 5).all (arcOK C18 T_1_0 8 6) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_1_0_8_6_105 : (List.range' 105 5).all (arcOK C18 T_1_0 8 6) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_1_0_8_6_110 : (List.range' 110 5).all (arcOK C18 T_1_0 8 6) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_1_0_8_6_115 : (List.range' 115 5).all (arcOK C18 T_1_0 8 6) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_1_0_8_6_120 : (List.range' 120 5).all (arcOK C18 T_1_0 8 6) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_1_0_8_6_125 : (List.range' 125 5).all (arcOK C18 T_1_0 8 6) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_1_0_8_6_130 : (List.range' 130 5).all (arcOK C18 T_1_0 8 6) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_1_0_8_6_135 : (List.range' 135 3).all (arcOK C18 T_1_0 8 6) = true := by decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem len_1_0_8_6 : ((T_1_0 6).filter (headEndZ 0)).length ≤ 138 := by decide +kernel
 
 theorem rng_1_0_8_6 : (List.range 138).all (arcOK C18 T_1_0 8 6) = true := by
-  rw [show List.range 138 = List.range' 0 23 ++ List.range' 23 23 ++ List.range' 46 23 ++ List.range' 69 23 ++ List.range' 92 23 ++ List.range' 115 23 from by decide]
-  simp only [List.all_append, ch_1_0_8_6_0, ch_1_0_8_6_23, ch_1_0_8_6_46, ch_1_0_8_6_69, ch_1_0_8_6_92, ch_1_0_8_6_115, Bool.and_self]
+  rw [show List.range 138 = List.range' 0 5 ++ List.range' 5 5 ++ List.range' 10 5 ++ List.range' 15 5 ++ List.range' 20 5 ++ List.range' 25 5 ++ List.range' 30 5 ++ List.range' 35 5 ++ List.range' 40 5 ++ List.range' 45 5 ++ List.range' 50 5 ++ List.range' 55 5 ++ List.range' 60 5 ++ List.range' 65 5 ++ List.range' 70 5 ++ List.range' 75 5 ++ List.range' 80 5 ++ List.range' 85 5 ++ List.range' 90 5 ++ List.range' 95 5 ++ List.range' 100 5 ++ List.range' 105 5 ++ List.range' 110 5 ++ List.range' 115 5 ++ List.range' 120 5 ++ List.range' 125 5 ++ List.range' 130 5 ++ List.range' 135 3 from by decide]
+  simp only [List.all_append, ch_1_0_8_6_0, ch_1_0_8_6_5, ch_1_0_8_6_10, ch_1_0_8_6_15, ch_1_0_8_6_20, ch_1_0_8_6_25, ch_1_0_8_6_30, ch_1_0_8_6_35, ch_1_0_8_6_40, ch_1_0_8_6_45, ch_1_0_8_6_50, ch_1_0_8_6_55, ch_1_0_8_6_60, ch_1_0_8_6_65, ch_1_0_8_6_70, ch_1_0_8_6_75, ch_1_0_8_6_80, ch_1_0_8_6_85, ch_1_0_8_6_90, ch_1_0_8_6_95, ch_1_0_8_6_100, ch_1_0_8_6_105, ch_1_0_8_6_110, ch_1_0_8_6_115, ch_1_0_8_6_120, ch_1_0_8_6_125, ch_1_0_8_6_130, ch_1_0_8_6_135, Bool.and_self]
 
 theorem hall_1_0_8 : (candZ2 T_1_0 [2, 4, 6] 8).all (okC C18) = true :=
   candZ2_all (fun i hi => by
@@ -177,7 +369,23 @@ theorem hcheckZ_1_0_8 : ∀ q ∈ candZ T_1_0 [2, 4, 6] 8, nrm (toSet q) ∈ Z18
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem ch_1_2_6_2_0 : (List.range' 0 5).all (arcOK C18 T_1_2 6 2) = true := by decide +kernel
+theorem ch_1_2_6_2_0 : (List.range' 0 1).all (arcOK C18 T_1_2 6 2) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_1_2_6_2_1 : (List.range' 1 1).all (arcOK C18 T_1_2 6 2) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_1_2_6_2_2 : (List.range' 2 1).all (arcOK C18 T_1_2 6 2) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_1_2_6_2_3 : (List.range' 3 1).all (arcOK C18 T_1_2 6 2) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_1_2_6_2_4 : (List.range' 4 1).all (arcOK C18 T_1_2 6 2) = true := by decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
@@ -188,24 +396,36 @@ set_option maxHeartbeats 0 in
 theorem len_1_2_6_2 : ((T_1_2 2).filter (headEndZ 0)).length ≤ 6 := by decide +kernel
 
 theorem rng_1_2_6_2 : (List.range 6).all (arcOK C18 T_1_2 6 2) = true := by
-  rw [show List.range 6 = List.range' 0 5 ++ List.range' 5 1 from by decide]
-  simp only [List.all_append, ch_1_2_6_2_0, ch_1_2_6_2_5, Bool.and_self]
+  rw [show List.range 6 = List.range' 0 1 ++ List.range' 1 1 ++ List.range' 2 1 ++ List.range' 3 1 ++ List.range' 4 1 ++ List.range' 5 1 from by decide]
+  simp only [List.all_append, ch_1_2_6_2_0, ch_1_2_6_2_1, ch_1_2_6_2_2, ch_1_2_6_2_3, ch_1_2_6_2_4, ch_1_2_6_2_5, Bool.and_self]
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem ch_1_2_6_4_0 : (List.range' 0 23).all (arcOK C18 T_1_2 6 4) = true := by decide +kernel
+theorem ch_1_2_6_4_0 : (List.range' 0 5).all (arcOK C18 T_1_2 6 4) = true := by decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem ch_1_2_6_4_23 : (List.range' 23 1).all (arcOK C18 T_1_2 6 4) = true := by decide +kernel
+theorem ch_1_2_6_4_5 : (List.range' 5 5).all (arcOK C18 T_1_2 6 4) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_1_2_6_4_10 : (List.range' 10 5).all (arcOK C18 T_1_2 6 4) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_1_2_6_4_15 : (List.range' 15 5).all (arcOK C18 T_1_2 6 4) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_1_2_6_4_20 : (List.range' 20 4).all (arcOK C18 T_1_2 6 4) = true := by decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem len_1_2_6_4 : ((T_1_2 4).filter (headEndZ 0)).length ≤ 24 := by decide +kernel
 
 theorem rng_1_2_6_4 : (List.range 24).all (arcOK C18 T_1_2 6 4) = true := by
-  rw [show List.range 24 = List.range' 0 23 ++ List.range' 23 1 from by decide]
-  simp only [List.all_append, ch_1_2_6_4_0, ch_1_2_6_4_23, Bool.and_self]
+  rw [show List.range 24 = List.range' 0 5 ++ List.range' 5 5 ++ List.range' 10 5 ++ List.range' 15 5 ++ List.range' 20 4 from by decide]
+  simp only [List.all_append, ch_1_2_6_4_0, ch_1_2_6_4_5, ch_1_2_6_4_10, ch_1_2_6_4_15, ch_1_2_6_4_20, Bool.and_self]
 
 theorem hall_1_2_6 : (candZ2 T_1_2 [2, 4] 6).all (okC C18) = true :=
   candZ2_all (fun i hi => by
@@ -251,63 +471,227 @@ theorem rng_1_2_8_2 : (List.range 6).all (arcOK C18 T_1_2 8 2) = true := by
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem ch_1_2_8_4_0 : (List.range' 0 5).all (arcOK C18 T_1_2 8 4) = true := by decide +kernel
+theorem ch_1_2_8_4_0 : (List.range' 0 1).all (arcOK C18 T_1_2 8 4) = true := by decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem ch_1_2_8_4_5 : (List.range' 5 5).all (arcOK C18 T_1_2 8 4) = true := by decide +kernel
+theorem ch_1_2_8_4_1 : (List.range' 1 1).all (arcOK C18 T_1_2 8 4) = true := by decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem ch_1_2_8_4_10 : (List.range' 10 5).all (arcOK C18 T_1_2 8 4) = true := by decide +kernel
+theorem ch_1_2_8_4_2 : (List.range' 2 1).all (arcOK C18 T_1_2 8 4) = true := by decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem ch_1_2_8_4_15 : (List.range' 15 5).all (arcOK C18 T_1_2 8 4) = true := by decide +kernel
+theorem ch_1_2_8_4_3 : (List.range' 3 1).all (arcOK C18 T_1_2 8 4) = true := by decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem ch_1_2_8_4_20 : (List.range' 20 4).all (arcOK C18 T_1_2 8 4) = true := by decide +kernel
+theorem ch_1_2_8_4_4 : (List.range' 4 1).all (arcOK C18 T_1_2 8 4) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_1_2_8_4_5 : (List.range' 5 1).all (arcOK C18 T_1_2 8 4) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_1_2_8_4_6 : (List.range' 6 1).all (arcOK C18 T_1_2 8 4) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_1_2_8_4_7 : (List.range' 7 1).all (arcOK C18 T_1_2 8 4) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_1_2_8_4_8 : (List.range' 8 1).all (arcOK C18 T_1_2 8 4) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_1_2_8_4_9 : (List.range' 9 1).all (arcOK C18 T_1_2 8 4) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_1_2_8_4_10 : (List.range' 10 1).all (arcOK C18 T_1_2 8 4) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_1_2_8_4_11 : (List.range' 11 1).all (arcOK C18 T_1_2 8 4) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_1_2_8_4_12 : (List.range' 12 1).all (arcOK C18 T_1_2 8 4) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_1_2_8_4_13 : (List.range' 13 1).all (arcOK C18 T_1_2 8 4) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_1_2_8_4_14 : (List.range' 14 1).all (arcOK C18 T_1_2 8 4) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_1_2_8_4_15 : (List.range' 15 1).all (arcOK C18 T_1_2 8 4) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_1_2_8_4_16 : (List.range' 16 1).all (arcOK C18 T_1_2 8 4) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_1_2_8_4_17 : (List.range' 17 1).all (arcOK C18 T_1_2 8 4) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_1_2_8_4_18 : (List.range' 18 1).all (arcOK C18 T_1_2 8 4) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_1_2_8_4_19 : (List.range' 19 1).all (arcOK C18 T_1_2 8 4) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_1_2_8_4_20 : (List.range' 20 1).all (arcOK C18 T_1_2 8 4) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_1_2_8_4_21 : (List.range' 21 1).all (arcOK C18 T_1_2 8 4) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_1_2_8_4_22 : (List.range' 22 1).all (arcOK C18 T_1_2 8 4) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_1_2_8_4_23 : (List.range' 23 1).all (arcOK C18 T_1_2 8 4) = true := by decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem len_1_2_8_4 : ((T_1_2 4).filter (headEndZ 0)).length ≤ 24 := by decide +kernel
 
 theorem rng_1_2_8_4 : (List.range 24).all (arcOK C18 T_1_2 8 4) = true := by
-  rw [show List.range 24 = List.range' 0 5 ++ List.range' 5 5 ++ List.range' 10 5 ++ List.range' 15 5 ++ List.range' 20 4 from by decide]
-  simp only [List.all_append, ch_1_2_8_4_0, ch_1_2_8_4_5, ch_1_2_8_4_10, ch_1_2_8_4_15, ch_1_2_8_4_20, Bool.and_self]
+  rw [show List.range 24 = List.range' 0 1 ++ List.range' 1 1 ++ List.range' 2 1 ++ List.range' 3 1 ++ List.range' 4 1 ++ List.range' 5 1 ++ List.range' 6 1 ++ List.range' 7 1 ++ List.range' 8 1 ++ List.range' 9 1 ++ List.range' 10 1 ++ List.range' 11 1 ++ List.range' 12 1 ++ List.range' 13 1 ++ List.range' 14 1 ++ List.range' 15 1 ++ List.range' 16 1 ++ List.range' 17 1 ++ List.range' 18 1 ++ List.range' 19 1 ++ List.range' 20 1 ++ List.range' 21 1 ++ List.range' 22 1 ++ List.range' 23 1 from by decide]
+  simp only [List.all_append, ch_1_2_8_4_0, ch_1_2_8_4_1, ch_1_2_8_4_2, ch_1_2_8_4_3, ch_1_2_8_4_4, ch_1_2_8_4_5, ch_1_2_8_4_6, ch_1_2_8_4_7, ch_1_2_8_4_8, ch_1_2_8_4_9, ch_1_2_8_4_10, ch_1_2_8_4_11, ch_1_2_8_4_12, ch_1_2_8_4_13, ch_1_2_8_4_14, ch_1_2_8_4_15, ch_1_2_8_4_16, ch_1_2_8_4_17, ch_1_2_8_4_18, ch_1_2_8_4_19, ch_1_2_8_4_20, ch_1_2_8_4_21, ch_1_2_8_4_22, ch_1_2_8_4_23, Bool.and_self]
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem ch_1_2_8_6_0 : (List.range' 0 23).all (arcOK C18 T_1_2 8 6) = true := by decide +kernel
+theorem ch_1_2_8_6_0 : (List.range' 0 5).all (arcOK C18 T_1_2 8 6) = true := by decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem ch_1_2_8_6_23 : (List.range' 23 23).all (arcOK C18 T_1_2 8 6) = true := by decide +kernel
+theorem ch_1_2_8_6_5 : (List.range' 5 5).all (arcOK C18 T_1_2 8 6) = true := by decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem ch_1_2_8_6_46 : (List.range' 46 23).all (arcOK C18 T_1_2 8 6) = true := by decide +kernel
+theorem ch_1_2_8_6_10 : (List.range' 10 5).all (arcOK C18 T_1_2 8 6) = true := by decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem ch_1_2_8_6_69 : (List.range' 69 23).all (arcOK C18 T_1_2 8 6) = true := by decide +kernel
+theorem ch_1_2_8_6_15 : (List.range' 15 5).all (arcOK C18 T_1_2 8 6) = true := by decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem ch_1_2_8_6_92 : (List.range' 92 23).all (arcOK C18 T_1_2 8 6) = true := by decide +kernel
+theorem ch_1_2_8_6_20 : (List.range' 20 5).all (arcOK C18 T_1_2 8 6) = true := by decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem ch_1_2_8_6_115 : (List.range' 115 23).all (arcOK C18 T_1_2 8 6) = true := by decide +kernel
+theorem ch_1_2_8_6_25 : (List.range' 25 5).all (arcOK C18 T_1_2 8 6) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_1_2_8_6_30 : (List.range' 30 5).all (arcOK C18 T_1_2 8 6) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_1_2_8_6_35 : (List.range' 35 5).all (arcOK C18 T_1_2 8 6) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_1_2_8_6_40 : (List.range' 40 5).all (arcOK C18 T_1_2 8 6) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_1_2_8_6_45 : (List.range' 45 5).all (arcOK C18 T_1_2 8 6) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_1_2_8_6_50 : (List.range' 50 5).all (arcOK C18 T_1_2 8 6) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_1_2_8_6_55 : (List.range' 55 5).all (arcOK C18 T_1_2 8 6) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_1_2_8_6_60 : (List.range' 60 5).all (arcOK C18 T_1_2 8 6) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_1_2_8_6_65 : (List.range' 65 5).all (arcOK C18 T_1_2 8 6) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_1_2_8_6_70 : (List.range' 70 5).all (arcOK C18 T_1_2 8 6) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_1_2_8_6_75 : (List.range' 75 5).all (arcOK C18 T_1_2 8 6) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_1_2_8_6_80 : (List.range' 80 5).all (arcOK C18 T_1_2 8 6) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_1_2_8_6_85 : (List.range' 85 5).all (arcOK C18 T_1_2 8 6) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_1_2_8_6_90 : (List.range' 90 5).all (arcOK C18 T_1_2 8 6) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_1_2_8_6_95 : (List.range' 95 5).all (arcOK C18 T_1_2 8 6) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_1_2_8_6_100 : (List.range' 100 5).all (arcOK C18 T_1_2 8 6) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_1_2_8_6_105 : (List.range' 105 5).all (arcOK C18 T_1_2 8 6) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_1_2_8_6_110 : (List.range' 110 5).all (arcOK C18 T_1_2 8 6) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_1_2_8_6_115 : (List.range' 115 5).all (arcOK C18 T_1_2 8 6) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_1_2_8_6_120 : (List.range' 120 5).all (arcOK C18 T_1_2 8 6) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_1_2_8_6_125 : (List.range' 125 5).all (arcOK C18 T_1_2 8 6) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_1_2_8_6_130 : (List.range' 130 5).all (arcOK C18 T_1_2 8 6) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_1_2_8_6_135 : (List.range' 135 3).all (arcOK C18 T_1_2 8 6) = true := by decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem len_1_2_8_6 : ((T_1_2 6).filter (headEndZ 0)).length ≤ 138 := by decide +kernel
 
 theorem rng_1_2_8_6 : (List.range 138).all (arcOK C18 T_1_2 8 6) = true := by
-  rw [show List.range 138 = List.range' 0 23 ++ List.range' 23 23 ++ List.range' 46 23 ++ List.range' 69 23 ++ List.range' 92 23 ++ List.range' 115 23 from by decide]
-  simp only [List.all_append, ch_1_2_8_6_0, ch_1_2_8_6_23, ch_1_2_8_6_46, ch_1_2_8_6_69, ch_1_2_8_6_92, ch_1_2_8_6_115, Bool.and_self]
+  rw [show List.range 138 = List.range' 0 5 ++ List.range' 5 5 ++ List.range' 10 5 ++ List.range' 15 5 ++ List.range' 20 5 ++ List.range' 25 5 ++ List.range' 30 5 ++ List.range' 35 5 ++ List.range' 40 5 ++ List.range' 45 5 ++ List.range' 50 5 ++ List.range' 55 5 ++ List.range' 60 5 ++ List.range' 65 5 ++ List.range' 70 5 ++ List.range' 75 5 ++ List.range' 80 5 ++ List.range' 85 5 ++ List.range' 90 5 ++ List.range' 95 5 ++ List.range' 100 5 ++ List.range' 105 5 ++ List.range' 110 5 ++ List.range' 115 5 ++ List.range' 120 5 ++ List.range' 125 5 ++ List.range' 130 5 ++ List.range' 135 3 from by decide]
+  simp only [List.all_append, ch_1_2_8_6_0, ch_1_2_8_6_5, ch_1_2_8_6_10, ch_1_2_8_6_15, ch_1_2_8_6_20, ch_1_2_8_6_25, ch_1_2_8_6_30, ch_1_2_8_6_35, ch_1_2_8_6_40, ch_1_2_8_6_45, ch_1_2_8_6_50, ch_1_2_8_6_55, ch_1_2_8_6_60, ch_1_2_8_6_65, ch_1_2_8_6_70, ch_1_2_8_6_75, ch_1_2_8_6_80, ch_1_2_8_6_85, ch_1_2_8_6_90, ch_1_2_8_6_95, ch_1_2_8_6_100, ch_1_2_8_6_105, ch_1_2_8_6_110, ch_1_2_8_6_115, ch_1_2_8_6_120, ch_1_2_8_6_125, ch_1_2_8_6_130, ch_1_2_8_6_135, Bool.and_self]
 
 theorem hall_1_2_8 : (candZ2 T_1_2 [2, 4, 6] 8).all (okC C18) = true :=
   candZ2_all (fun i hi => by
@@ -322,7 +706,23 @@ theorem hcheckZ_1_2_8 : ∀ q ∈ candZ T_1_2 [2, 4, 6] 8, nrm (toSet q) ∈ Z18
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem ch_2_0_6_2_0 : (List.range' 0 5).all (arcOK C18 T_2_0 6 2) = true := by decide +kernel
+theorem ch_2_0_6_2_0 : (List.range' 0 1).all (arcOK C18 T_2_0 6 2) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_2_0_6_2_1 : (List.range' 1 1).all (arcOK C18 T_2_0 6 2) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_2_0_6_2_2 : (List.range' 2 1).all (arcOK C18 T_2_0 6 2) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_2_0_6_2_3 : (List.range' 3 1).all (arcOK C18 T_2_0 6 2) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_2_0_6_2_4 : (List.range' 4 1).all (arcOK C18 T_2_0 6 2) = true := by decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
@@ -333,24 +733,36 @@ set_option maxHeartbeats 0 in
 theorem len_2_0_6_2 : ((T_2_0 2).filter (headEndZ 0)).length ≤ 6 := by decide +kernel
 
 theorem rng_2_0_6_2 : (List.range 6).all (arcOK C18 T_2_0 6 2) = true := by
-  rw [show List.range 6 = List.range' 0 5 ++ List.range' 5 1 from by decide]
-  simp only [List.all_append, ch_2_0_6_2_0, ch_2_0_6_2_5, Bool.and_self]
+  rw [show List.range 6 = List.range' 0 1 ++ List.range' 1 1 ++ List.range' 2 1 ++ List.range' 3 1 ++ List.range' 4 1 ++ List.range' 5 1 from by decide]
+  simp only [List.all_append, ch_2_0_6_2_0, ch_2_0_6_2_1, ch_2_0_6_2_2, ch_2_0_6_2_3, ch_2_0_6_2_4, ch_2_0_6_2_5, Bool.and_self]
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem ch_2_0_6_4_0 : (List.range' 0 23).all (arcOK C18 T_2_0 6 4) = true := by decide +kernel
+theorem ch_2_0_6_4_0 : (List.range' 0 5).all (arcOK C18 T_2_0 6 4) = true := by decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem ch_2_0_6_4_23 : (List.range' 23 1).all (arcOK C18 T_2_0 6 4) = true := by decide +kernel
+theorem ch_2_0_6_4_5 : (List.range' 5 5).all (arcOK C18 T_2_0 6 4) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_2_0_6_4_10 : (List.range' 10 5).all (arcOK C18 T_2_0 6 4) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_2_0_6_4_15 : (List.range' 15 5).all (arcOK C18 T_2_0 6 4) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_2_0_6_4_20 : (List.range' 20 4).all (arcOK C18 T_2_0 6 4) = true := by decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem len_2_0_6_4 : ((T_2_0 4).filter (headEndZ 0)).length ≤ 24 := by decide +kernel
 
 theorem rng_2_0_6_4 : (List.range 24).all (arcOK C18 T_2_0 6 4) = true := by
-  rw [show List.range 24 = List.range' 0 23 ++ List.range' 23 1 from by decide]
-  simp only [List.all_append, ch_2_0_6_4_0, ch_2_0_6_4_23, Bool.and_self]
+  rw [show List.range 24 = List.range' 0 5 ++ List.range' 5 5 ++ List.range' 10 5 ++ List.range' 15 5 ++ List.range' 20 4 from by decide]
+  simp only [List.all_append, ch_2_0_6_4_0, ch_2_0_6_4_5, ch_2_0_6_4_10, ch_2_0_6_4_15, ch_2_0_6_4_20, Bool.and_self]
 
 theorem hall_2_0_6 : (candZ2 T_2_0 [2, 4] 6).all (okC C18) = true :=
   candZ2_all (fun i hi => by
@@ -396,63 +808,227 @@ theorem rng_2_0_8_2 : (List.range 6).all (arcOK C18 T_2_0 8 2) = true := by
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem ch_2_0_8_4_0 : (List.range' 0 5).all (arcOK C18 T_2_0 8 4) = true := by decide +kernel
+theorem ch_2_0_8_4_0 : (List.range' 0 1).all (arcOK C18 T_2_0 8 4) = true := by decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem ch_2_0_8_4_5 : (List.range' 5 5).all (arcOK C18 T_2_0 8 4) = true := by decide +kernel
+theorem ch_2_0_8_4_1 : (List.range' 1 1).all (arcOK C18 T_2_0 8 4) = true := by decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem ch_2_0_8_4_10 : (List.range' 10 5).all (arcOK C18 T_2_0 8 4) = true := by decide +kernel
+theorem ch_2_0_8_4_2 : (List.range' 2 1).all (arcOK C18 T_2_0 8 4) = true := by decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem ch_2_0_8_4_15 : (List.range' 15 5).all (arcOK C18 T_2_0 8 4) = true := by decide +kernel
+theorem ch_2_0_8_4_3 : (List.range' 3 1).all (arcOK C18 T_2_0 8 4) = true := by decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem ch_2_0_8_4_20 : (List.range' 20 4).all (arcOK C18 T_2_0 8 4) = true := by decide +kernel
+theorem ch_2_0_8_4_4 : (List.range' 4 1).all (arcOK C18 T_2_0 8 4) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_2_0_8_4_5 : (List.range' 5 1).all (arcOK C18 T_2_0 8 4) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_2_0_8_4_6 : (List.range' 6 1).all (arcOK C18 T_2_0 8 4) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_2_0_8_4_7 : (List.range' 7 1).all (arcOK C18 T_2_0 8 4) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_2_0_8_4_8 : (List.range' 8 1).all (arcOK C18 T_2_0 8 4) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_2_0_8_4_9 : (List.range' 9 1).all (arcOK C18 T_2_0 8 4) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_2_0_8_4_10 : (List.range' 10 1).all (arcOK C18 T_2_0 8 4) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_2_0_8_4_11 : (List.range' 11 1).all (arcOK C18 T_2_0 8 4) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_2_0_8_4_12 : (List.range' 12 1).all (arcOK C18 T_2_0 8 4) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_2_0_8_4_13 : (List.range' 13 1).all (arcOK C18 T_2_0 8 4) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_2_0_8_4_14 : (List.range' 14 1).all (arcOK C18 T_2_0 8 4) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_2_0_8_4_15 : (List.range' 15 1).all (arcOK C18 T_2_0 8 4) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_2_0_8_4_16 : (List.range' 16 1).all (arcOK C18 T_2_0 8 4) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_2_0_8_4_17 : (List.range' 17 1).all (arcOK C18 T_2_0 8 4) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_2_0_8_4_18 : (List.range' 18 1).all (arcOK C18 T_2_0 8 4) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_2_0_8_4_19 : (List.range' 19 1).all (arcOK C18 T_2_0 8 4) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_2_0_8_4_20 : (List.range' 20 1).all (arcOK C18 T_2_0 8 4) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_2_0_8_4_21 : (List.range' 21 1).all (arcOK C18 T_2_0 8 4) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_2_0_8_4_22 : (List.range' 22 1).all (arcOK C18 T_2_0 8 4) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_2_0_8_4_23 : (List.range' 23 1).all (arcOK C18 T_2_0 8 4) = true := by decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem len_2_0_8_4 : ((T_2_0 4).filter (headEndZ 0)).length ≤ 24 := by decide +kernel
 
 theorem rng_2_0_8_4 : (List.range 24).all (arcOK C18 T_2_0 8 4) = true := by
-  rw [show List.range 24 = List.range' 0 5 ++ List.range' 5 5 ++ List.range' 10 5 ++ List.range' 15 5 ++ List.range' 20 4 from by decide]
-  simp only [List.all_append, ch_2_0_8_4_0, ch_2_0_8_4_5, ch_2_0_8_4_10, ch_2_0_8_4_15, ch_2_0_8_4_20, Bool.and_self]
+  rw [show List.range 24 = List.range' 0 1 ++ List.range' 1 1 ++ List.range' 2 1 ++ List.range' 3 1 ++ List.range' 4 1 ++ List.range' 5 1 ++ List.range' 6 1 ++ List.range' 7 1 ++ List.range' 8 1 ++ List.range' 9 1 ++ List.range' 10 1 ++ List.range' 11 1 ++ List.range' 12 1 ++ List.range' 13 1 ++ List.range' 14 1 ++ List.range' 15 1 ++ List.range' 16 1 ++ List.range' 17 1 ++ List.range' 18 1 ++ List.range' 19 1 ++ List.range' 20 1 ++ List.range' 21 1 ++ List.range' 22 1 ++ List.range' 23 1 from by decide]
+  simp only [List.all_append, ch_2_0_8_4_0, ch_2_0_8_4_1, ch_2_0_8_4_2, ch_2_0_8_4_3, ch_2_0_8_4_4, ch_2_0_8_4_5, ch_2_0_8_4_6, ch_2_0_8_4_7, ch_2_0_8_4_8, ch_2_0_8_4_9, ch_2_0_8_4_10, ch_2_0_8_4_11, ch_2_0_8_4_12, ch_2_0_8_4_13, ch_2_0_8_4_14, ch_2_0_8_4_15, ch_2_0_8_4_16, ch_2_0_8_4_17, ch_2_0_8_4_18, ch_2_0_8_4_19, ch_2_0_8_4_20, ch_2_0_8_4_21, ch_2_0_8_4_22, ch_2_0_8_4_23, Bool.and_self]
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem ch_2_0_8_6_0 : (List.range' 0 23).all (arcOK C18 T_2_0 8 6) = true := by decide +kernel
+theorem ch_2_0_8_6_0 : (List.range' 0 5).all (arcOK C18 T_2_0 8 6) = true := by decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem ch_2_0_8_6_23 : (List.range' 23 23).all (arcOK C18 T_2_0 8 6) = true := by decide +kernel
+theorem ch_2_0_8_6_5 : (List.range' 5 5).all (arcOK C18 T_2_0 8 6) = true := by decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem ch_2_0_8_6_46 : (List.range' 46 23).all (arcOK C18 T_2_0 8 6) = true := by decide +kernel
+theorem ch_2_0_8_6_10 : (List.range' 10 5).all (arcOK C18 T_2_0 8 6) = true := by decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem ch_2_0_8_6_69 : (List.range' 69 23).all (arcOK C18 T_2_0 8 6) = true := by decide +kernel
+theorem ch_2_0_8_6_15 : (List.range' 15 5).all (arcOK C18 T_2_0 8 6) = true := by decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem ch_2_0_8_6_92 : (List.range' 92 23).all (arcOK C18 T_2_0 8 6) = true := by decide +kernel
+theorem ch_2_0_8_6_20 : (List.range' 20 5).all (arcOK C18 T_2_0 8 6) = true := by decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem ch_2_0_8_6_115 : (List.range' 115 23).all (arcOK C18 T_2_0 8 6) = true := by decide +kernel
+theorem ch_2_0_8_6_25 : (List.range' 25 5).all (arcOK C18 T_2_0 8 6) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_2_0_8_6_30 : (List.range' 30 5).all (arcOK C18 T_2_0 8 6) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_2_0_8_6_35 : (List.range' 35 5).all (arcOK C18 T_2_0 8 6) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_2_0_8_6_40 : (List.range' 40 5).all (arcOK C18 T_2_0 8 6) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_2_0_8_6_45 : (List.range' 45 5).all (arcOK C18 T_2_0 8 6) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_2_0_8_6_50 : (List.range' 50 5).all (arcOK C18 T_2_0 8 6) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_2_0_8_6_55 : (List.range' 55 5).all (arcOK C18 T_2_0 8 6) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_2_0_8_6_60 : (List.range' 60 5).all (arcOK C18 T_2_0 8 6) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_2_0_8_6_65 : (List.range' 65 5).all (arcOK C18 T_2_0 8 6) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_2_0_8_6_70 : (List.range' 70 5).all (arcOK C18 T_2_0 8 6) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_2_0_8_6_75 : (List.range' 75 5).all (arcOK C18 T_2_0 8 6) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_2_0_8_6_80 : (List.range' 80 5).all (arcOK C18 T_2_0 8 6) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_2_0_8_6_85 : (List.range' 85 5).all (arcOK C18 T_2_0 8 6) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_2_0_8_6_90 : (List.range' 90 5).all (arcOK C18 T_2_0 8 6) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_2_0_8_6_95 : (List.range' 95 5).all (arcOK C18 T_2_0 8 6) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_2_0_8_6_100 : (List.range' 100 5).all (arcOK C18 T_2_0 8 6) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_2_0_8_6_105 : (List.range' 105 5).all (arcOK C18 T_2_0 8 6) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_2_0_8_6_110 : (List.range' 110 5).all (arcOK C18 T_2_0 8 6) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_2_0_8_6_115 : (List.range' 115 5).all (arcOK C18 T_2_0 8 6) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_2_0_8_6_120 : (List.range' 120 5).all (arcOK C18 T_2_0 8 6) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_2_0_8_6_125 : (List.range' 125 5).all (arcOK C18 T_2_0 8 6) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_2_0_8_6_130 : (List.range' 130 5).all (arcOK C18 T_2_0 8 6) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_2_0_8_6_135 : (List.range' 135 3).all (arcOK C18 T_2_0 8 6) = true := by decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem len_2_0_8_6 : ((T_2_0 6).filter (headEndZ 0)).length ≤ 138 := by decide +kernel
 
 theorem rng_2_0_8_6 : (List.range 138).all (arcOK C18 T_2_0 8 6) = true := by
-  rw [show List.range 138 = List.range' 0 23 ++ List.range' 23 23 ++ List.range' 46 23 ++ List.range' 69 23 ++ List.range' 92 23 ++ List.range' 115 23 from by decide]
-  simp only [List.all_append, ch_2_0_8_6_0, ch_2_0_8_6_23, ch_2_0_8_6_46, ch_2_0_8_6_69, ch_2_0_8_6_92, ch_2_0_8_6_115, Bool.and_self]
+  rw [show List.range 138 = List.range' 0 5 ++ List.range' 5 5 ++ List.range' 10 5 ++ List.range' 15 5 ++ List.range' 20 5 ++ List.range' 25 5 ++ List.range' 30 5 ++ List.range' 35 5 ++ List.range' 40 5 ++ List.range' 45 5 ++ List.range' 50 5 ++ List.range' 55 5 ++ List.range' 60 5 ++ List.range' 65 5 ++ List.range' 70 5 ++ List.range' 75 5 ++ List.range' 80 5 ++ List.range' 85 5 ++ List.range' 90 5 ++ List.range' 95 5 ++ List.range' 100 5 ++ List.range' 105 5 ++ List.range' 110 5 ++ List.range' 115 5 ++ List.range' 120 5 ++ List.range' 125 5 ++ List.range' 130 5 ++ List.range' 135 3 from by decide]
+  simp only [List.all_append, ch_2_0_8_6_0, ch_2_0_8_6_5, ch_2_0_8_6_10, ch_2_0_8_6_15, ch_2_0_8_6_20, ch_2_0_8_6_25, ch_2_0_8_6_30, ch_2_0_8_6_35, ch_2_0_8_6_40, ch_2_0_8_6_45, ch_2_0_8_6_50, ch_2_0_8_6_55, ch_2_0_8_6_60, ch_2_0_8_6_65, ch_2_0_8_6_70, ch_2_0_8_6_75, ch_2_0_8_6_80, ch_2_0_8_6_85, ch_2_0_8_6_90, ch_2_0_8_6_95, ch_2_0_8_6_100, ch_2_0_8_6_105, ch_2_0_8_6_110, ch_2_0_8_6_115, ch_2_0_8_6_120, ch_2_0_8_6_125, ch_2_0_8_6_130, ch_2_0_8_6_135, Bool.and_self]
 
 theorem hall_2_0_8 : (candZ2 T_2_0 [2, 4, 6] 8).all (okC C18) = true :=
   candZ2_all (fun i hi => by
@@ -467,7 +1043,23 @@ theorem hcheckZ_2_0_8 : ∀ q ∈ candZ T_2_0 [2, 4, 6] 8, nrm (toSet q) ∈ Z18
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem ch_2_1_6_2_0 : (List.range' 0 5).all (arcOK C18 T_2_1 6 2) = true := by decide +kernel
+theorem ch_2_1_6_2_0 : (List.range' 0 1).all (arcOK C18 T_2_1 6 2) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_2_1_6_2_1 : (List.range' 1 1).all (arcOK C18 T_2_1 6 2) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_2_1_6_2_2 : (List.range' 2 1).all (arcOK C18 T_2_1 6 2) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_2_1_6_2_3 : (List.range' 3 1).all (arcOK C18 T_2_1 6 2) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_2_1_6_2_4 : (List.range' 4 1).all (arcOK C18 T_2_1 6 2) = true := by decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
@@ -478,24 +1070,36 @@ set_option maxHeartbeats 0 in
 theorem len_2_1_6_2 : ((T_2_1 2).filter (headEndZ 0)).length ≤ 6 := by decide +kernel
 
 theorem rng_2_1_6_2 : (List.range 6).all (arcOK C18 T_2_1 6 2) = true := by
-  rw [show List.range 6 = List.range' 0 5 ++ List.range' 5 1 from by decide]
-  simp only [List.all_append, ch_2_1_6_2_0, ch_2_1_6_2_5, Bool.and_self]
+  rw [show List.range 6 = List.range' 0 1 ++ List.range' 1 1 ++ List.range' 2 1 ++ List.range' 3 1 ++ List.range' 4 1 ++ List.range' 5 1 from by decide]
+  simp only [List.all_append, ch_2_1_6_2_0, ch_2_1_6_2_1, ch_2_1_6_2_2, ch_2_1_6_2_3, ch_2_1_6_2_4, ch_2_1_6_2_5, Bool.and_self]
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem ch_2_1_6_4_0 : (List.range' 0 23).all (arcOK C18 T_2_1 6 4) = true := by decide +kernel
+theorem ch_2_1_6_4_0 : (List.range' 0 5).all (arcOK C18 T_2_1 6 4) = true := by decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem ch_2_1_6_4_23 : (List.range' 23 1).all (arcOK C18 T_2_1 6 4) = true := by decide +kernel
+theorem ch_2_1_6_4_5 : (List.range' 5 5).all (arcOK C18 T_2_1 6 4) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_2_1_6_4_10 : (List.range' 10 5).all (arcOK C18 T_2_1 6 4) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_2_1_6_4_15 : (List.range' 15 5).all (arcOK C18 T_2_1 6 4) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_2_1_6_4_20 : (List.range' 20 4).all (arcOK C18 T_2_1 6 4) = true := by decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem len_2_1_6_4 : ((T_2_1 4).filter (headEndZ 0)).length ≤ 24 := by decide +kernel
 
 theorem rng_2_1_6_4 : (List.range 24).all (arcOK C18 T_2_1 6 4) = true := by
-  rw [show List.range 24 = List.range' 0 23 ++ List.range' 23 1 from by decide]
-  simp only [List.all_append, ch_2_1_6_4_0, ch_2_1_6_4_23, Bool.and_self]
+  rw [show List.range 24 = List.range' 0 5 ++ List.range' 5 5 ++ List.range' 10 5 ++ List.range' 15 5 ++ List.range' 20 4 from by decide]
+  simp only [List.all_append, ch_2_1_6_4_0, ch_2_1_6_4_5, ch_2_1_6_4_10, ch_2_1_6_4_15, ch_2_1_6_4_20, Bool.and_self]
 
 theorem hall_2_1_6 : (candZ2 T_2_1 [2, 4] 6).all (okC C18) = true :=
   candZ2_all (fun i hi => by
@@ -541,63 +1145,227 @@ theorem rng_2_1_8_2 : (List.range 6).all (arcOK C18 T_2_1 8 2) = true := by
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem ch_2_1_8_4_0 : (List.range' 0 5).all (arcOK C18 T_2_1 8 4) = true := by decide +kernel
+theorem ch_2_1_8_4_0 : (List.range' 0 1).all (arcOK C18 T_2_1 8 4) = true := by decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem ch_2_1_8_4_5 : (List.range' 5 5).all (arcOK C18 T_2_1 8 4) = true := by decide +kernel
+theorem ch_2_1_8_4_1 : (List.range' 1 1).all (arcOK C18 T_2_1 8 4) = true := by decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem ch_2_1_8_4_10 : (List.range' 10 5).all (arcOK C18 T_2_1 8 4) = true := by decide +kernel
+theorem ch_2_1_8_4_2 : (List.range' 2 1).all (arcOK C18 T_2_1 8 4) = true := by decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem ch_2_1_8_4_15 : (List.range' 15 5).all (arcOK C18 T_2_1 8 4) = true := by decide +kernel
+theorem ch_2_1_8_4_3 : (List.range' 3 1).all (arcOK C18 T_2_1 8 4) = true := by decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem ch_2_1_8_4_20 : (List.range' 20 4).all (arcOK C18 T_2_1 8 4) = true := by decide +kernel
+theorem ch_2_1_8_4_4 : (List.range' 4 1).all (arcOK C18 T_2_1 8 4) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_2_1_8_4_5 : (List.range' 5 1).all (arcOK C18 T_2_1 8 4) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_2_1_8_4_6 : (List.range' 6 1).all (arcOK C18 T_2_1 8 4) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_2_1_8_4_7 : (List.range' 7 1).all (arcOK C18 T_2_1 8 4) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_2_1_8_4_8 : (List.range' 8 1).all (arcOK C18 T_2_1 8 4) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_2_1_8_4_9 : (List.range' 9 1).all (arcOK C18 T_2_1 8 4) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_2_1_8_4_10 : (List.range' 10 1).all (arcOK C18 T_2_1 8 4) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_2_1_8_4_11 : (List.range' 11 1).all (arcOK C18 T_2_1 8 4) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_2_1_8_4_12 : (List.range' 12 1).all (arcOK C18 T_2_1 8 4) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_2_1_8_4_13 : (List.range' 13 1).all (arcOK C18 T_2_1 8 4) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_2_1_8_4_14 : (List.range' 14 1).all (arcOK C18 T_2_1 8 4) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_2_1_8_4_15 : (List.range' 15 1).all (arcOK C18 T_2_1 8 4) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_2_1_8_4_16 : (List.range' 16 1).all (arcOK C18 T_2_1 8 4) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_2_1_8_4_17 : (List.range' 17 1).all (arcOK C18 T_2_1 8 4) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_2_1_8_4_18 : (List.range' 18 1).all (arcOK C18 T_2_1 8 4) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_2_1_8_4_19 : (List.range' 19 1).all (arcOK C18 T_2_1 8 4) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_2_1_8_4_20 : (List.range' 20 1).all (arcOK C18 T_2_1 8 4) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_2_1_8_4_21 : (List.range' 21 1).all (arcOK C18 T_2_1 8 4) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_2_1_8_4_22 : (List.range' 22 1).all (arcOK C18 T_2_1 8 4) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_2_1_8_4_23 : (List.range' 23 1).all (arcOK C18 T_2_1 8 4) = true := by decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem len_2_1_8_4 : ((T_2_1 4).filter (headEndZ 0)).length ≤ 24 := by decide +kernel
 
 theorem rng_2_1_8_4 : (List.range 24).all (arcOK C18 T_2_1 8 4) = true := by
-  rw [show List.range 24 = List.range' 0 5 ++ List.range' 5 5 ++ List.range' 10 5 ++ List.range' 15 5 ++ List.range' 20 4 from by decide]
-  simp only [List.all_append, ch_2_1_8_4_0, ch_2_1_8_4_5, ch_2_1_8_4_10, ch_2_1_8_4_15, ch_2_1_8_4_20, Bool.and_self]
+  rw [show List.range 24 = List.range' 0 1 ++ List.range' 1 1 ++ List.range' 2 1 ++ List.range' 3 1 ++ List.range' 4 1 ++ List.range' 5 1 ++ List.range' 6 1 ++ List.range' 7 1 ++ List.range' 8 1 ++ List.range' 9 1 ++ List.range' 10 1 ++ List.range' 11 1 ++ List.range' 12 1 ++ List.range' 13 1 ++ List.range' 14 1 ++ List.range' 15 1 ++ List.range' 16 1 ++ List.range' 17 1 ++ List.range' 18 1 ++ List.range' 19 1 ++ List.range' 20 1 ++ List.range' 21 1 ++ List.range' 22 1 ++ List.range' 23 1 from by decide]
+  simp only [List.all_append, ch_2_1_8_4_0, ch_2_1_8_4_1, ch_2_1_8_4_2, ch_2_1_8_4_3, ch_2_1_8_4_4, ch_2_1_8_4_5, ch_2_1_8_4_6, ch_2_1_8_4_7, ch_2_1_8_4_8, ch_2_1_8_4_9, ch_2_1_8_4_10, ch_2_1_8_4_11, ch_2_1_8_4_12, ch_2_1_8_4_13, ch_2_1_8_4_14, ch_2_1_8_4_15, ch_2_1_8_4_16, ch_2_1_8_4_17, ch_2_1_8_4_18, ch_2_1_8_4_19, ch_2_1_8_4_20, ch_2_1_8_4_21, ch_2_1_8_4_22, ch_2_1_8_4_23, Bool.and_self]
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem ch_2_1_8_6_0 : (List.range' 0 23).all (arcOK C18 T_2_1 8 6) = true := by decide +kernel
+theorem ch_2_1_8_6_0 : (List.range' 0 5).all (arcOK C18 T_2_1 8 6) = true := by decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem ch_2_1_8_6_23 : (List.range' 23 23).all (arcOK C18 T_2_1 8 6) = true := by decide +kernel
+theorem ch_2_1_8_6_5 : (List.range' 5 5).all (arcOK C18 T_2_1 8 6) = true := by decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem ch_2_1_8_6_46 : (List.range' 46 23).all (arcOK C18 T_2_1 8 6) = true := by decide +kernel
+theorem ch_2_1_8_6_10 : (List.range' 10 5).all (arcOK C18 T_2_1 8 6) = true := by decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem ch_2_1_8_6_69 : (List.range' 69 23).all (arcOK C18 T_2_1 8 6) = true := by decide +kernel
+theorem ch_2_1_8_6_15 : (List.range' 15 5).all (arcOK C18 T_2_1 8 6) = true := by decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem ch_2_1_8_6_92 : (List.range' 92 23).all (arcOK C18 T_2_1 8 6) = true := by decide +kernel
+theorem ch_2_1_8_6_20 : (List.range' 20 5).all (arcOK C18 T_2_1 8 6) = true := by decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem ch_2_1_8_6_115 : (List.range' 115 23).all (arcOK C18 T_2_1 8 6) = true := by decide +kernel
+theorem ch_2_1_8_6_25 : (List.range' 25 5).all (arcOK C18 T_2_1 8 6) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_2_1_8_6_30 : (List.range' 30 5).all (arcOK C18 T_2_1 8 6) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_2_1_8_6_35 : (List.range' 35 5).all (arcOK C18 T_2_1 8 6) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_2_1_8_6_40 : (List.range' 40 5).all (arcOK C18 T_2_1 8 6) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_2_1_8_6_45 : (List.range' 45 5).all (arcOK C18 T_2_1 8 6) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_2_1_8_6_50 : (List.range' 50 5).all (arcOK C18 T_2_1 8 6) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_2_1_8_6_55 : (List.range' 55 5).all (arcOK C18 T_2_1 8 6) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_2_1_8_6_60 : (List.range' 60 5).all (arcOK C18 T_2_1 8 6) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_2_1_8_6_65 : (List.range' 65 5).all (arcOK C18 T_2_1 8 6) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_2_1_8_6_70 : (List.range' 70 5).all (arcOK C18 T_2_1 8 6) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_2_1_8_6_75 : (List.range' 75 5).all (arcOK C18 T_2_1 8 6) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_2_1_8_6_80 : (List.range' 80 5).all (arcOK C18 T_2_1 8 6) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_2_1_8_6_85 : (List.range' 85 5).all (arcOK C18 T_2_1 8 6) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_2_1_8_6_90 : (List.range' 90 5).all (arcOK C18 T_2_1 8 6) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_2_1_8_6_95 : (List.range' 95 5).all (arcOK C18 T_2_1 8 6) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_2_1_8_6_100 : (List.range' 100 5).all (arcOK C18 T_2_1 8 6) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_2_1_8_6_105 : (List.range' 105 5).all (arcOK C18 T_2_1 8 6) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_2_1_8_6_110 : (List.range' 110 5).all (arcOK C18 T_2_1 8 6) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_2_1_8_6_115 : (List.range' 115 5).all (arcOK C18 T_2_1 8 6) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_2_1_8_6_120 : (List.range' 120 5).all (arcOK C18 T_2_1 8 6) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_2_1_8_6_125 : (List.range' 125 5).all (arcOK C18 T_2_1 8 6) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_2_1_8_6_130 : (List.range' 130 5).all (arcOK C18 T_2_1 8 6) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch_2_1_8_6_135 : (List.range' 135 3).all (arcOK C18 T_2_1 8 6) = true := by decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem len_2_1_8_6 : ((T_2_1 6).filter (headEndZ 0)).length ≤ 138 := by decide +kernel
 
 theorem rng_2_1_8_6 : (List.range 138).all (arcOK C18 T_2_1 8 6) = true := by
-  rw [show List.range 138 = List.range' 0 23 ++ List.range' 23 23 ++ List.range' 46 23 ++ List.range' 69 23 ++ List.range' 92 23 ++ List.range' 115 23 from by decide]
-  simp only [List.all_append, ch_2_1_8_6_0, ch_2_1_8_6_23, ch_2_1_8_6_46, ch_2_1_8_6_69, ch_2_1_8_6_92, ch_2_1_8_6_115, Bool.and_self]
+  rw [show List.range 138 = List.range' 0 5 ++ List.range' 5 5 ++ List.range' 10 5 ++ List.range' 15 5 ++ List.range' 20 5 ++ List.range' 25 5 ++ List.range' 30 5 ++ List.range' 35 5 ++ List.range' 40 5 ++ List.range' 45 5 ++ List.range' 50 5 ++ List.range' 55 5 ++ List.range' 60 5 ++ List.range' 65 5 ++ List.range' 70 5 ++ List.range' 75 5 ++ List.range' 80 5 ++ List.range' 85 5 ++ List.range' 90 5 ++ List.range' 95 5 ++ List.range' 100 5 ++ List.range' 105 5 ++ List.range' 110 5 ++ List.range' 115 5 ++ List.range' 120 5 ++ List.range' 125 5 ++ List.range' 130 5 ++ List.range' 135 3 from by decide]
+  simp only [List.all_append, ch_2_1_8_6_0, ch_2_1_8_6_5, ch_2_1_8_6_10, ch_2_1_8_6_15, ch_2_1_8_6_20, ch_2_1_8_6_25, ch_2_1_8_6_30, ch_2_1_8_6_35, ch_2_1_8_6_40, ch_2_1_8_6_45, ch_2_1_8_6_50, ch_2_1_8_6_55, ch_2_1_8_6_60, ch_2_1_8_6_65, ch_2_1_8_6_70, ch_2_1_8_6_75, ch_2_1_8_6_80, ch_2_1_8_6_85, ch_2_1_8_6_90, ch_2_1_8_6_95, ch_2_1_8_6_100, ch_2_1_8_6_105, ch_2_1_8_6_110, ch_2_1_8_6_115, ch_2_1_8_6_120, ch_2_1_8_6_125, ch_2_1_8_6_130, ch_2_1_8_6_135, Bool.and_self]
 
 theorem hall_2_1_8 : (candZ2 T_2_1 [2, 4, 6] 8).all (okC C18) = true :=
   candZ2_all (fun i hi => by
