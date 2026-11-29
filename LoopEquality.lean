@@ -61,3 +61,4 @@ public import LoopEquality.Complete18
 public import LoopEquality.CandTable
 public import LoopEquality.Prep18
 public import LoopEquality.Val18
+public import LoopEquality.Check18
