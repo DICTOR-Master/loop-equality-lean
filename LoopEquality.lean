@@ -58,3 +58,4 @@ public import LoopEquality.Mt18
 public import LoopEquality.ShapeVal18
 public import LoopEquality.LetterLocal18
 public import LoopEquality.Complete18
+public import LoopEquality.CandTable
