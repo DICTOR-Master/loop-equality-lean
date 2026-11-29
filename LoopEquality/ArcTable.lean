@@ -371,4 +371,64 @@ theorem arc_layer8 {τ : ℤ → ZMod 3} {k : ℤ} {a b : ℤ × ℤ} {i : ℕ} 
   · rcases hfar with h1 | ⟨h1, -⟩ <;> omega
   · simp at h; omega
 
+/-! ## Any total length: the counts over a list of arc lengths -/
+
+/-- Meeting pairs of far arcs `a`–`b` (`i` edges) and `c`–`d` (`s - i` edges), summed over `i ∈ L`. -/
+def meetG (τ : ℤ → ZMod 3) (k : ℤ) (L : List ℕ) (s : ℕ) (a b c d : ℤ × ℤ) : ℤ :=
+  (L.map (fun i => ((((arcList τ k a b i) ×ˢ (arcList τ k c d (s - i))).filter
+    (fun x => !disjB x.1 x.2)).length : ℤ))).sum
+
+/-- Disjoint pairs weighted by their atoms of `w`'s kind, summed over `i ∈ L`. -/
+def wRootG (τ : ℤ → ZMod 3) (k : ℤ) (L : List ℕ) (s : ℕ) (a b c d : ℤ × ℤ) (w : Atom) : ℤ :=
+  (L.map (fun i => ((((arcList τ k a b i) ×ˢ (arcList τ k c d (s - i))).filter
+    (fun x => disjB x.1 x.2)).map (fun x => ((x.1 ++ x.2).countP (typB w) : ℤ))).sum)).sum
+
+/-- `meetG` read from the tables. -/
+def meetGZ (k : ℤ) (T : ℕ → List (List ℤ)) (L : List ℕ) (s : ℕ) (a b c d : ℤ × ℤ) : ℤ :=
+  (L.map (fun i => ((((arcsZ k (T i) a b) ×ˢ (arcsZ k (T (s - i)) c d)).filter
+    (fun x => !disjZ x.1 x.2)).length : ℤ))).sum
+
+/-- `wRootG` read from the tables. -/
+def wRootGZ (k : ℤ) (T : ℕ → List (List ℤ)) (L : List ℕ) (s : ℕ) (a b c d : ℤ × ℤ) (w : Atom) : ℤ :=
+  (L.map (fun i => ((((arcsZ k (T i) a b) ×ˢ (arcsZ k (T (s - i)) c d)).filter
+    (fun x => disjZ x.1 x.2)).map (fun x => ((x.1 ++ x.2).countP (typZ w) : ℤ))).sum)).sum
+
+/-- The table facts for the lengths in `L`. -/
+structure TabOK (τ : ℤ → ZMod 3) (k : ℤ) (L : List ℕ) (T : ℕ → List (List ℤ)) : Prop where
+  eq : ∀ i ∈ L, (ext τ k i [upA k (0, 0)]).map (List.map keyZ) = T i
+  near : ∀ i ∈ L, ∀ l ∈ ext τ k i [upA k (0, 0)], ∀ w ∈ l, SmallP 100 w.2.1
+
+theorem TabOK.inBox {τ : ℤ → ZMod 3} {k : ℤ} {L : List ℕ} {T : ℕ → List (List ℤ)} (h : TabOK τ k L T) :
+    ∀ i ∈ L, ∀ l ∈ ext τ k i [upA k (0, 0)], ∀ w ∈ l, InBox w := by
+  intro i hi l hl w hw
+  have h' := h.near i hi l hl w hw
+  unfold InBox; unfold SmallP at h'
+  exact ⟨by linarith [h'.1], by linarith [h'.2]⟩
+
+theorem meetG_eq_meetGZ {τ : ℤ → ZMod 3} {k : ℤ} {L : List ℕ} {s : ℕ} {a b c d : ℤ × ℤ}
+    {T : ℕ → List (List ℤ)} (hL : ∀ i ∈ L, s - i ∈ L) (hT : TabOK τ k L T)
+    (hb : GoodVec b) (hd : GoodVec d) (hbS : SmallP 100 b) (hdS : SmallP 100 d)
+    (hab : SmallP 100 (a - b)) (hcd : SmallP 100 (c - d)) :
+    meetG τ k L s a b c d = meetGZ k T L s a b c d := by
+  unfold meetG meetGZ
+  congr 1
+  apply List.map_congr_left
+  intro i hi
+  have hi' := hL i hi
+  rw [count_pairs_key _ _ (arcList_inBox hb hbS (hT.near i hi)) (arcList_inBox hd hdS (hT.near (s - i) hi')),
+    arcList_keys hb hab (hT.eq i hi) (hT.inBox i hi), arcList_keys hd hcd (hT.eq (s - i) hi') (hT.inBox (s - i) hi')]
+
+theorem wRootG_eq_wRootGZ {τ : ℤ → ZMod 3} {k : ℤ} {L : List ℕ} {s : ℕ} {a b c d : ℤ × ℤ}
+    {T : ℕ → List (List ℤ)} (w : Atom) (hL : ∀ i ∈ L, s - i ∈ L) (hT : TabOK τ k L T)
+    (hb : GoodVec b) (hd : GoodVec d) (hbS : SmallP 100 b) (hdS : SmallP 100 d)
+    (hab : SmallP 100 (a - b)) (hcd : SmallP 100 (c - d)) :
+    wRootG τ k L s a b c d w = wRootGZ k T L s a b c d w := by
+  unfold wRootG wRootGZ
+  congr 1
+  apply List.map_congr_left
+  intro i hi
+  have hi' := hL i hi
+  rw [weight_pairs_key w _ _ (arcList_inBox hb hbS (hT.near i hi)) (arcList_inBox hd hdS (hT.near (s - i) hi')),
+    arcList_keys hb hab (hT.eq i hi) (hT.inBox i hi), arcList_keys hd hcd (hT.eq (s - i) hi') (hT.inBox (s - i) hi')]
+
 end LoopEqualityProof
