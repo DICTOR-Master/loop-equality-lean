@@ -1,7 +1,7 @@
 module
 
 public import Mathlib
-public import LoopEquality.Data18T
+public import LoopEquality.Data18C
 
 @[expose] public section
 

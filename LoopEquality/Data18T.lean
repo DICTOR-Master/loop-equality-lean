@@ -2,6 +2,7 @@ module
 
 public import Mathlib
 public import LoopEquality.CodeU
+public import LoopEquality.Data16
 
 @[expose] public section
 
