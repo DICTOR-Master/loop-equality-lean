@@ -167,11 +167,41 @@ The proof follows #102, Section 2, with two changes.
    (`Data16`: 102 far asymmetries, 918 root weights, 486 completeness pieces,
    and the shape sums), giving a zero change at l = 16 (`flipLaw_16`) and
    `theorem5a_upto17`.
+9. **Theorem 5 (b) at length 18** (`theorem5b_18`). Flipping bilayer k changes
+   the number of polygons of length 18 through a site v by minus the sum of the
+   terms W · A_f, for any length (`flip_change`). At l = 18 only the terms
+   with four crossing points and sides of 6 and 8 bonds, in both orders,
+   remain; the others vanish by the lemmas of step 8 (`Eighteen`:
+   `sumWc_18_iff`, `G18`).
+   The steps of l = 16 are then repeated with longer arcs:
+   * arcs of at most 8 bonds stay in bilayers k to k + 2 (`arc_layer8`), so the
+     terms depend only on the letters of bilayers k − 2 to k + 2 (`G18_congr`),
+     and the arcs are read from one enumeration per letter pattern
+     (`ext_congr`, the arc tables of `ArcTable`, checked by `tabOK_of`);
+   * the sum over crossing sets is regrouped by lattice translation
+     (`sum18_regroup`, `shape_sum18`);
+   * completeness: every translation class with a non-zero term lies in a
+     listed set of 131 shape classes, found from the meeting pairs of the arc
+     tables (`candQuadsN_sub`, `G18_complete`), checked in 276 pieces
+     (`check_of_piecesZ`, `hc6_of`, `hc8_of`);
+   * the kernel evaluates the shape values from the tables (`shapeVal18_eq`)
+     and the 80 sums, one per letter pattern on each side and kind of site
+     (`S18_of`, `sumG18_val`).
+   This gives one flip exactly: the change is −c · (h' − h), with h the
+   c/h letter of bilayer k before and after the flip, and c = 42, 24, 30 or 12
+   by the position of v below the flipped bilayer, 0 otherwise (`coefK`,
+   `flip18`); above it the same holds through the mirror (`F18_flipBelow`).
+   So the count plus the law term, F18 = p18 + Φ (`Phi`), does not change under
+   any flip (`F18_flipAt`, `F18_flipFor`, `F18_flipRun`). Any two stackings
+   agree on a window around v and are joined by finitely many flips outside it
+   (step 6), so F18 is the same for every stacking (`corollaryF18`); at
+   diamond Φ = 0, which is `theorem5b_18`.
 
 Computational components: the values for m ≤ 34, the Domb comparison for n < 10,
-the Ihara–Bass comparison for m ≤ 12, the word check for positions < 100 and the
-length-16 certificates of step 8 (`Data16`, with Lean's time limit lifted for
-them) are kernel evaluations (`decide`, `decide +kernel`). No `native_decide`, no `sorry`
+the Ihara–Bass comparison for m ≤ 12, the word check for positions < 100, the
+length-16 certificates of step 8 (`Data16`) and the length-18 certificates of
+step 9 (`Data18T`: arc tables, `Data18C`: completeness pieces, `Data18V`: shape
+sums; Lean's time limit lifted for them) are kernel evaluations (`decide`, `decide +kernel`). No `native_decide`, no `sorry`
 outside `Challenge.lean`; `#print axioms` gives only `propext`,
 `Classical.choice` and `Quot.sound` (module `LoopEquality.Axioms`).
 
