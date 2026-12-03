@@ -13,7 +13,7 @@ public import LoopEquality.Law18a
 # The length-20 sum from the data
 
 As `Law18a`, at length 20: every four crossing points that carry a non-zero length-20 term have their class in `Z20`
-(`G20_complete`, from `Af20_complete`), so for a stacking with `σ 0 = 0` and a site `v` below the cut the sum of the
+(`G20_complete`, from completeness of the far letters, `AfC20`), so for a stacking with `σ 0 = 0` and a site `v` below the cut the sum of the
 length-20 terms is the sum over the class list `U20` of the (6, 10) + (8, 8) + (10, 6) shape values of the canonical
 stacking (`sumG20_of_data`). Sites three or more bilayers below the cut contribute nothing (`shapeValRS_zero10`).
 
@@ -70,13 +70,9 @@ theorem u20_props {q : Quad} (hq : q ∈ U20) :
   obtain ⟨⟨⟨⟨⟨hd, g1⟩, g2⟩, g3⟩, g4⟩, hn⟩ := h
   exact ⟨dist4_of_B hd, g1, g2, g3, g4, hn⟩
 
-/-- **Completeness of the class list at l = 20** for the length-20 terms, from the far completeness checks. -/
-theorem G20_complete {σ : ℤ → ZMod 3} (h00 : σ 0 = 0) (hc : GoodCentre σ 0 (0, 0)) {T : ℕ → List (List ℤ)}
-    (hT : TabOK σ 0 [2, 4, 6, 8] T) {Z : Finset (Finset (ℤ × ℤ))}
-    (h6 : ∀ q ∈ candZ20 T [2, 4] 6, nrm (toSet q) ∈ Z ∧ nrm (gP (0, 0) (toSet q)) ∈ Z)
-    (h8 : ∀ q ∈ candZ20 T [2, 4, 6] 8, nrm (toSet q) ∈ Z ∧ nrm (gP (0, 0) (toSet q)) ∈ Z)
-    (h10 : ∀ q ∈ candZ20 T [2, 4, 6, 8] 10, nrm (toSet q) ∈ Z ∧ nrm (gP (0, 0) (toSet q)) ∈ Z) (v : Atom) :
-    ∀ P, G20 σ 0 (0, 0) v P ≠ 0 → nrm P ∈ Z := by
+/-- **Completeness of the class list at l = 20** for the length-20 terms, from completeness of the far letters. -/
+theorem G20_complete {σ : ℤ → ZMod 3} (h00 : σ 0 = 0) {τ : ℤ → ZMod 3} (hτ0 : τ 0 = σ 0) (hτ1 : τ 1 = σ 1)
+    (hτ2 : τ 2 = σ 2) (hC : AfC20 τ) (v : Atom) : ∀ P, G20 σ 0 (0, 0) v P ≠ 0 → nrm P ∈ Z20 := by
   intro P h
   unfold G20 at h
   obtain ⟨x, -, hne⟩ := Finset.exists_ne_zero_of_sum_ne_zero h
@@ -86,18 +82,17 @@ theorem G20_complete {σ : ℤ → ZMod 3} (h00 : σ 0 = 0) (hc : GoodCentre σ 
   have hW := left_ne_zero_of_mul hne
   have hA := right_ne_zero_of_mul hne
   obtain ⟨p₁, p₂, p₃, p₄, hD, rfl⟩ := exists_four hcond.1
-  have hV : ∀ p ∈ ({p₁, p₂, p₃, p₄} : Finset (ℤ × ℤ)), (p.1 : ZMod 3) = σ 0 ∧ (p.2 : ZMod 3) = σ 0 :=
-    fun p hp => bondS_vert_iff.mp (bonds_of_Wc hW p hp)
+  have hV : ∀ p ∈ ({p₁, p₂, p₃, p₄} : Finset (ℤ × ℤ)), (p.1 : ZMod 3) = 0 ∧ (p.2 : ZMod 3) = 0 := by
+    intro p hp; rw [← h00]; exact bondS_vert_iff.mp (bonds_of_Wc hW p hp)
   have hn : x.2.2 = 6 ∨ x.2.2 = 8 ∨ x.2.2 = 10 := by
     rcases hcond.2 with ⟨-, hs⟩ | ⟨-, hs⟩ | ⟨-, hs⟩ <;> omega
-  exact Af20_complete h00 hc hT h6 h8 h10 hn hD hV hA
+  have hs : x.2.2 ≤ 10 := by omega
+  rw [AfN_congr10 hτ0.symm hτ1.symm hτ2.symm hs (0, 0) hcond.1] at hA
+  exact hC hn hD hV hA
 
 /-- **The length-20 sum as a sum of shape values over `U20`** (bilayer 0, letter 0). -/
 theorem sumG20_of_data {σ : ℤ → ZMod 3} (h0 : σ 0 = 0) {v : Atom} (hv : ¬ IsFar 0 v)
-    {TF : ℕ → List (List ℤ)} (hF : TabOK (sg (σ 1) (σ 2)) 0 [2, 4, 6, 8] TF)
-    (hc6 : ∀ q ∈ candZ20 TF [2, 4] 6, nrm (toSet q) ∈ Z20 ∧ nrm (gP (0, 0) (toSet q)) ∈ Z20)
-    (hc8 : ∀ q ∈ candZ20 TF [2, 4, 6] 8, nrm (toSet q) ∈ Z20 ∧ nrm (gP (0, 0) (toSet q)) ∈ Z20)
-    (hc10 : ∀ q ∈ candZ20 TF [2, 4, 6, 8] 10, nrm (toSet q) ∈ Z20 ∧ nrm (gP (0, 0) (toSet q)) ∈ Z20) :
+    (hC : AfC20 (sg (σ 1) (σ 2))) :
     ∑ P ∈ famP σ v 20 0 (cDefault σ 0), G20 σ 0 (cDefault σ 0) v P =
       (U20.map (fun q => shapeValRS (sab (σ (-1)) (σ (-2)) (σ 1) (σ 2)) 0 (0, 0) v 6 10 q.1 q.2.1 q.2.2.1 q.2.2.2 +
         shapeValRS (sab (σ (-1)) (σ (-2)) (σ 1) (σ 2)) 0 (0, 0) v 8 8 q.1 q.2.1 q.2.2.1 q.2.2.2 +
@@ -111,10 +106,9 @@ theorem sumG20_of_data {σ : ℤ → ZMod 3} (h0 : σ 0 = 0) {v : Atom} (hv : ¬
   have hagree : ∀ (w : Atom) (P : Finset (ℤ × ℤ)), G20 σ 0 (0, 0) w P = G20 σ' 0 (0, 0) w P := fun w P =>
     G20_congr (by simp [hσ', sab]) (by simp [hσ', sab]) (by rw [h0, h00]) (by simp [hσ', sab])
       (by simp [hσ', sab]) _ w P
-  have hF' : TabOK σ' 0 [2, 4, 6, 8] TF := hF.congr (fun j hj => (sab_far _ _ _ _ j hj).symm)
   have hZ : ∀ P, G20 σ 0 (0, 0) v P ≠ 0 → nrm P ∈ Z20 := by
     intro P hP; rw [hagree] at hP
-    exact G20_complete h00 hc' hF' hc6 hc8 hc10 v P hP
+    exact G20_complete h00 (by simp [sg, hσ', sab]) (by simp [sg, hσ', sab]) (by simp [sg, hσ', sab]) hC v P hP
   have hZn : ∀ S ∈ Z20, nrm S = S := by
     intro S hS
     obtain ⟨q, hq, rfl⟩ := List.mem_map.mp (List.mem_toFinset.mp hS)

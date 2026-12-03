@@ -3,7 +3,7 @@ module
 public import Mathlib
 public import LoopEquality.Val20
 public import LoopEquality.Orbits20
-public import LoopEquality.Data20C_2_1
+public import LoopEquality.Data20C_1_2
 @[expose] public section
 
 /-!

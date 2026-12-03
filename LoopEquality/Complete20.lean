@@ -4,8 +4,7 @@ public import Mathlib
 public import LoopEquality.Cand2
 public import LoopEquality.Data20C_1_0
 public import LoopEquality.Data20C_1_2
-public import LoopEquality.Data20C_2_0
-public import LoopEquality.Data20C_2_1
+public import LoopEquality.FarNeg20
 
 @[expose] public section
 
@@ -23,6 +22,8 @@ With Claude (Anthropic).
 -/
 
 namespace LoopEqualityProof
+
+open Sym20
 
 def offs20 : List ℤ := (List.range 41).map (fun n : ℕ => (n : ℤ) - 20)
 
@@ -320,24 +321,6 @@ theorem hcheck20_1_2_8 : ∀ q ∈ candZ20 T20_1_2 [2, 4, 6] 8, nrm (toSet q) �
 theorem hcheck20_1_2_10 : ∀ q ∈ candZ20 T20_1_2 [2, 4, 6, 8] 10, nrm (toSet q) ∈ Z20 ∧ nrm (gP (0, 0) (toSet q)) ∈ Z20 :=
   check_of_candZ2C20 U20_inR tabOK20_1_2 (by decide) C20_eq hall20_1_2_10
 
-theorem hcheck20_2_0_6 : ∀ q ∈ candZ20 T20_2_0 [2, 4] 6, nrm (toSet q) ∈ Z20 ∧ nrm (gP (0, 0) (toSet q)) ∈ Z20 :=
-  check_of_candZ2C20 U20_inR tabOK20_2_0 (by decide) C20_eq hall20_2_0_6
-
-theorem hcheck20_2_0_8 : ∀ q ∈ candZ20 T20_2_0 [2, 4, 6] 8, nrm (toSet q) ∈ Z20 ∧ nrm (gP (0, 0) (toSet q)) ∈ Z20 :=
-  check_of_candZ2C20 U20_inR tabOK20_2_0 (by decide) C20_eq hall20_2_0_8
-
-theorem hcheck20_2_0_10 : ∀ q ∈ candZ20 T20_2_0 [2, 4, 6, 8] 10, nrm (toSet q) ∈ Z20 ∧ nrm (gP (0, 0) (toSet q)) ∈ Z20 :=
-  check_of_candZ2C20 U20_inR tabOK20_2_0 (by decide) C20_eq hall20_2_0_10
-
-theorem hcheck20_2_1_6 : ∀ q ∈ candZ20 T20_2_1 [2, 4] 6, nrm (toSet q) ∈ Z20 ∧ nrm (gP (0, 0) (toSet q)) ∈ Z20 :=
-  check_of_candZ2C20 U20_inR tabOK20_2_1 (by decide) C20_eq hall20_2_1_6
-
-theorem hcheck20_2_1_8 : ∀ q ∈ candZ20 T20_2_1 [2, 4, 6] 8, nrm (toSet q) ∈ Z20 ∧ nrm (gP (0, 0) (toSet q)) ∈ Z20 :=
-  check_of_candZ2C20 U20_inR tabOK20_2_1 (by decide) C20_eq hall20_2_1_8
-
-theorem hcheck20_2_1_10 : ∀ q ∈ candZ20 T20_2_1 [2, 4, 6, 8] 10, nrm (toSet q) ∈ Z20 ∧ nrm (gP (0, 0) (toSet q)) ∈ Z20 :=
-  check_of_candZ2C20 U20_inR tabOK20_2_1 (by decide) C20_eq hall20_2_1_10
-
 /-! ## Completeness -/
 
 section
@@ -383,25 +366,23 @@ theorem Af20_complete_1_2 {n : ℕ} (hn : n = 6 ∨ n = 8 ∨ n = 10)
   have hc : GoodCentre (sg 1 2) 0 (0, 0) := by unfold GoodCentre; rw [h00]; simp
   exact Af20_complete h00 hc tabOK20_1_2 hcheck20_1_2_6 hcheck20_1_2_8 hcheck20_1_2_10 hn hD (by rw [h00]; exact hV) hA
 
-/-- Completeness at l = 20 for the far letter pattern `(2, 0)`. -/
+/-- Completeness at l = 20 for the far letter pattern `(2, 0)`, from `(1, 0)` by the half-turn (`afc_neg`). -/
 theorem Af20_complete_2_0 {n : ℕ} (hn : n = 6 ∨ n = 8 ∨ n = 10)
     {p₁ p₂ p₃ p₄ : ℤ × ℤ} (hD : Dist4 p₁ p₂ p₃ p₄)
     (hV : ∀ p ∈ ({p₁, p₂, p₃, p₄} : Finset (ℤ × ℤ)), (p.1 : ZMod 3) = 0 ∧ (p.2 : ZMod 3) = 0)
     {N : Finset ((ℤ × ℤ) × (ℤ × ℤ))} (hA : Af (sg 2 0) 0 (0, 0) {p₁, p₂, p₃, p₄} N n ≠ 0) :
     nrm {p₁, p₂, p₃, p₄} ∈ Z20 := by
-  have h00 : sg 2 0 0 = 0 := by simp [sg]
-  have hc : GoodCentre (sg 2 0) 0 (0, 0) := by unfold GoodCentre; rw [h00]; simp
-  exact Af20_complete h00 hc tabOK20_2_0 hcheck20_2_0_6 hcheck20_2_0_8 hcheck20_2_0_10 hn hD (by rw [h00]; exact hV) hA
+  rw [show sg 2 0 = negS (sg 1 0) from funext sg_neg_2_0] at hA
+  exact afc_neg (by simp [sg]) (by intro n hn p₁ p₂ p₃ p₄ hD hV N hA; exact Af20_complete_1_0 hn hD hV hA) hn hD hV hA
 
-/-- Completeness at l = 20 for the far letter pattern `(2, 1)`. -/
+/-- Completeness at l = 20 for the far letter pattern `(2, 1)`, from `(1, 2)` by the half-turn (`afc_neg`). -/
 theorem Af20_complete_2_1 {n : ℕ} (hn : n = 6 ∨ n = 8 ∨ n = 10)
     {p₁ p₂ p₃ p₄ : ℤ × ℤ} (hD : Dist4 p₁ p₂ p₃ p₄)
     (hV : ∀ p ∈ ({p₁, p₂, p₃, p₄} : Finset (ℤ × ℤ)), (p.1 : ZMod 3) = 0 ∧ (p.2 : ZMod 3) = 0)
     {N : Finset ((ℤ × ℤ) × (ℤ × ℤ))} (hA : Af (sg 2 1) 0 (0, 0) {p₁, p₂, p₃, p₄} N n ≠ 0) :
     nrm {p₁, p₂, p₃, p₄} ∈ Z20 := by
-  have h00 : sg 2 1 0 = 0 := by simp [sg]
-  have hc : GoodCentre (sg 2 1) 0 (0, 0) := by unfold GoodCentre; rw [h00]; simp
-  exact Af20_complete h00 hc tabOK20_2_1 hcheck20_2_1_6 hcheck20_2_1_8 hcheck20_2_1_10 hn hD (by rw [h00]; exact hV) hA
+  rw [show sg 2 1 = negS (sg 1 2) from funext sg_neg_2_1] at hA
+  exact afc_neg (by simp [sg]) (by intro n hn p₁ p₂ p₃ p₄ hD hV N hA; exact Af20_complete_1_2 hn hD hV hA) hn hD hV hA
 
 end
 

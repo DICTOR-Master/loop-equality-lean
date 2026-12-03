@@ -71,7 +71,7 @@ theorem sumG20_val {σ : ℤ → ZMod 3} (hσ : IsStacking σ) (h0 : σ 0 = 0) {
   have ha₂ : σ (-2) ≠ σ (-1) := by have := hσ (-2); rw [show (-2 : ℤ) + 1 = -1 by norm_num] at this; exact Ne.symm this
   have hb : σ 1 ≠ 0 := by have := hσ 0; rw [zero_add, h0] at this; exact this
   have hb₂ : σ 2 ≠ σ 1 := by have := hσ 1; rw [show (1 : ℤ) + 1 = 2 by norm_num] at this; exact this
-  rw [sumG20_of_data h0 hv (tabOK20_of _ _ hb hb₂) (hc20_6_of _ _ hb hb₂) (hc20_8_of _ _ hb hb₂) (hc20_10_of _ _ hb hb₂)]
+  rw [sumG20_of_data h0 hv (afc20_of _ _ hb hb₂)]
   obtain ⟨j, p, u⟩ := v
   unfold IsFar at hv; simp only at hv
   by_cases hfar : j ≤ -3

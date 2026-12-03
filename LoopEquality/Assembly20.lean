@@ -37,29 +37,12 @@ theorem tabOK20_of (x y : ZMod 3) (hx : x ≠ 0) (hy : y ≠ x) : TabOK (sg x y)
   · exact tabOK20_2_0
   · exact tabOK20_2_1
 
-theorem hc20_6_of (x y : ZMod 3) (hx : x ≠ 0) (hy : y ≠ x) :
-    ∀ q ∈ candZ20 (Tof20 x y) [2, 4] 6, nrm (toSet q) ∈ Z20 ∧ nrm (gP (0, 0) (toSet q)) ∈ Z20 := by
+theorem afc20_of (x y : ZMod 3) (hx : x ≠ 0) (hy : y ≠ x) : AfC20 (sg x y) := by
   rcases (pats x y hx hy) with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
-  · exact hcheck20_1_0_6
-  · exact hcheck20_1_2_6
-  · exact hcheck20_2_0_6
-  · exact hcheck20_2_1_6
-
-theorem hc20_8_of (x y : ZMod 3) (hx : x ≠ 0) (hy : y ≠ x) :
-    ∀ q ∈ candZ20 (Tof20 x y) [2, 4, 6] 8, nrm (toSet q) ∈ Z20 ∧ nrm (gP (0, 0) (toSet q)) ∈ Z20 := by
-  rcases (pats x y hx hy) with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
-  · exact hcheck20_1_0_8
-  · exact hcheck20_1_2_8
-  · exact hcheck20_2_0_8
-  · exact hcheck20_2_1_8
-
-theorem hc20_10_of (x y : ZMod 3) (hx : x ≠ 0) (hy : y ≠ x) :
-    ∀ q ∈ candZ20 (Tof20 x y) [2, 4, 6, 8] 10, nrm (toSet q) ∈ Z20 ∧ nrm (gP (0, 0) (toSet q)) ∈ Z20 := by
-  rcases (pats x y hx hy) with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
-  · exact hcheck20_1_0_10
-  · exact hcheck20_1_2_10
-  · exact hcheck20_2_0_10
-  · exact hcheck20_2_1_10
+  · intro n hn p₁ p₂ p₃ p₄ hD hV N hA; exact Af20_complete_1_0 hn hD hV hA
+  · intro n hn p₁ p₂ p₃ p₄ hD hV N hA; exact Af20_complete_1_2 hn hD hV hA
+  · intro n hn p₁ p₂ p₃ p₄ hD hV N hA; exact Af20_complete_2_0 hn hD hV hA
+  · intro n hn p₁ p₂ p₃ p₄ hD hV N hA; exact Af20_complete_2_1 hn hD hV hA
 
 /-- The length-20 value of a four-point set. -/
 noncomputable def valS20 (σ : ℤ → ZMod 3) (k : ℤ) (c : ℤ × ℤ) (v : Atom) (S : Finset (ℤ × ℤ)) : ℤ :=
