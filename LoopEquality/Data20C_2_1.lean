@@ -5,6 +5,7 @@ public import LoopEquality.Data20T
 public import LoopEquality.Orbits20
 public import LoopEquality.CodeU20
 public import LoopEquality.Data20C
+public import LoopEquality.Data20C_2_0
 
 @[expose] public section
 

@@ -2,6 +2,7 @@ module
 
 public import Mathlib
 public import LoopEquality.Orbits18
+public import LoopEquality.Data20T
 
 @[expose] public section
 

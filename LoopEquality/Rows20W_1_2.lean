@@ -4,6 +4,7 @@ public import Mathlib
 public import LoopEquality.Val20
 public import LoopEquality.Orbits20
 public import LoopEquality.Law18b
+public import LoopEquality.Rows20A_1_2
 @[expose] public section
 
 /-!

@@ -2,6 +2,7 @@ module
 
 public import Mathlib
 public import LoopEquality
+public import LoopEquality.Law20c
 
 @[expose] public section
 
@@ -795,5 +796,24 @@ theorem theorem5b_18 {σ : ℤ → ZMod 3} (hσ : IsStacking σ) {v : Atom} (hv 
     unfold law18 LoopEqualityProof.Phi; simp only [hL]
   rw [e]
   exact LoopEqualityProof.theorem5b_18 hσ hv
+
+/-- #102's law term at length 20 for the site `v`: for the lower atom of bilayer `j`,
+`30 h_{j-2} + 114 h_{j-1} + 204 h_j + 12 h_{j+1}`; for the upper atom the mirror image. -/
+def law20 (σ : ℤ → ZMod 3) (v : Atom) : ℤ :=
+  if v.2.2 = 0 then 30 * hLetter σ (v.1 - 2) + 114 * hLetter σ (v.1 - 1) + 204 * hLetter σ v.1 + 12 * hLetter σ (v.1 + 1)
+  else 30 * hLetter σ (v.1 + 2) + 114 * hLetter σ (v.1 + 1) + 204 * hLetter σ v.1 + 12 * hLetter σ (v.1 - 1)
+
+/-- **Theorem 5 (b) of #102 at length 20.** At every site `v` of every stacking, the number of polygons of length 20
+through `v` is diamond's number minus #102's law term: for the lower atom of bilayer `j`,
+`p₂₀(v) = p₂₀(diamond) - 30 h_{j-2} - 114 h_{j-1} - 204 h_j - 12 h_{j+1}`, and the mirror image for the upper atom. -/
+theorem theorem5b_20 {σ : ℤ → ZMod 3} (hσ : IsStacking σ) {v : Atom} (hv : IsSite σ v) :
+    ((polysThrough σ v 20).ncard : ℤ) = (polysThrough diamond (0, (0, 0), 0) 20).ncard - law20 σ v := by
+  rw [polysThrough_eq_proof, polysThrough_eq_proof]
+  have hL : ∀ j, hLetter σ j = LoopEqualityProof.hexI σ j := by
+    intro j; unfold hLetter LoopEqualityProof.hexI LoopEqualityProof.IsHex; split_ifs <;> simp_all
+  have e : law20 σ v = LoopEqualityProof.Phi20 σ v := by
+    unfold law20 LoopEqualityProof.Phi20; simp only [hL]
+  rw [e]
+  exact LoopEqualityProof.theorem5b_20 hσ hv
 
 end DictoLoopEquality

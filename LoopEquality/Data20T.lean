@@ -3,6 +3,7 @@ module
 public import Mathlib
 public import LoopEquality.Data18T
 public import LoopEquality.ExtAdd
+public import LoopEquality.Data18V
 
 @[expose] public section
 
