@@ -572,11 +572,21 @@ theorem hf20_2_1_8 : (T20_2_1 8).filter (headEndZ 0) = [FC20_2_1_8_0_0, FC20_2_1
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_6_2_0 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_4_0 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_6_2_0_p0 : ((FC20_2_1_2_0).take 5).all (fun z₁ => (pieceS FC20_2_1_4_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_6_2_0_p1 : ((FC20_2_1_2_0).drop 5).all (fun z₁ => (pieceS FC20_2_1_4_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_6_2_0 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_4_0 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_2_0) 5 k20_2_1_6_2_0_p0 (k20_2_1_6_2_0_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_6_2_1 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_4_1 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_6_2_1_p0 : ((FC20_2_1_2_0).take 5).all (fun z₁ => (pieceS FC20_2_1_4_1 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_6_2_1_p1 : ((FC20_2_1_2_0).drop 5).all (fun z₁ => (pieceS FC20_2_1_4_1 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_6_2_1 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_4_1 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_2_0) 5 k20_2_1_6_2_1_p0 (k20_2_1_6_2_1_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
@@ -588,11 +598,21 @@ theorem row20_2_1_6_2 : [FC20_2_1_2_0].all (fun a => [FC20_2_1_4_0, FC20_2_1_4_1
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_6_4_0 : FC20_2_1_4_0.all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_6_4_0_p0 : ((FC20_2_1_4_0).take 9).all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_6_4_0_p1 : ((FC20_2_1_4_0).drop 9).all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_6_4_0 : FC20_2_1_4_0.all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_4_0) 9 k20_2_1_6_4_0_p0 (k20_2_1_6_4_0_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_6_4_1 : FC20_2_1_4_1.all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_6_4_1_p0 : ((FC20_2_1_4_1).take 9).all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_6_4_1_p1 : ((FC20_2_1_4_1).drop 9).all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_6_4_1 : FC20_2_1_4_1.all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_4_1) 9 k20_2_1_6_4_1_p0 (k20_2_1_6_4_1_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
@@ -625,19 +645,39 @@ theorem k20_2_1_8_2_0 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_6_0 z₁)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_8_2_1 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_6_1 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_8_2_1_p0 : ((FC20_2_1_2_0).take 5).all (fun z₁ => (pieceS FC20_2_1_6_1 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_8_2_1_p1 : ((FC20_2_1_2_0).drop 5).all (fun z₁ => (pieceS FC20_2_1_6_1 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_8_2_1 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_6_1 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_2_0) 5 k20_2_1_8_2_1_p0 (k20_2_1_8_2_1_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_8_2_2 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_6_2 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_8_2_2_p0 : ((FC20_2_1_2_0).take 4).all (fun z₁ => (pieceS FC20_2_1_6_2 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_8_2_2_p1 : ((FC20_2_1_2_0).drop 4).all (fun z₁ => (pieceS FC20_2_1_6_2 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_8_2_2 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_6_2 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_2_0) 4 k20_2_1_8_2_2_p0 (k20_2_1_8_2_2_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_8_2_3 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_6_3 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_8_2_3_p0 : ((FC20_2_1_2_0).take 4).all (fun z₁ => (pieceS FC20_2_1_6_3 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_8_2_3_p1 : ((FC20_2_1_2_0).drop 4).all (fun z₁ => (pieceS FC20_2_1_6_3 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_8_2_3 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_6_3 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_2_0) 4 k20_2_1_8_2_3_p0 (k20_2_1_8_2_3_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_8_2_4 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_6_4 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_8_2_4_p0 : ((FC20_2_1_2_0).take 5).all (fun z₁ => (pieceS FC20_2_1_6_4 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_8_2_4_p1 : ((FC20_2_1_2_0).drop 5).all (fun z₁ => (pieceS FC20_2_1_6_4 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_8_2_4 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_6_4 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_2_0) 5 k20_2_1_8_2_4_p0 (k20_2_1_8_2_4_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
@@ -645,15 +685,30 @@ theorem k20_2_1_8_2_5 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_6_5 z₁)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_8_2_6 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_6_6 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_8_2_6_p0 : ((FC20_2_1_2_0).take 4).all (fun z₁ => (pieceS FC20_2_1_6_6 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_8_2_6_p1 : ((FC20_2_1_2_0).drop 4).all (fun z₁ => (pieceS FC20_2_1_6_6 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_8_2_6 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_6_6 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_2_0) 4 k20_2_1_8_2_6_p0 (k20_2_1_8_2_6_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_8_2_7 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_6_7 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_8_2_7_p0 : ((FC20_2_1_2_0).take 4).all (fun z₁ => (pieceS FC20_2_1_6_7 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_8_2_7_p1 : ((FC20_2_1_2_0).drop 4).all (fun z₁ => (pieceS FC20_2_1_6_7 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_8_2_7 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_6_7 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_2_0) 4 k20_2_1_8_2_7_p0 (k20_2_1_8_2_7_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_8_2_8 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_6_8 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_8_2_8_p0 : ((FC20_2_1_2_0).take 4).all (fun z₁ => (pieceS FC20_2_1_6_8 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_8_2_8_p1 : ((FC20_2_1_2_0).drop 4).all (fun z₁ => (pieceS FC20_2_1_6_8 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_8_2_8 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_6_8 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_2_0) 4 k20_2_1_8_2_8_p0 (k20_2_1_8_2_8_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
@@ -665,15 +720,30 @@ theorem k20_2_1_8_2_10 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_6_10 z�
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_8_2_11 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_6_11 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_8_2_11_p0 : ((FC20_2_1_2_0).take 4).all (fun z₁ => (pieceS FC20_2_1_6_11 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_8_2_11_p1 : ((FC20_2_1_2_0).drop 4).all (fun z₁ => (pieceS FC20_2_1_6_11 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_8_2_11 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_6_11 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_2_0) 4 k20_2_1_8_2_11_p0 (k20_2_1_8_2_11_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_8_2_12 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_6_12 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_8_2_12_p0 : ((FC20_2_1_2_0).take 4).all (fun z₁ => (pieceS FC20_2_1_6_12 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_8_2_12_p1 : ((FC20_2_1_2_0).drop 4).all (fun z₁ => (pieceS FC20_2_1_6_12 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_8_2_12 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_6_12 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_2_0) 4 k20_2_1_8_2_12_p0 (k20_2_1_8_2_12_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_8_2_13 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_6_13 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_8_2_13_p0 : ((FC20_2_1_2_0).take 5).all (fun z₁ => (pieceS FC20_2_1_6_13 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_8_2_13_p1 : ((FC20_2_1_2_0).drop 5).all (fun z₁ => (pieceS FC20_2_1_6_13 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_8_2_13 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_6_13 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_2_0) 5 k20_2_1_8_2_13_p0 (k20_2_1_8_2_13_p1)
 
 theorem row20_2_1_8_2 : [FC20_2_1_2_0].all (fun a => [FC20_2_1_6_0, FC20_2_1_6_1, FC20_2_1_6_2, FC20_2_1_6_3, FC20_2_1_6_4, FC20_2_1_6_5, FC20_2_1_6_6, FC20_2_1_6_7, FC20_2_1_6_8, FC20_2_1_6_9, FC20_2_1_6_10, FC20_2_1_6_11, FC20_2_1_6_12, FC20_2_1_6_13].all
     (fun b => a.all (fun z₁ => (pieceS b z₁).all (okT ZT20)))) = true := by
@@ -681,35 +751,91 @@ theorem row20_2_1_8_2 : [FC20_2_1_2_0].all (fun a => [FC20_2_1_6_0, FC20_2_1_6_1
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_8_4_0 : FC20_2_1_4_0.all (fun z₁ => (pieceS FC20_2_1_4_0 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_8_4_0_p0 : ((FC20_2_1_4_0).take 3).all (fun z₁ => (pieceS FC20_2_1_4_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_8_4_0_p1 : (((FC20_2_1_4_0).drop 3).take 3).all (fun z₁ => (pieceS FC20_2_1_4_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_8_4_0_p2 : ((((FC20_2_1_4_0).drop 3).drop 3).take 3).all (fun z₁ => (pieceS FC20_2_1_4_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_8_4_0_p3 : ((((FC20_2_1_4_0).drop 3).drop 3).drop 3).all (fun z₁ => (pieceS FC20_2_1_4_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_8_4_0 : FC20_2_1_4_0.all (fun z₁ => (pieceS FC20_2_1_4_0 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_4_0) 3 k20_2_1_8_4_0_p0 (all_split ((FC20_2_1_4_0).drop 3) 3 k20_2_1_8_4_0_p1 (all_split (((FC20_2_1_4_0).drop 3).drop 3) 3 k20_2_1_8_4_0_p2 (k20_2_1_8_4_0_p3)))
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_8_4_1 : FC20_2_1_4_0.all (fun z₁ => (pieceS FC20_2_1_4_1 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_8_4_1_p0 : ((FC20_2_1_4_0).take 3).all (fun z₁ => (pieceS FC20_2_1_4_1 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_8_4_1_p1 : (((FC20_2_1_4_0).drop 3).take 3).all (fun z₁ => (pieceS FC20_2_1_4_1 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_8_4_1_p2 : ((((FC20_2_1_4_0).drop 3).drop 3).take 3).all (fun z₁ => (pieceS FC20_2_1_4_1 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_8_4_1_p3 : ((((FC20_2_1_4_0).drop 3).drop 3).drop 3).all (fun z₁ => (pieceS FC20_2_1_4_1 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_8_4_1 : FC20_2_1_4_0.all (fun z₁ => (pieceS FC20_2_1_4_1 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_4_0) 3 k20_2_1_8_4_1_p0 (all_split ((FC20_2_1_4_0).drop 3) 3 k20_2_1_8_4_1_p1 (all_split (((FC20_2_1_4_0).drop 3).drop 3) 3 k20_2_1_8_4_1_p2 (k20_2_1_8_4_1_p3)))
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_8_4_2 : FC20_2_1_4_0.all (fun z₁ => (pieceS FC20_2_1_4_2 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_8_4_2_p0 : ((FC20_2_1_4_0).take 8).all (fun z₁ => (pieceS FC20_2_1_4_2 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_8_4_2_p1 : ((FC20_2_1_4_0).drop 8).all (fun z₁ => (pieceS FC20_2_1_4_2 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_8_4_2 : FC20_2_1_4_0.all (fun z₁ => (pieceS FC20_2_1_4_2 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_4_0) 8 k20_2_1_8_4_2_p0 (k20_2_1_8_4_2_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_8_4_3 : FC20_2_1_4_1.all (fun z₁ => (pieceS FC20_2_1_4_0 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_8_4_3_p0 : ((FC20_2_1_4_1).take 3).all (fun z₁ => (pieceS FC20_2_1_4_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_8_4_3_p1 : (((FC20_2_1_4_1).drop 3).take 3).all (fun z₁ => (pieceS FC20_2_1_4_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_8_4_3_p2 : ((((FC20_2_1_4_1).drop 3).drop 3).take 3).all (fun z₁ => (pieceS FC20_2_1_4_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_8_4_3_p3 : ((((FC20_2_1_4_1).drop 3).drop 3).drop 3).all (fun z₁ => (pieceS FC20_2_1_4_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_8_4_3 : FC20_2_1_4_1.all (fun z₁ => (pieceS FC20_2_1_4_0 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_4_1) 3 k20_2_1_8_4_3_p0 (all_split ((FC20_2_1_4_1).drop 3) 3 k20_2_1_8_4_3_p1 (all_split (((FC20_2_1_4_1).drop 3).drop 3) 3 k20_2_1_8_4_3_p2 (k20_2_1_8_4_3_p3)))
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_8_4_4 : FC20_2_1_4_1.all (fun z₁ => (pieceS FC20_2_1_4_1 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_8_4_4_p0 : ((FC20_2_1_4_1).take 3).all (fun z₁ => (pieceS FC20_2_1_4_1 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_8_4_4_p1 : (((FC20_2_1_4_1).drop 3).take 3).all (fun z₁ => (pieceS FC20_2_1_4_1 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_8_4_4_p2 : ((((FC20_2_1_4_1).drop 3).drop 3).take 3).all (fun z₁ => (pieceS FC20_2_1_4_1 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_8_4_4_p3 : ((((FC20_2_1_4_1).drop 3).drop 3).drop 3).all (fun z₁ => (pieceS FC20_2_1_4_1 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_8_4_4 : FC20_2_1_4_1.all (fun z₁ => (pieceS FC20_2_1_4_1 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_4_1) 3 k20_2_1_8_4_4_p0 (all_split ((FC20_2_1_4_1).drop 3) 3 k20_2_1_8_4_4_p1 (all_split (((FC20_2_1_4_1).drop 3).drop 3) 3 k20_2_1_8_4_4_p2 (k20_2_1_8_4_4_p3)))
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_8_4_5 : FC20_2_1_4_1.all (fun z₁ => (pieceS FC20_2_1_4_2 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_8_4_5_p0 : ((FC20_2_1_4_1).take 8).all (fun z₁ => (pieceS FC20_2_1_4_2 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_8_4_5_p1 : ((FC20_2_1_4_1).drop 8).all (fun z₁ => (pieceS FC20_2_1_4_2 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_8_4_5 : FC20_2_1_4_1.all (fun z₁ => (pieceS FC20_2_1_4_2 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_4_1) 8 k20_2_1_8_4_5_p0 (k20_2_1_8_4_5_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_8_4_6 : FC20_2_1_4_2.all (fun z₁ => (pieceS FC20_2_1_4_0 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_8_4_6_p0 : ((FC20_2_1_4_2).take 3).all (fun z₁ => (pieceS FC20_2_1_4_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_8_4_6_p1 : ((FC20_2_1_4_2).drop 3).all (fun z₁ => (pieceS FC20_2_1_4_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_8_4_6 : FC20_2_1_4_2.all (fun z₁ => (pieceS FC20_2_1_4_0 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_4_2) 3 k20_2_1_8_4_6_p0 (k20_2_1_8_4_6_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_8_4_7 : FC20_2_1_4_2.all (fun z₁ => (pieceS FC20_2_1_4_1 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_8_4_7_p0 : ((FC20_2_1_4_2).take 3).all (fun z₁ => (pieceS FC20_2_1_4_1 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_8_4_7_p1 : ((FC20_2_1_4_2).drop 3).all (fun z₁ => (pieceS FC20_2_1_4_1 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_8_4_7 : FC20_2_1_4_2.all (fun z₁ => (pieceS FC20_2_1_4_1 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_4_2) 3 k20_2_1_8_4_7_p0 (k20_2_1_8_4_7_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
@@ -725,19 +851,39 @@ theorem k20_2_1_8_6_0 : FC20_2_1_6_0.all (fun z₁ => (pieceS FC20_2_1_2_0 z₁)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_8_6_1 : FC20_2_1_6_1.all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_8_6_1_p0 : ((FC20_2_1_6_1).take 9).all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_8_6_1_p1 : ((FC20_2_1_6_1).drop 9).all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_8_6_1 : FC20_2_1_6_1.all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_6_1) 9 k20_2_1_8_6_1_p0 (k20_2_1_8_6_1_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_8_6_2 : FC20_2_1_6_2.all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_8_6_2_p0 : ((FC20_2_1_6_2).take 6).all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_8_6_2_p1 : ((FC20_2_1_6_2).drop 6).all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_8_6_2 : FC20_2_1_6_2.all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_6_2) 6 k20_2_1_8_6_2_p0 (k20_2_1_8_6_2_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_8_6_3 : FC20_2_1_6_3.all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_8_6_3_p0 : ((FC20_2_1_6_3).take 6).all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_8_6_3_p1 : ((FC20_2_1_6_3).drop 6).all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_8_6_3 : FC20_2_1_6_3.all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_6_3) 6 k20_2_1_8_6_3_p0 (k20_2_1_8_6_3_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_8_6_4 : FC20_2_1_6_4.all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_8_6_4_p0 : ((FC20_2_1_6_4).take 7).all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_8_6_4_p1 : ((FC20_2_1_6_4).drop 7).all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_8_6_4 : FC20_2_1_6_4.all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_6_4) 7 k20_2_1_8_6_4_p0 (k20_2_1_8_6_4_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
@@ -745,15 +891,30 @@ theorem k20_2_1_8_6_5 : FC20_2_1_6_5.all (fun z₁ => (pieceS FC20_2_1_2_0 z₁)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_8_6_6 : FC20_2_1_6_6.all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_8_6_6_p0 : ((FC20_2_1_6_6).take 7).all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_8_6_6_p1 : ((FC20_2_1_6_6).drop 7).all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_8_6_6 : FC20_2_1_6_6.all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_6_6) 7 k20_2_1_8_6_6_p0 (k20_2_1_8_6_6_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_8_6_7 : FC20_2_1_6_7.all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_8_6_7_p0 : ((FC20_2_1_6_7).take 6).all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_8_6_7_p1 : ((FC20_2_1_6_7).drop 6).all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_8_6_7 : FC20_2_1_6_7.all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_6_7) 6 k20_2_1_8_6_7_p0 (k20_2_1_8_6_7_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_8_6_8 : FC20_2_1_6_8.all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_8_6_8_p0 : ((FC20_2_1_6_8).take 6).all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_8_6_8_p1 : ((FC20_2_1_6_8).drop 6).all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_8_6_8 : FC20_2_1_6_8.all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_6_8) 6 k20_2_1_8_6_8_p0 (k20_2_1_8_6_8_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
@@ -765,15 +926,30 @@ theorem k20_2_1_8_6_10 : FC20_2_1_6_10.all (fun z₁ => (pieceS FC20_2_1_2_0 z�
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_8_6_11 : FC20_2_1_6_11.all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_8_6_11_p0 : ((FC20_2_1_6_11).take 6).all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_8_6_11_p1 : ((FC20_2_1_6_11).drop 6).all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_8_6_11 : FC20_2_1_6_11.all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_6_11) 6 k20_2_1_8_6_11_p0 (k20_2_1_8_6_11_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_8_6_12 : FC20_2_1_6_12.all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_8_6_12_p0 : ((FC20_2_1_6_12).take 6).all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_8_6_12_p1 : ((FC20_2_1_6_12).drop 6).all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_8_6_12 : FC20_2_1_6_12.all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_6_12) 6 k20_2_1_8_6_12_p0 (k20_2_1_8_6_12_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_8_6_13 : FC20_2_1_6_13.all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_8_6_13_p0 : ((FC20_2_1_6_13).take 6).all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_8_6_13_p1 : ((FC20_2_1_6_13).drop 6).all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_8_6_13 : FC20_2_1_6_13.all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_6_13) 6 k20_2_1_8_6_13_p0 (k20_2_1_8_6_13_p1)
 
 theorem row20_2_1_8_6 : [FC20_2_1_6_0, FC20_2_1_6_1, FC20_2_1_6_2, FC20_2_1_6_3, FC20_2_1_6_4, FC20_2_1_6_5, FC20_2_1_6_6, FC20_2_1_6_7, FC20_2_1_6_8, FC20_2_1_6_9, FC20_2_1_6_10, FC20_2_1_6_11, FC20_2_1_6_12, FC20_2_1_6_13].all (fun a => [FC20_2_1_2_0].all
     (fun b => a.all (fun z₁ => (pieceS b z₁).all (okT ZT20)))) = true := by
@@ -798,7 +974,12 @@ theorem hall20_2_1_8 : (candZ2 T20_2_1 [2, 4, 6] 8).all (okC C20) = true :=
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_2_0 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_8_0_0 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_2_0_p0 : ((FC20_2_1_2_0).take 5).all (fun z₁ => (pieceS FC20_2_1_8_0_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_2_0_p1 : ((FC20_2_1_2_0).drop 5).all (fun z₁ => (pieceS FC20_2_1_8_0_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_2_0 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_8_0_0 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_2_0) 5 k20_2_1_10_2_0_p0 (k20_2_1_10_2_0_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
@@ -806,7 +987,12 @@ theorem k20_2_1_10_2_1 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_8_0_1 z�
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_2_2 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_8_0_2 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_2_2_p0 : ((FC20_2_1_2_0).take 5).all (fun z₁ => (pieceS FC20_2_1_8_0_2 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_2_2_p1 : ((FC20_2_1_2_0).drop 5).all (fun z₁ => (pieceS FC20_2_1_8_0_2 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_2_2 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_8_0_2 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_2_0) 5 k20_2_1_10_2_2_p0 (k20_2_1_10_2_2_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
@@ -818,7 +1004,12 @@ theorem k20_2_1_10_2_4 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_8_0_4 z�
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_2_5 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_8_1_0 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_2_5_p0 : ((FC20_2_1_2_0).take 5).all (fun z₁ => (pieceS FC20_2_1_8_1_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_2_5_p1 : ((FC20_2_1_2_0).drop 5).all (fun z₁ => (pieceS FC20_2_1_8_1_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_2_5 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_8_1_0 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_2_0) 5 k20_2_1_10_2_5_p0 (k20_2_1_10_2_5_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
@@ -826,7 +1017,12 @@ theorem k20_2_1_10_2_6 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_8_1_1 z�
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_2_7 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_8_1_2 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_2_7_p0 : ((FC20_2_1_2_0).take 5).all (fun z₁ => (pieceS FC20_2_1_8_1_2 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_2_7_p1 : ((FC20_2_1_2_0).drop 5).all (fun z₁ => (pieceS FC20_2_1_8_1_2 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_2_7 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_8_1_2 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_2_0) 5 k20_2_1_10_2_7_p0 (k20_2_1_10_2_7_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
@@ -834,7 +1030,12 @@ theorem k20_2_1_10_2_8 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_8_1_3 z�
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_2_9 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_8_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_2_9_p0 : ((FC20_2_1_2_0).take 5).all (fun z₁ => (pieceS FC20_2_1_8_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_2_9_p1 : ((FC20_2_1_2_0).drop 5).all (fun z₁ => (pieceS FC20_2_1_8_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_2_9 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_8_2_0 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_2_0) 5 k20_2_1_10_2_9_p0 (k20_2_1_10_2_9_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
@@ -842,7 +1043,12 @@ theorem k20_2_1_10_2_10 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_8_2_1 z
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_2_11 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_8_2_2 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_2_11_p0 : ((FC20_2_1_2_0).take 5).all (fun z₁ => (pieceS FC20_2_1_8_2_2 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_2_11_p1 : ((FC20_2_1_2_0).drop 5).all (fun z₁ => (pieceS FC20_2_1_8_2_2 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_2_11 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_8_2_2 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_2_0) 5 k20_2_1_10_2_11_p0 (k20_2_1_10_2_11_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
@@ -850,19 +1056,39 @@ theorem k20_2_1_10_2_12 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_8_2_3 z
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_2_13 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_8_3_0 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_2_13_p0 : ((FC20_2_1_2_0).take 5).all (fun z₁ => (pieceS FC20_2_1_8_3_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_2_13_p1 : ((FC20_2_1_2_0).drop 5).all (fun z₁ => (pieceS FC20_2_1_8_3_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_2_13 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_8_3_0 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_2_0) 5 k20_2_1_10_2_13_p0 (k20_2_1_10_2_13_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_2_14 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_8_3_1 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_2_14_p0 : ((FC20_2_1_2_0).take 3).all (fun z₁ => (pieceS FC20_2_1_8_3_1 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_2_14_p1 : ((FC20_2_1_2_0).drop 3).all (fun z₁ => (pieceS FC20_2_1_8_3_1 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_2_14 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_8_3_1 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_2_0) 3 k20_2_1_10_2_14_p0 (k20_2_1_10_2_14_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_2_15 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_8_3_2 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_2_15_p0 : ((FC20_2_1_2_0).take 3).all (fun z₁ => (pieceS FC20_2_1_8_3_2 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_2_15_p1 : ((FC20_2_1_2_0).drop 3).all (fun z₁ => (pieceS FC20_2_1_8_3_2 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_2_15 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_8_3_2 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_2_0) 3 k20_2_1_10_2_15_p0 (k20_2_1_10_2_15_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_2_16 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_8_3_3 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_2_16_p0 : ((FC20_2_1_2_0).take 3).all (fun z₁ => (pieceS FC20_2_1_8_3_3 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_2_16_p1 : ((FC20_2_1_2_0).drop 3).all (fun z₁ => (pieceS FC20_2_1_8_3_3 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_2_16 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_8_3_3 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_2_0) 3 k20_2_1_10_2_16_p0 (k20_2_1_10_2_16_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
@@ -870,35 +1096,75 @@ theorem k20_2_1_10_2_17 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_8_3_4 z
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_2_18 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_8_4_0 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_2_18_p0 : ((FC20_2_1_2_0).take 5).all (fun z₁ => (pieceS FC20_2_1_8_4_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_2_18_p1 : ((FC20_2_1_2_0).drop 5).all (fun z₁ => (pieceS FC20_2_1_8_4_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_2_18 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_8_4_0 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_2_0) 5 k20_2_1_10_2_18_p0 (k20_2_1_10_2_18_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_2_19 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_8_4_1 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_2_19_p0 : ((FC20_2_1_2_0).take 3).all (fun z₁ => (pieceS FC20_2_1_8_4_1 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_2_19_p1 : ((FC20_2_1_2_0).drop 3).all (fun z₁ => (pieceS FC20_2_1_8_4_1 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_2_19 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_8_4_1 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_2_0) 3 k20_2_1_10_2_19_p0 (k20_2_1_10_2_19_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_2_20 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_8_4_2 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_2_20_p0 : ((FC20_2_1_2_0).take 3).all (fun z₁ => (pieceS FC20_2_1_8_4_2 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_2_20_p1 : ((FC20_2_1_2_0).drop 3).all (fun z₁ => (pieceS FC20_2_1_8_4_2 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_2_20 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_8_4_2 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_2_0) 3 k20_2_1_10_2_20_p0 (k20_2_1_10_2_20_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_2_21 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_8_4_3 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_2_21_p0 : ((FC20_2_1_2_0).take 3).all (fun z₁ => (pieceS FC20_2_1_8_4_3 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_2_21_p1 : ((FC20_2_1_2_0).drop 3).all (fun z₁ => (pieceS FC20_2_1_8_4_3 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_2_21 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_8_4_3 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_2_0) 3 k20_2_1_10_2_21_p0 (k20_2_1_10_2_21_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_2_22 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_8_5_0 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_2_22_p0 : ((FC20_2_1_2_0).take 5).all (fun z₁ => (pieceS FC20_2_1_8_5_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_2_22_p1 : ((FC20_2_1_2_0).drop 5).all (fun z₁ => (pieceS FC20_2_1_8_5_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_2_22 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_8_5_0 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_2_0) 5 k20_2_1_10_2_22_p0 (k20_2_1_10_2_22_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_2_23 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_8_5_1 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_2_23_p0 : ((FC20_2_1_2_0).take 3).all (fun z₁ => (pieceS FC20_2_1_8_5_1 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_2_23_p1 : ((FC20_2_1_2_0).drop 3).all (fun z₁ => (pieceS FC20_2_1_8_5_1 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_2_23 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_8_5_1 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_2_0) 3 k20_2_1_10_2_23_p0 (k20_2_1_10_2_23_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_2_24 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_8_5_2 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_2_24_p0 : ((FC20_2_1_2_0).take 3).all (fun z₁ => (pieceS FC20_2_1_8_5_2 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_2_24_p1 : ((FC20_2_1_2_0).drop 3).all (fun z₁ => (pieceS FC20_2_1_8_5_2 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_2_24 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_8_5_2 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_2_0) 3 k20_2_1_10_2_24_p0 (k20_2_1_10_2_24_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_2_25 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_8_5_3 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_2_25_p0 : ((FC20_2_1_2_0).take 3).all (fun z₁ => (pieceS FC20_2_1_8_5_3 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_2_25_p1 : ((FC20_2_1_2_0).drop 3).all (fun z₁ => (pieceS FC20_2_1_8_5_3 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_2_25 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_8_5_3 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_2_0) 3 k20_2_1_10_2_25_p0 (k20_2_1_10_2_25_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
@@ -906,23 +1172,48 @@ theorem k20_2_1_10_2_26 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_8_5_4 z
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_2_27 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_8_6_0 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_2_27_p0 : ((FC20_2_1_2_0).take 5).all (fun z₁ => (pieceS FC20_2_1_8_6_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_2_27_p1 : ((FC20_2_1_2_0).drop 5).all (fun z₁ => (pieceS FC20_2_1_8_6_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_2_27 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_8_6_0 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_2_0) 5 k20_2_1_10_2_27_p0 (k20_2_1_10_2_27_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_2_28 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_8_6_1 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_2_28_p0 : ((FC20_2_1_2_0).take 3).all (fun z₁ => (pieceS FC20_2_1_8_6_1 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_2_28_p1 : ((FC20_2_1_2_0).drop 3).all (fun z₁ => (pieceS FC20_2_1_8_6_1 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_2_28 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_8_6_1 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_2_0) 3 k20_2_1_10_2_28_p0 (k20_2_1_10_2_28_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_2_29 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_8_6_2 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_2_29_p0 : ((FC20_2_1_2_0).take 3).all (fun z₁ => (pieceS FC20_2_1_8_6_2 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_2_29_p1 : ((FC20_2_1_2_0).drop 3).all (fun z₁ => (pieceS FC20_2_1_8_6_2 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_2_29 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_8_6_2 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_2_0) 3 k20_2_1_10_2_29_p0 (k20_2_1_10_2_29_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_2_30 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_8_6_3 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_2_30_p0 : ((FC20_2_1_2_0).take 3).all (fun z₁ => (pieceS FC20_2_1_8_6_3 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_2_30_p1 : ((FC20_2_1_2_0).drop 3).all (fun z₁ => (pieceS FC20_2_1_8_6_3 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_2_30 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_8_6_3 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_2_0) 3 k20_2_1_10_2_30_p0 (k20_2_1_10_2_30_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_2_31 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_8_7_0 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_2_31_p0 : ((FC20_2_1_2_0).take 5).all (fun z₁ => (pieceS FC20_2_1_8_7_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_2_31_p1 : ((FC20_2_1_2_0).drop 5).all (fun z₁ => (pieceS FC20_2_1_8_7_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_2_31 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_8_7_0 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_2_0) 5 k20_2_1_10_2_31_p0 (k20_2_1_10_2_31_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
@@ -930,7 +1221,12 @@ theorem k20_2_1_10_2_32 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_8_7_1 z
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_2_33 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_8_7_2 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_2_33_p0 : ((FC20_2_1_2_0).take 5).all (fun z₁ => (pieceS FC20_2_1_8_7_2 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_2_33_p1 : ((FC20_2_1_2_0).drop 5).all (fun z₁ => (pieceS FC20_2_1_8_7_2 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_2_33 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_8_7_2 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_2_0) 5 k20_2_1_10_2_33_p0 (k20_2_1_10_2_33_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
@@ -938,7 +1234,12 @@ theorem k20_2_1_10_2_34 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_8_7_3 z
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_2_35 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_8_8_0 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_2_35_p0 : ((FC20_2_1_2_0).take 5).all (fun z₁ => (pieceS FC20_2_1_8_8_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_2_35_p1 : ((FC20_2_1_2_0).drop 5).all (fun z₁ => (pieceS FC20_2_1_8_8_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_2_35 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_8_8_0 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_2_0) 5 k20_2_1_10_2_35_p0 (k20_2_1_10_2_35_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
@@ -946,7 +1247,12 @@ theorem k20_2_1_10_2_36 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_8_8_1 z
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_2_37 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_8_8_2 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_2_37_p0 : ((FC20_2_1_2_0).take 5).all (fun z₁ => (pieceS FC20_2_1_8_8_2 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_2_37_p1 : ((FC20_2_1_2_0).drop 5).all (fun z₁ => (pieceS FC20_2_1_8_8_2 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_2_37 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_8_8_2 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_2_0) 5 k20_2_1_10_2_37_p0 (k20_2_1_10_2_37_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
@@ -958,7 +1264,12 @@ theorem k20_2_1_10_2_39 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_8_8_4 z
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_2_40 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_8_9_0 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_2_40_p0 : ((FC20_2_1_2_0).take 5).all (fun z₁ => (pieceS FC20_2_1_8_9_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_2_40_p1 : ((FC20_2_1_2_0).drop 5).all (fun z₁ => (pieceS FC20_2_1_8_9_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_2_40 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_8_9_0 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_2_0) 5 k20_2_1_10_2_40_p0 (k20_2_1_10_2_40_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
@@ -966,7 +1277,12 @@ theorem k20_2_1_10_2_41 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_8_9_1 z
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_2_42 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_8_9_2 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_2_42_p0 : ((FC20_2_1_2_0).take 5).all (fun z₁ => (pieceS FC20_2_1_8_9_2 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_2_42_p1 : ((FC20_2_1_2_0).drop 5).all (fun z₁ => (pieceS FC20_2_1_8_9_2 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_2_42 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_8_9_2 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_2_0) 5 k20_2_1_10_2_42_p0 (k20_2_1_10_2_42_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
@@ -974,19 +1290,39 @@ theorem k20_2_1_10_2_43 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_8_9_3 z
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_2_44 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_8_10_0 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_2_44_p0 : ((FC20_2_1_2_0).take 5).all (fun z₁ => (pieceS FC20_2_1_8_10_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_2_44_p1 : ((FC20_2_1_2_0).drop 5).all (fun z₁ => (pieceS FC20_2_1_8_10_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_2_44 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_8_10_0 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_2_0) 5 k20_2_1_10_2_44_p0 (k20_2_1_10_2_44_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_2_45 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_8_10_1 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_2_45_p0 : ((FC20_2_1_2_0).take 3).all (fun z₁ => (pieceS FC20_2_1_8_10_1 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_2_45_p1 : ((FC20_2_1_2_0).drop 3).all (fun z₁ => (pieceS FC20_2_1_8_10_1 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_2_45 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_8_10_1 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_2_0) 3 k20_2_1_10_2_45_p0 (k20_2_1_10_2_45_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_2_46 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_8_10_2 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_2_46_p0 : ((FC20_2_1_2_0).take 3).all (fun z₁ => (pieceS FC20_2_1_8_10_2 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_2_46_p1 : ((FC20_2_1_2_0).drop 3).all (fun z₁ => (pieceS FC20_2_1_8_10_2 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_2_46 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_8_10_2 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_2_0) 3 k20_2_1_10_2_46_p0 (k20_2_1_10_2_46_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_2_47 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_8_10_3 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_2_47_p0 : ((FC20_2_1_2_0).take 3).all (fun z₁ => (pieceS FC20_2_1_8_10_3 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_2_47_p1 : ((FC20_2_1_2_0).drop 3).all (fun z₁ => (pieceS FC20_2_1_8_10_3 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_2_47 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_8_10_3 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_2_0) 3 k20_2_1_10_2_47_p0 (k20_2_1_10_2_47_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
@@ -994,51 +1330,111 @@ theorem k20_2_1_10_2_48 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_8_10_4 
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_2_49 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_8_11_0 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_2_49_p0 : ((FC20_2_1_2_0).take 5).all (fun z₁ => (pieceS FC20_2_1_8_11_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_2_49_p1 : ((FC20_2_1_2_0).drop 5).all (fun z₁ => (pieceS FC20_2_1_8_11_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_2_49 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_8_11_0 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_2_0) 5 k20_2_1_10_2_49_p0 (k20_2_1_10_2_49_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_2_50 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_8_11_1 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_2_50_p0 : ((FC20_2_1_2_0).take 3).all (fun z₁ => (pieceS FC20_2_1_8_11_1 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_2_50_p1 : ((FC20_2_1_2_0).drop 3).all (fun z₁ => (pieceS FC20_2_1_8_11_1 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_2_50 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_8_11_1 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_2_0) 3 k20_2_1_10_2_50_p0 (k20_2_1_10_2_50_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_2_51 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_8_11_2 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_2_51_p0 : ((FC20_2_1_2_0).take 3).all (fun z₁ => (pieceS FC20_2_1_8_11_2 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_2_51_p1 : ((FC20_2_1_2_0).drop 3).all (fun z₁ => (pieceS FC20_2_1_8_11_2 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_2_51 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_8_11_2 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_2_0) 3 k20_2_1_10_2_51_p0 (k20_2_1_10_2_51_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_2_52 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_8_11_3 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_2_52_p0 : ((FC20_2_1_2_0).take 3).all (fun z₁ => (pieceS FC20_2_1_8_11_3 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_2_52_p1 : ((FC20_2_1_2_0).drop 3).all (fun z₁ => (pieceS FC20_2_1_8_11_3 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_2_52 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_8_11_3 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_2_0) 3 k20_2_1_10_2_52_p0 (k20_2_1_10_2_52_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_2_53 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_8_12_0 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_2_53_p0 : ((FC20_2_1_2_0).take 5).all (fun z₁ => (pieceS FC20_2_1_8_12_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_2_53_p1 : ((FC20_2_1_2_0).drop 5).all (fun z₁ => (pieceS FC20_2_1_8_12_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_2_53 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_8_12_0 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_2_0) 5 k20_2_1_10_2_53_p0 (k20_2_1_10_2_53_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_2_54 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_8_12_1 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_2_54_p0 : ((FC20_2_1_2_0).take 3).all (fun z₁ => (pieceS FC20_2_1_8_12_1 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_2_54_p1 : ((FC20_2_1_2_0).drop 3).all (fun z₁ => (pieceS FC20_2_1_8_12_1 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_2_54 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_8_12_1 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_2_0) 3 k20_2_1_10_2_54_p0 (k20_2_1_10_2_54_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_2_55 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_8_12_2 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_2_55_p0 : ((FC20_2_1_2_0).take 3).all (fun z₁ => (pieceS FC20_2_1_8_12_2 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_2_55_p1 : ((FC20_2_1_2_0).drop 3).all (fun z₁ => (pieceS FC20_2_1_8_12_2 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_2_55 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_8_12_2 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_2_0) 3 k20_2_1_10_2_55_p0 (k20_2_1_10_2_55_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_2_56 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_8_12_3 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_2_56_p0 : ((FC20_2_1_2_0).take 3).all (fun z₁ => (pieceS FC20_2_1_8_12_3 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_2_56_p1 : ((FC20_2_1_2_0).drop 3).all (fun z₁ => (pieceS FC20_2_1_8_12_3 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_2_56 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_8_12_3 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_2_0) 3 k20_2_1_10_2_56_p0 (k20_2_1_10_2_56_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_2_57 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_8_13_0 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_2_57_p0 : ((FC20_2_1_2_0).take 5).all (fun z₁ => (pieceS FC20_2_1_8_13_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_2_57_p1 : ((FC20_2_1_2_0).drop 5).all (fun z₁ => (pieceS FC20_2_1_8_13_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_2_57 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_8_13_0 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_2_0) 5 k20_2_1_10_2_57_p0 (k20_2_1_10_2_57_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_2_58 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_8_13_1 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_2_58_p0 : ((FC20_2_1_2_0).take 3).all (fun z₁ => (pieceS FC20_2_1_8_13_1 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_2_58_p1 : ((FC20_2_1_2_0).drop 3).all (fun z₁ => (pieceS FC20_2_1_8_13_1 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_2_58 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_8_13_1 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_2_0) 3 k20_2_1_10_2_58_p0 (k20_2_1_10_2_58_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_2_59 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_8_13_2 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_2_59_p0 : ((FC20_2_1_2_0).take 3).all (fun z₁ => (pieceS FC20_2_1_8_13_2 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_2_59_p1 : ((FC20_2_1_2_0).drop 3).all (fun z₁ => (pieceS FC20_2_1_8_13_2 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_2_59 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_8_13_2 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_2_0) 3 k20_2_1_10_2_59_p0 (k20_2_1_10_2_59_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_2_60 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_8_13_3 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_2_60_p0 : ((FC20_2_1_2_0).take 3).all (fun z₁ => (pieceS FC20_2_1_8_13_3 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_2_60_p1 : ((FC20_2_1_2_0).drop 3).all (fun z₁ => (pieceS FC20_2_1_8_13_3 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_2_60 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_8_13_3 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_2_0) 3 k20_2_1_10_2_60_p0 (k20_2_1_10_2_60_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
@@ -1046,7 +1442,12 @@ theorem k20_2_1_10_2_61 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_8_13_4 
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_2_62 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_8_14_0 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_2_62_p0 : ((FC20_2_1_2_0).take 5).all (fun z₁ => (pieceS FC20_2_1_8_14_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_2_62_p1 : ((FC20_2_1_2_0).drop 5).all (fun z₁ => (pieceS FC20_2_1_8_14_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_2_62 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_8_14_0 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_2_0) 5 k20_2_1_10_2_62_p0 (k20_2_1_10_2_62_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
@@ -1054,7 +1455,12 @@ theorem k20_2_1_10_2_63 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_8_14_1 
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_2_64 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_8_14_2 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_2_64_p0 : ((FC20_2_1_2_0).take 5).all (fun z₁ => (pieceS FC20_2_1_8_14_2 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_2_64_p1 : ((FC20_2_1_2_0).drop 5).all (fun z₁ => (pieceS FC20_2_1_8_14_2 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_2_64 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_8_14_2 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_2_0) 5 k20_2_1_10_2_64_p0 (k20_2_1_10_2_64_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
@@ -1062,7 +1468,12 @@ theorem k20_2_1_10_2_65 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_8_14_3 
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_2_66 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_8_15_0 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_2_66_p0 : ((FC20_2_1_2_0).take 5).all (fun z₁ => (pieceS FC20_2_1_8_15_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_2_66_p1 : ((FC20_2_1_2_0).drop 5).all (fun z₁ => (pieceS FC20_2_1_8_15_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_2_66 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_8_15_0 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_2_0) 5 k20_2_1_10_2_66_p0 (k20_2_1_10_2_66_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
@@ -1070,7 +1481,12 @@ theorem k20_2_1_10_2_67 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_8_15_1 
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_2_68 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_8_15_2 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_2_68_p0 : ((FC20_2_1_2_0).take 5).all (fun z₁ => (pieceS FC20_2_1_8_15_2 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_2_68_p1 : ((FC20_2_1_2_0).drop 5).all (fun z₁ => (pieceS FC20_2_1_8_15_2 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_2_68 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_8_15_2 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_2_0) 5 k20_2_1_10_2_68_p0 (k20_2_1_10_2_68_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
@@ -1078,7 +1494,12 @@ theorem k20_2_1_10_2_69 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_8_15_3 
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_2_70 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_8_16_0 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_2_70_p0 : ((FC20_2_1_2_0).take 5).all (fun z₁ => (pieceS FC20_2_1_8_16_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_2_70_p1 : ((FC20_2_1_2_0).drop 5).all (fun z₁ => (pieceS FC20_2_1_8_16_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_2_70 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_8_16_0 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_2_0) 5 k20_2_1_10_2_70_p0 (k20_2_1_10_2_70_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
@@ -1086,7 +1507,12 @@ theorem k20_2_1_10_2_71 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_8_16_1 
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_2_72 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_8_16_2 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_2_72_p0 : ((FC20_2_1_2_0).take 5).all (fun z₁ => (pieceS FC20_2_1_8_16_2 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_2_72_p1 : ((FC20_2_1_2_0).drop 5).all (fun z₁ => (pieceS FC20_2_1_8_16_2 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_2_72 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_8_16_2 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_2_0) 5 k20_2_1_10_2_72_p0 (k20_2_1_10_2_72_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
@@ -1098,35 +1524,75 @@ theorem k20_2_1_10_2_74 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_8_16_4 
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_2_75 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_8_17_0 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_2_75_p0 : ((FC20_2_1_2_0).take 5).all (fun z₁ => (pieceS FC20_2_1_8_17_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_2_75_p1 : ((FC20_2_1_2_0).drop 5).all (fun z₁ => (pieceS FC20_2_1_8_17_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_2_75 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_8_17_0 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_2_0) 5 k20_2_1_10_2_75_p0 (k20_2_1_10_2_75_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_2_76 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_8_17_1 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_2_76_p0 : ((FC20_2_1_2_0).take 3).all (fun z₁ => (pieceS FC20_2_1_8_17_1 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_2_76_p1 : ((FC20_2_1_2_0).drop 3).all (fun z₁ => (pieceS FC20_2_1_8_17_1 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_2_76 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_8_17_1 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_2_0) 3 k20_2_1_10_2_76_p0 (k20_2_1_10_2_76_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_2_77 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_8_17_2 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_2_77_p0 : ((FC20_2_1_2_0).take 3).all (fun z₁ => (pieceS FC20_2_1_8_17_2 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_2_77_p1 : ((FC20_2_1_2_0).drop 3).all (fun z₁ => (pieceS FC20_2_1_8_17_2 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_2_77 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_8_17_2 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_2_0) 3 k20_2_1_10_2_77_p0 (k20_2_1_10_2_77_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_2_78 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_8_17_3 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_2_78_p0 : ((FC20_2_1_2_0).take 3).all (fun z₁ => (pieceS FC20_2_1_8_17_3 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_2_78_p1 : ((FC20_2_1_2_0).drop 3).all (fun z₁ => (pieceS FC20_2_1_8_17_3 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_2_78 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_8_17_3 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_2_0) 3 k20_2_1_10_2_78_p0 (k20_2_1_10_2_78_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_2_79 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_8_18_0 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_2_79_p0 : ((FC20_2_1_2_0).take 5).all (fun z₁ => (pieceS FC20_2_1_8_18_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_2_79_p1 : ((FC20_2_1_2_0).drop 5).all (fun z₁ => (pieceS FC20_2_1_8_18_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_2_79 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_8_18_0 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_2_0) 5 k20_2_1_10_2_79_p0 (k20_2_1_10_2_79_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_2_80 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_8_18_1 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_2_80_p0 : ((FC20_2_1_2_0).take 3).all (fun z₁ => (pieceS FC20_2_1_8_18_1 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_2_80_p1 : ((FC20_2_1_2_0).drop 3).all (fun z₁ => (pieceS FC20_2_1_8_18_1 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_2_80 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_8_18_1 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_2_0) 3 k20_2_1_10_2_80_p0 (k20_2_1_10_2_80_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_2_81 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_8_18_2 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_2_81_p0 : ((FC20_2_1_2_0).take 3).all (fun z₁ => (pieceS FC20_2_1_8_18_2 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_2_81_p1 : ((FC20_2_1_2_0).drop 3).all (fun z₁ => (pieceS FC20_2_1_8_18_2 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_2_81 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_8_18_2 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_2_0) 3 k20_2_1_10_2_81_p0 (k20_2_1_10_2_81_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_2_82 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_8_18_3 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_2_82_p0 : ((FC20_2_1_2_0).take 3).all (fun z₁ => (pieceS FC20_2_1_8_18_3 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_2_82_p1 : ((FC20_2_1_2_0).drop 3).all (fun z₁ => (pieceS FC20_2_1_8_18_3 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_2_82 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_8_18_3 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_2_0) 3 k20_2_1_10_2_82_p0 (k20_2_1_10_2_82_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
@@ -1134,35 +1600,75 @@ theorem k20_2_1_10_2_83 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_8_18_4 
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_2_84 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_8_19_0 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_2_84_p0 : ((FC20_2_1_2_0).take 5).all (fun z₁ => (pieceS FC20_2_1_8_19_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_2_84_p1 : ((FC20_2_1_2_0).drop 5).all (fun z₁ => (pieceS FC20_2_1_8_19_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_2_84 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_8_19_0 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_2_0) 5 k20_2_1_10_2_84_p0 (k20_2_1_10_2_84_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_2_85 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_8_19_1 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_2_85_p0 : ((FC20_2_1_2_0).take 3).all (fun z₁ => (pieceS FC20_2_1_8_19_1 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_2_85_p1 : ((FC20_2_1_2_0).drop 3).all (fun z₁ => (pieceS FC20_2_1_8_19_1 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_2_85 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_8_19_1 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_2_0) 3 k20_2_1_10_2_85_p0 (k20_2_1_10_2_85_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_2_86 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_8_19_2 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_2_86_p0 : ((FC20_2_1_2_0).take 3).all (fun z₁ => (pieceS FC20_2_1_8_19_2 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_2_86_p1 : ((FC20_2_1_2_0).drop 3).all (fun z₁ => (pieceS FC20_2_1_8_19_2 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_2_86 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_8_19_2 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_2_0) 3 k20_2_1_10_2_86_p0 (k20_2_1_10_2_86_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_2_87 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_8_19_3 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_2_87_p0 : ((FC20_2_1_2_0).take 3).all (fun z₁ => (pieceS FC20_2_1_8_19_3 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_2_87_p1 : ((FC20_2_1_2_0).drop 3).all (fun z₁ => (pieceS FC20_2_1_8_19_3 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_2_87 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_8_19_3 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_2_0) 3 k20_2_1_10_2_87_p0 (k20_2_1_10_2_87_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_2_88 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_8_20_0 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_2_88_p0 : ((FC20_2_1_2_0).take 5).all (fun z₁ => (pieceS FC20_2_1_8_20_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_2_88_p1 : ((FC20_2_1_2_0).drop 5).all (fun z₁ => (pieceS FC20_2_1_8_20_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_2_88 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_8_20_0 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_2_0) 5 k20_2_1_10_2_88_p0 (k20_2_1_10_2_88_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_2_89 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_8_20_1 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_2_89_p0 : ((FC20_2_1_2_0).take 3).all (fun z₁ => (pieceS FC20_2_1_8_20_1 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_2_89_p1 : ((FC20_2_1_2_0).drop 3).all (fun z₁ => (pieceS FC20_2_1_8_20_1 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_2_89 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_8_20_1 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_2_0) 3 k20_2_1_10_2_89_p0 (k20_2_1_10_2_89_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_2_90 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_8_20_2 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_2_90_p0 : ((FC20_2_1_2_0).take 3).all (fun z₁ => (pieceS FC20_2_1_8_20_2 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_2_90_p1 : ((FC20_2_1_2_0).drop 3).all (fun z₁ => (pieceS FC20_2_1_8_20_2 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_2_90 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_8_20_2 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_2_0) 3 k20_2_1_10_2_90_p0 (k20_2_1_10_2_90_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_2_91 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_8_20_3 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_2_91_p0 : ((FC20_2_1_2_0).take 3).all (fun z₁ => (pieceS FC20_2_1_8_20_3 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_2_91_p1 : ((FC20_2_1_2_0).drop 3).all (fun z₁ => (pieceS FC20_2_1_8_20_3 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_2_91 : FC20_2_1_2_0.all (fun z₁ => (pieceS FC20_2_1_8_20_3 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_2_0) 3 k20_2_1_10_2_91_p0 (k20_2_1_10_2_91_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
@@ -1174,115 +1680,387 @@ theorem row20_2_1_10_2 : [FC20_2_1_2_0].all (fun a => [FC20_2_1_8_0_0, FC20_2_1_
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_4_0 : FC20_2_1_4_0.all (fun z₁ => (pieceS FC20_2_1_6_0 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_4_0_p0 : ((FC20_2_1_4_0).take 4).all (fun z₁ => (pieceS FC20_2_1_6_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_4_0_p1 : (((FC20_2_1_4_0).drop 4).take 4).all (fun z₁ => (pieceS FC20_2_1_6_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_4_0_p2 : (((FC20_2_1_4_0).drop 4).drop 4).all (fun z₁ => (pieceS FC20_2_1_6_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_4_0 : FC20_2_1_4_0.all (fun z₁ => (pieceS FC20_2_1_6_0 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_4_0) 4 k20_2_1_10_4_0_p0 (all_split ((FC20_2_1_4_0).drop 4) 4 k20_2_1_10_4_0_p1 (k20_2_1_10_4_0_p2))
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_4_1 : FC20_2_1_4_0.all (fun z₁ => (pieceS FC20_2_1_6_1 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_4_1_p0 : ((FC20_2_1_4_0).take 3).all (fun z₁ => (pieceS FC20_2_1_6_1 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_4_1_p1 : (((FC20_2_1_4_0).drop 3).take 3).all (fun z₁ => (pieceS FC20_2_1_6_1 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_4_1_p2 : ((((FC20_2_1_4_0).drop 3).drop 3).take 3).all (fun z₁ => (pieceS FC20_2_1_6_1 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_4_1_p3 : ((((FC20_2_1_4_0).drop 3).drop 3).drop 3).all (fun z₁ => (pieceS FC20_2_1_6_1 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_4_1 : FC20_2_1_4_0.all (fun z₁ => (pieceS FC20_2_1_6_1 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_4_0) 3 k20_2_1_10_4_1_p0 (all_split ((FC20_2_1_4_0).drop 3) 3 k20_2_1_10_4_1_p1 (all_split (((FC20_2_1_4_0).drop 3).drop 3) 3 k20_2_1_10_4_1_p2 (k20_2_1_10_4_1_p3)))
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_4_2 : FC20_2_1_4_0.all (fun z₁ => (pieceS FC20_2_1_6_2 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_4_2_p0 : ((FC20_2_1_4_0).take 2).all (fun z₁ => (pieceS FC20_2_1_6_2 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_4_2_p1 : (((FC20_2_1_4_0).drop 2).take 2).all (fun z₁ => (pieceS FC20_2_1_6_2 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_4_2_p2 : ((((FC20_2_1_4_0).drop 2).drop 2).take 2).all (fun z₁ => (pieceS FC20_2_1_6_2 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_4_2_p3 : (((((FC20_2_1_4_0).drop 2).drop 2).drop 2).take 2).all (fun z₁ => (pieceS FC20_2_1_6_2 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_4_2_p4 : (((((FC20_2_1_4_0).drop 2).drop 2).drop 2).drop 2).all (fun z₁ => (pieceS FC20_2_1_6_2 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_4_2 : FC20_2_1_4_0.all (fun z₁ => (pieceS FC20_2_1_6_2 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_4_0) 2 k20_2_1_10_4_2_p0 (all_split ((FC20_2_1_4_0).drop 2) 2 k20_2_1_10_4_2_p1 (all_split (((FC20_2_1_4_0).drop 2).drop 2) 2 k20_2_1_10_4_2_p2 (all_split ((((FC20_2_1_4_0).drop 2).drop 2).drop 2) 2 k20_2_1_10_4_2_p3 (k20_2_1_10_4_2_p4))))
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_4_3 : FC20_2_1_4_0.all (fun z₁ => (pieceS FC20_2_1_6_3 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_4_3_p0 : ((FC20_2_1_4_0).take 2).all (fun z₁ => (pieceS FC20_2_1_6_3 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_4_3_p1 : (((FC20_2_1_4_0).drop 2).take 2).all (fun z₁ => (pieceS FC20_2_1_6_3 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_4_3_p2 : ((((FC20_2_1_4_0).drop 2).drop 2).take 2).all (fun z₁ => (pieceS FC20_2_1_6_3 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_4_3_p3 : (((((FC20_2_1_4_0).drop 2).drop 2).drop 2).take 2).all (fun z₁ => (pieceS FC20_2_1_6_3 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_4_3_p4 : (((((FC20_2_1_4_0).drop 2).drop 2).drop 2).drop 2).all (fun z₁ => (pieceS FC20_2_1_6_3 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_4_3 : FC20_2_1_4_0.all (fun z₁ => (pieceS FC20_2_1_6_3 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_4_0) 2 k20_2_1_10_4_3_p0 (all_split ((FC20_2_1_4_0).drop 2) 2 k20_2_1_10_4_3_p1 (all_split (((FC20_2_1_4_0).drop 2).drop 2) 2 k20_2_1_10_4_3_p2 (all_split ((((FC20_2_1_4_0).drop 2).drop 2).drop 2) 2 k20_2_1_10_4_3_p3 (k20_2_1_10_4_3_p4))))
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_4_4 : FC20_2_1_4_0.all (fun z₁ => (pieceS FC20_2_1_6_4 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_4_4_p0 : ((FC20_2_1_4_0).take 3).all (fun z₁ => (pieceS FC20_2_1_6_4 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_4_4_p1 : (((FC20_2_1_4_0).drop 3).take 3).all (fun z₁ => (pieceS FC20_2_1_6_4 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_4_4_p2 : ((((FC20_2_1_4_0).drop 3).drop 3).take 3).all (fun z₁ => (pieceS FC20_2_1_6_4 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_4_4_p3 : ((((FC20_2_1_4_0).drop 3).drop 3).drop 3).all (fun z₁ => (pieceS FC20_2_1_6_4 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_4_4 : FC20_2_1_4_0.all (fun z₁ => (pieceS FC20_2_1_6_4 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_4_0) 3 k20_2_1_10_4_4_p0 (all_split ((FC20_2_1_4_0).drop 3) 3 k20_2_1_10_4_4_p1 (all_split (((FC20_2_1_4_0).drop 3).drop 3) 3 k20_2_1_10_4_4_p2 (k20_2_1_10_4_4_p3)))
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_4_5 : FC20_2_1_4_0.all (fun z₁ => (pieceS FC20_2_1_6_5 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_4_5_p0 : ((FC20_2_1_4_0).take 4).all (fun z₁ => (pieceS FC20_2_1_6_5 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_4_5_p1 : (((FC20_2_1_4_0).drop 4).take 4).all (fun z₁ => (pieceS FC20_2_1_6_5 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_4_5_p2 : (((FC20_2_1_4_0).drop 4).drop 4).all (fun z₁ => (pieceS FC20_2_1_6_5 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_4_5 : FC20_2_1_4_0.all (fun z₁ => (pieceS FC20_2_1_6_5 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_4_0) 4 k20_2_1_10_4_5_p0 (all_split ((FC20_2_1_4_0).drop 4) 4 k20_2_1_10_4_5_p1 (k20_2_1_10_4_5_p2))
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_4_6 : FC20_2_1_4_0.all (fun z₁ => (pieceS FC20_2_1_6_6 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_4_6_p0 : ((FC20_2_1_4_0).take 2).all (fun z₁ => (pieceS FC20_2_1_6_6 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_4_6_p1 : (((FC20_2_1_4_0).drop 2).take 2).all (fun z₁ => (pieceS FC20_2_1_6_6 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_4_6_p2 : ((((FC20_2_1_4_0).drop 2).drop 2).take 2).all (fun z₁ => (pieceS FC20_2_1_6_6 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_4_6_p3 : (((((FC20_2_1_4_0).drop 2).drop 2).drop 2).take 2).all (fun z₁ => (pieceS FC20_2_1_6_6 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_4_6_p4 : (((((FC20_2_1_4_0).drop 2).drop 2).drop 2).drop 2).all (fun z₁ => (pieceS FC20_2_1_6_6 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_4_6 : FC20_2_1_4_0.all (fun z₁ => (pieceS FC20_2_1_6_6 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_4_0) 2 k20_2_1_10_4_6_p0 (all_split ((FC20_2_1_4_0).drop 2) 2 k20_2_1_10_4_6_p1 (all_split (((FC20_2_1_4_0).drop 2).drop 2) 2 k20_2_1_10_4_6_p2 (all_split ((((FC20_2_1_4_0).drop 2).drop 2).drop 2) 2 k20_2_1_10_4_6_p3 (k20_2_1_10_4_6_p4))))
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_4_7 : FC20_2_1_4_0.all (fun z₁ => (pieceS FC20_2_1_6_7 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_4_7_p0 : ((FC20_2_1_4_0).take 2).all (fun z₁ => (pieceS FC20_2_1_6_7 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_4_7_p1 : (((FC20_2_1_4_0).drop 2).take 2).all (fun z₁ => (pieceS FC20_2_1_6_7 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_4_7_p2 : ((((FC20_2_1_4_0).drop 2).drop 2).take 2).all (fun z₁ => (pieceS FC20_2_1_6_7 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_4_7_p3 : (((((FC20_2_1_4_0).drop 2).drop 2).drop 2).take 2).all (fun z₁ => (pieceS FC20_2_1_6_7 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_4_7_p4 : (((((FC20_2_1_4_0).drop 2).drop 2).drop 2).drop 2).all (fun z₁ => (pieceS FC20_2_1_6_7 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_4_7 : FC20_2_1_4_0.all (fun z₁ => (pieceS FC20_2_1_6_7 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_4_0) 2 k20_2_1_10_4_7_p0 (all_split ((FC20_2_1_4_0).drop 2) 2 k20_2_1_10_4_7_p1 (all_split (((FC20_2_1_4_0).drop 2).drop 2) 2 k20_2_1_10_4_7_p2 (all_split ((((FC20_2_1_4_0).drop 2).drop 2).drop 2) 2 k20_2_1_10_4_7_p3 (k20_2_1_10_4_7_p4))))
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_4_8 : FC20_2_1_4_0.all (fun z₁ => (pieceS FC20_2_1_6_8 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_4_8_p0 : ((FC20_2_1_4_0).take 2).all (fun z₁ => (pieceS FC20_2_1_6_8 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_4_8_p1 : (((FC20_2_1_4_0).drop 2).take 2).all (fun z₁ => (pieceS FC20_2_1_6_8 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_4_8_p2 : ((((FC20_2_1_4_0).drop 2).drop 2).take 2).all (fun z₁ => (pieceS FC20_2_1_6_8 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_4_8_p3 : (((((FC20_2_1_4_0).drop 2).drop 2).drop 2).take 2).all (fun z₁ => (pieceS FC20_2_1_6_8 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_4_8_p4 : (((((FC20_2_1_4_0).drop 2).drop 2).drop 2).drop 2).all (fun z₁ => (pieceS FC20_2_1_6_8 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_4_8 : FC20_2_1_4_0.all (fun z₁ => (pieceS FC20_2_1_6_8 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_4_0) 2 k20_2_1_10_4_8_p0 (all_split ((FC20_2_1_4_0).drop 2) 2 k20_2_1_10_4_8_p1 (all_split (((FC20_2_1_4_0).drop 2).drop 2) 2 k20_2_1_10_4_8_p2 (all_split ((((FC20_2_1_4_0).drop 2).drop 2).drop 2) 2 k20_2_1_10_4_8_p3 (k20_2_1_10_4_8_p4))))
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_4_9 : FC20_2_1_4_0.all (fun z₁ => (pieceS FC20_2_1_6_9 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_4_9_p0 : ((FC20_2_1_4_0).take 3).all (fun z₁ => (pieceS FC20_2_1_6_9 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_4_9_p1 : (((FC20_2_1_4_0).drop 3).take 3).all (fun z₁ => (pieceS FC20_2_1_6_9 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_4_9_p2 : ((((FC20_2_1_4_0).drop 3).drop 3).take 3).all (fun z₁ => (pieceS FC20_2_1_6_9 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_4_9_p3 : ((((FC20_2_1_4_0).drop 3).drop 3).drop 3).all (fun z₁ => (pieceS FC20_2_1_6_9 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_4_9 : FC20_2_1_4_0.all (fun z₁ => (pieceS FC20_2_1_6_9 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_4_0) 3 k20_2_1_10_4_9_p0 (all_split ((FC20_2_1_4_0).drop 3) 3 k20_2_1_10_4_9_p1 (all_split (((FC20_2_1_4_0).drop 3).drop 3) 3 k20_2_1_10_4_9_p2 (k20_2_1_10_4_9_p3)))
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_4_10 : FC20_2_1_4_0.all (fun z₁ => (pieceS FC20_2_1_6_10 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_4_10_p0 : ((FC20_2_1_4_0).take 3).all (fun z₁ => (pieceS FC20_2_1_6_10 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_4_10_p1 : (((FC20_2_1_4_0).drop 3).take 3).all (fun z₁ => (pieceS FC20_2_1_6_10 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_4_10_p2 : ((((FC20_2_1_4_0).drop 3).drop 3).take 3).all (fun z₁ => (pieceS FC20_2_1_6_10 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_4_10_p3 : ((((FC20_2_1_4_0).drop 3).drop 3).drop 3).all (fun z₁ => (pieceS FC20_2_1_6_10 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_4_10 : FC20_2_1_4_0.all (fun z₁ => (pieceS FC20_2_1_6_10 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_4_0) 3 k20_2_1_10_4_10_p0 (all_split ((FC20_2_1_4_0).drop 3) 3 k20_2_1_10_4_10_p1 (all_split (((FC20_2_1_4_0).drop 3).drop 3) 3 k20_2_1_10_4_10_p2 (k20_2_1_10_4_10_p3)))
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_4_11 : FC20_2_1_4_0.all (fun z₁ => (pieceS FC20_2_1_6_11 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_4_11_p0 : ((FC20_2_1_4_0).take 2).all (fun z₁ => (pieceS FC20_2_1_6_11 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_4_11_p1 : (((FC20_2_1_4_0).drop 2).take 2).all (fun z₁ => (pieceS FC20_2_1_6_11 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_4_11_p2 : ((((FC20_2_1_4_0).drop 2).drop 2).take 2).all (fun z₁ => (pieceS FC20_2_1_6_11 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_4_11_p3 : (((((FC20_2_1_4_0).drop 2).drop 2).drop 2).take 2).all (fun z₁ => (pieceS FC20_2_1_6_11 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_4_11_p4 : (((((FC20_2_1_4_0).drop 2).drop 2).drop 2).drop 2).all (fun z₁ => (pieceS FC20_2_1_6_11 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_4_11 : FC20_2_1_4_0.all (fun z₁ => (pieceS FC20_2_1_6_11 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_4_0) 2 k20_2_1_10_4_11_p0 (all_split ((FC20_2_1_4_0).drop 2) 2 k20_2_1_10_4_11_p1 (all_split (((FC20_2_1_4_0).drop 2).drop 2) 2 k20_2_1_10_4_11_p2 (all_split ((((FC20_2_1_4_0).drop 2).drop 2).drop 2) 2 k20_2_1_10_4_11_p3 (k20_2_1_10_4_11_p4))))
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_4_12 : FC20_2_1_4_0.all (fun z₁ => (pieceS FC20_2_1_6_12 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_4_12_p0 : ((FC20_2_1_4_0).take 2).all (fun z₁ => (pieceS FC20_2_1_6_12 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_4_12_p1 : (((FC20_2_1_4_0).drop 2).take 2).all (fun z₁ => (pieceS FC20_2_1_6_12 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_4_12_p2 : ((((FC20_2_1_4_0).drop 2).drop 2).take 2).all (fun z₁ => (pieceS FC20_2_1_6_12 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_4_12_p3 : (((((FC20_2_1_4_0).drop 2).drop 2).drop 2).take 2).all (fun z₁ => (pieceS FC20_2_1_6_12 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_4_12_p4 : (((((FC20_2_1_4_0).drop 2).drop 2).drop 2).drop 2).all (fun z₁ => (pieceS FC20_2_1_6_12 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_4_12 : FC20_2_1_4_0.all (fun z₁ => (pieceS FC20_2_1_6_12 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_4_0) 2 k20_2_1_10_4_12_p0 (all_split ((FC20_2_1_4_0).drop 2) 2 k20_2_1_10_4_12_p1 (all_split (((FC20_2_1_4_0).drop 2).drop 2) 2 k20_2_1_10_4_12_p2 (all_split ((((FC20_2_1_4_0).drop 2).drop 2).drop 2) 2 k20_2_1_10_4_12_p3 (k20_2_1_10_4_12_p4))))
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_4_13 : FC20_2_1_4_0.all (fun z₁ => (pieceS FC20_2_1_6_13 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_4_13_p0 : ((FC20_2_1_4_0).take 3).all (fun z₁ => (pieceS FC20_2_1_6_13 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_4_13_p1 : (((FC20_2_1_4_0).drop 3).take 3).all (fun z₁ => (pieceS FC20_2_1_6_13 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_4_13_p2 : ((((FC20_2_1_4_0).drop 3).drop 3).take 3).all (fun z₁ => (pieceS FC20_2_1_6_13 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_4_13_p3 : ((((FC20_2_1_4_0).drop 3).drop 3).drop 3).all (fun z₁ => (pieceS FC20_2_1_6_13 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_4_13 : FC20_2_1_4_0.all (fun z₁ => (pieceS FC20_2_1_6_13 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_4_0) 3 k20_2_1_10_4_13_p0 (all_split ((FC20_2_1_4_0).drop 3) 3 k20_2_1_10_4_13_p1 (all_split (((FC20_2_1_4_0).drop 3).drop 3) 3 k20_2_1_10_4_13_p2 (k20_2_1_10_4_13_p3)))
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_4_14 : FC20_2_1_4_1.all (fun z₁ => (pieceS FC20_2_1_6_0 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_4_14_p0 : ((FC20_2_1_4_1).take 4).all (fun z₁ => (pieceS FC20_2_1_6_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_4_14_p1 : (((FC20_2_1_4_1).drop 4).take 4).all (fun z₁ => (pieceS FC20_2_1_6_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_4_14_p2 : (((FC20_2_1_4_1).drop 4).drop 4).all (fun z₁ => (pieceS FC20_2_1_6_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_4_14 : FC20_2_1_4_1.all (fun z₁ => (pieceS FC20_2_1_6_0 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_4_1) 4 k20_2_1_10_4_14_p0 (all_split ((FC20_2_1_4_1).drop 4) 4 k20_2_1_10_4_14_p1 (k20_2_1_10_4_14_p2))
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_4_15 : FC20_2_1_4_1.all (fun z₁ => (pieceS FC20_2_1_6_1 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_4_15_p0 : ((FC20_2_1_4_1).take 3).all (fun z₁ => (pieceS FC20_2_1_6_1 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_4_15_p1 : (((FC20_2_1_4_1).drop 3).take 3).all (fun z₁ => (pieceS FC20_2_1_6_1 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_4_15_p2 : ((((FC20_2_1_4_1).drop 3).drop 3).take 3).all (fun z₁ => (pieceS FC20_2_1_6_1 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_4_15_p3 : ((((FC20_2_1_4_1).drop 3).drop 3).drop 3).all (fun z₁ => (pieceS FC20_2_1_6_1 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_4_15 : FC20_2_1_4_1.all (fun z₁ => (pieceS FC20_2_1_6_1 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_4_1) 3 k20_2_1_10_4_15_p0 (all_split ((FC20_2_1_4_1).drop 3) 3 k20_2_1_10_4_15_p1 (all_split (((FC20_2_1_4_1).drop 3).drop 3) 3 k20_2_1_10_4_15_p2 (k20_2_1_10_4_15_p3)))
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_4_16 : FC20_2_1_4_1.all (fun z₁ => (pieceS FC20_2_1_6_2 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_4_16_p0 : ((FC20_2_1_4_1).take 2).all (fun z₁ => (pieceS FC20_2_1_6_2 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_4_16_p1 : (((FC20_2_1_4_1).drop 2).take 2).all (fun z₁ => (pieceS FC20_2_1_6_2 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_4_16_p2 : ((((FC20_2_1_4_1).drop 2).drop 2).take 2).all (fun z₁ => (pieceS FC20_2_1_6_2 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_4_16_p3 : (((((FC20_2_1_4_1).drop 2).drop 2).drop 2).take 2).all (fun z₁ => (pieceS FC20_2_1_6_2 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_4_16_p4 : (((((FC20_2_1_4_1).drop 2).drop 2).drop 2).drop 2).all (fun z₁ => (pieceS FC20_2_1_6_2 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_4_16 : FC20_2_1_4_1.all (fun z₁ => (pieceS FC20_2_1_6_2 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_4_1) 2 k20_2_1_10_4_16_p0 (all_split ((FC20_2_1_4_1).drop 2) 2 k20_2_1_10_4_16_p1 (all_split (((FC20_2_1_4_1).drop 2).drop 2) 2 k20_2_1_10_4_16_p2 (all_split ((((FC20_2_1_4_1).drop 2).drop 2).drop 2) 2 k20_2_1_10_4_16_p3 (k20_2_1_10_4_16_p4))))
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_4_17 : FC20_2_1_4_1.all (fun z₁ => (pieceS FC20_2_1_6_3 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_4_17_p0 : ((FC20_2_1_4_1).take 2).all (fun z₁ => (pieceS FC20_2_1_6_3 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_4_17_p1 : (((FC20_2_1_4_1).drop 2).take 2).all (fun z₁ => (pieceS FC20_2_1_6_3 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_4_17_p2 : ((((FC20_2_1_4_1).drop 2).drop 2).take 2).all (fun z₁ => (pieceS FC20_2_1_6_3 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_4_17_p3 : (((((FC20_2_1_4_1).drop 2).drop 2).drop 2).take 2).all (fun z₁ => (pieceS FC20_2_1_6_3 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_4_17_p4 : (((((FC20_2_1_4_1).drop 2).drop 2).drop 2).drop 2).all (fun z₁ => (pieceS FC20_2_1_6_3 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_4_17 : FC20_2_1_4_1.all (fun z₁ => (pieceS FC20_2_1_6_3 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_4_1) 2 k20_2_1_10_4_17_p0 (all_split ((FC20_2_1_4_1).drop 2) 2 k20_2_1_10_4_17_p1 (all_split (((FC20_2_1_4_1).drop 2).drop 2) 2 k20_2_1_10_4_17_p2 (all_split ((((FC20_2_1_4_1).drop 2).drop 2).drop 2) 2 k20_2_1_10_4_17_p3 (k20_2_1_10_4_17_p4))))
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_4_18 : FC20_2_1_4_1.all (fun z₁ => (pieceS FC20_2_1_6_4 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_4_18_p0 : ((FC20_2_1_4_1).take 3).all (fun z₁ => (pieceS FC20_2_1_6_4 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_4_18_p1 : (((FC20_2_1_4_1).drop 3).take 3).all (fun z₁ => (pieceS FC20_2_1_6_4 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_4_18_p2 : ((((FC20_2_1_4_1).drop 3).drop 3).take 3).all (fun z₁ => (pieceS FC20_2_1_6_4 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_4_18_p3 : ((((FC20_2_1_4_1).drop 3).drop 3).drop 3).all (fun z₁ => (pieceS FC20_2_1_6_4 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_4_18 : FC20_2_1_4_1.all (fun z₁ => (pieceS FC20_2_1_6_4 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_4_1) 3 k20_2_1_10_4_18_p0 (all_split ((FC20_2_1_4_1).drop 3) 3 k20_2_1_10_4_18_p1 (all_split (((FC20_2_1_4_1).drop 3).drop 3) 3 k20_2_1_10_4_18_p2 (k20_2_1_10_4_18_p3)))
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_4_19 : FC20_2_1_4_1.all (fun z₁ => (pieceS FC20_2_1_6_5 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_4_19_p0 : ((FC20_2_1_4_1).take 4).all (fun z₁ => (pieceS FC20_2_1_6_5 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_4_19_p1 : (((FC20_2_1_4_1).drop 4).take 4).all (fun z₁ => (pieceS FC20_2_1_6_5 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_4_19_p2 : (((FC20_2_1_4_1).drop 4).drop 4).all (fun z₁ => (pieceS FC20_2_1_6_5 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_4_19 : FC20_2_1_4_1.all (fun z₁ => (pieceS FC20_2_1_6_5 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_4_1) 4 k20_2_1_10_4_19_p0 (all_split ((FC20_2_1_4_1).drop 4) 4 k20_2_1_10_4_19_p1 (k20_2_1_10_4_19_p2))
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_4_20 : FC20_2_1_4_1.all (fun z₁ => (pieceS FC20_2_1_6_6 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_4_20_p0 : ((FC20_2_1_4_1).take 2).all (fun z₁ => (pieceS FC20_2_1_6_6 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_4_20_p1 : (((FC20_2_1_4_1).drop 2).take 2).all (fun z₁ => (pieceS FC20_2_1_6_6 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_4_20_p2 : ((((FC20_2_1_4_1).drop 2).drop 2).take 2).all (fun z₁ => (pieceS FC20_2_1_6_6 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_4_20_p3 : (((((FC20_2_1_4_1).drop 2).drop 2).drop 2).take 2).all (fun z₁ => (pieceS FC20_2_1_6_6 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_4_20_p4 : (((((FC20_2_1_4_1).drop 2).drop 2).drop 2).drop 2).all (fun z₁ => (pieceS FC20_2_1_6_6 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_4_20 : FC20_2_1_4_1.all (fun z₁ => (pieceS FC20_2_1_6_6 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_4_1) 2 k20_2_1_10_4_20_p0 (all_split ((FC20_2_1_4_1).drop 2) 2 k20_2_1_10_4_20_p1 (all_split (((FC20_2_1_4_1).drop 2).drop 2) 2 k20_2_1_10_4_20_p2 (all_split ((((FC20_2_1_4_1).drop 2).drop 2).drop 2) 2 k20_2_1_10_4_20_p3 (k20_2_1_10_4_20_p4))))
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_4_21 : FC20_2_1_4_1.all (fun z₁ => (pieceS FC20_2_1_6_7 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_4_21_p0 : ((FC20_2_1_4_1).take 2).all (fun z₁ => (pieceS FC20_2_1_6_7 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_4_21_p1 : (((FC20_2_1_4_1).drop 2).take 2).all (fun z₁ => (pieceS FC20_2_1_6_7 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_4_21_p2 : ((((FC20_2_1_4_1).drop 2).drop 2).take 2).all (fun z₁ => (pieceS FC20_2_1_6_7 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_4_21_p3 : (((((FC20_2_1_4_1).drop 2).drop 2).drop 2).take 2).all (fun z₁ => (pieceS FC20_2_1_6_7 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_4_21_p4 : (((((FC20_2_1_4_1).drop 2).drop 2).drop 2).drop 2).all (fun z₁ => (pieceS FC20_2_1_6_7 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_4_21 : FC20_2_1_4_1.all (fun z₁ => (pieceS FC20_2_1_6_7 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_4_1) 2 k20_2_1_10_4_21_p0 (all_split ((FC20_2_1_4_1).drop 2) 2 k20_2_1_10_4_21_p1 (all_split (((FC20_2_1_4_1).drop 2).drop 2) 2 k20_2_1_10_4_21_p2 (all_split ((((FC20_2_1_4_1).drop 2).drop 2).drop 2) 2 k20_2_1_10_4_21_p3 (k20_2_1_10_4_21_p4))))
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_4_22 : FC20_2_1_4_1.all (fun z₁ => (pieceS FC20_2_1_6_8 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_4_22_p0 : ((FC20_2_1_4_1).take 2).all (fun z₁ => (pieceS FC20_2_1_6_8 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_4_22_p1 : (((FC20_2_1_4_1).drop 2).take 2).all (fun z₁ => (pieceS FC20_2_1_6_8 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_4_22_p2 : ((((FC20_2_1_4_1).drop 2).drop 2).take 2).all (fun z₁ => (pieceS FC20_2_1_6_8 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_4_22_p3 : (((((FC20_2_1_4_1).drop 2).drop 2).drop 2).take 2).all (fun z₁ => (pieceS FC20_2_1_6_8 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_4_22_p4 : (((((FC20_2_1_4_1).drop 2).drop 2).drop 2).drop 2).all (fun z₁ => (pieceS FC20_2_1_6_8 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_4_22 : FC20_2_1_4_1.all (fun z₁ => (pieceS FC20_2_1_6_8 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_4_1) 2 k20_2_1_10_4_22_p0 (all_split ((FC20_2_1_4_1).drop 2) 2 k20_2_1_10_4_22_p1 (all_split (((FC20_2_1_4_1).drop 2).drop 2) 2 k20_2_1_10_4_22_p2 (all_split ((((FC20_2_1_4_1).drop 2).drop 2).drop 2) 2 k20_2_1_10_4_22_p3 (k20_2_1_10_4_22_p4))))
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_4_23 : FC20_2_1_4_1.all (fun z₁ => (pieceS FC20_2_1_6_9 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_4_23_p0 : ((FC20_2_1_4_1).take 3).all (fun z₁ => (pieceS FC20_2_1_6_9 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_4_23_p1 : (((FC20_2_1_4_1).drop 3).take 3).all (fun z₁ => (pieceS FC20_2_1_6_9 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_4_23_p2 : ((((FC20_2_1_4_1).drop 3).drop 3).take 3).all (fun z₁ => (pieceS FC20_2_1_6_9 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_4_23_p3 : ((((FC20_2_1_4_1).drop 3).drop 3).drop 3).all (fun z₁ => (pieceS FC20_2_1_6_9 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_4_23 : FC20_2_1_4_1.all (fun z₁ => (pieceS FC20_2_1_6_9 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_4_1) 3 k20_2_1_10_4_23_p0 (all_split ((FC20_2_1_4_1).drop 3) 3 k20_2_1_10_4_23_p1 (all_split (((FC20_2_1_4_1).drop 3).drop 3) 3 k20_2_1_10_4_23_p2 (k20_2_1_10_4_23_p3)))
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_4_24 : FC20_2_1_4_1.all (fun z₁ => (pieceS FC20_2_1_6_10 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_4_24_p0 : ((FC20_2_1_4_1).take 3).all (fun z₁ => (pieceS FC20_2_1_6_10 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_4_24_p1 : (((FC20_2_1_4_1).drop 3).take 3).all (fun z₁ => (pieceS FC20_2_1_6_10 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_4_24_p2 : ((((FC20_2_1_4_1).drop 3).drop 3).take 3).all (fun z₁ => (pieceS FC20_2_1_6_10 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_4_24_p3 : ((((FC20_2_1_4_1).drop 3).drop 3).drop 3).all (fun z₁ => (pieceS FC20_2_1_6_10 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_4_24 : FC20_2_1_4_1.all (fun z₁ => (pieceS FC20_2_1_6_10 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_4_1) 3 k20_2_1_10_4_24_p0 (all_split ((FC20_2_1_4_1).drop 3) 3 k20_2_1_10_4_24_p1 (all_split (((FC20_2_1_4_1).drop 3).drop 3) 3 k20_2_1_10_4_24_p2 (k20_2_1_10_4_24_p3)))
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_4_25 : FC20_2_1_4_1.all (fun z₁ => (pieceS FC20_2_1_6_11 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_4_25_p0 : ((FC20_2_1_4_1).take 2).all (fun z₁ => (pieceS FC20_2_1_6_11 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_4_25_p1 : (((FC20_2_1_4_1).drop 2).take 2).all (fun z₁ => (pieceS FC20_2_1_6_11 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_4_25_p2 : ((((FC20_2_1_4_1).drop 2).drop 2).take 2).all (fun z₁ => (pieceS FC20_2_1_6_11 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_4_25_p3 : (((((FC20_2_1_4_1).drop 2).drop 2).drop 2).take 2).all (fun z₁ => (pieceS FC20_2_1_6_11 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_4_25_p4 : (((((FC20_2_1_4_1).drop 2).drop 2).drop 2).drop 2).all (fun z₁ => (pieceS FC20_2_1_6_11 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_4_25 : FC20_2_1_4_1.all (fun z₁ => (pieceS FC20_2_1_6_11 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_4_1) 2 k20_2_1_10_4_25_p0 (all_split ((FC20_2_1_4_1).drop 2) 2 k20_2_1_10_4_25_p1 (all_split (((FC20_2_1_4_1).drop 2).drop 2) 2 k20_2_1_10_4_25_p2 (all_split ((((FC20_2_1_4_1).drop 2).drop 2).drop 2) 2 k20_2_1_10_4_25_p3 (k20_2_1_10_4_25_p4))))
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_4_26 : FC20_2_1_4_1.all (fun z₁ => (pieceS FC20_2_1_6_12 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_4_26_p0 : ((FC20_2_1_4_1).take 2).all (fun z₁ => (pieceS FC20_2_1_6_12 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_4_26_p1 : (((FC20_2_1_4_1).drop 2).take 2).all (fun z₁ => (pieceS FC20_2_1_6_12 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_4_26_p2 : ((((FC20_2_1_4_1).drop 2).drop 2).take 2).all (fun z₁ => (pieceS FC20_2_1_6_12 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_4_26_p3 : (((((FC20_2_1_4_1).drop 2).drop 2).drop 2).take 2).all (fun z₁ => (pieceS FC20_2_1_6_12 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_4_26_p4 : (((((FC20_2_1_4_1).drop 2).drop 2).drop 2).drop 2).all (fun z₁ => (pieceS FC20_2_1_6_12 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_4_26 : FC20_2_1_4_1.all (fun z₁ => (pieceS FC20_2_1_6_12 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_4_1) 2 k20_2_1_10_4_26_p0 (all_split ((FC20_2_1_4_1).drop 2) 2 k20_2_1_10_4_26_p1 (all_split (((FC20_2_1_4_1).drop 2).drop 2) 2 k20_2_1_10_4_26_p2 (all_split ((((FC20_2_1_4_1).drop 2).drop 2).drop 2) 2 k20_2_1_10_4_26_p3 (k20_2_1_10_4_26_p4))))
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_4_27 : FC20_2_1_4_1.all (fun z₁ => (pieceS FC20_2_1_6_13 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_4_27_p0 : ((FC20_2_1_4_1).take 3).all (fun z₁ => (pieceS FC20_2_1_6_13 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_4_27_p1 : (((FC20_2_1_4_1).drop 3).take 3).all (fun z₁ => (pieceS FC20_2_1_6_13 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_4_27_p2 : ((((FC20_2_1_4_1).drop 3).drop 3).take 3).all (fun z₁ => (pieceS FC20_2_1_6_13 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_4_27_p3 : ((((FC20_2_1_4_1).drop 3).drop 3).drop 3).all (fun z₁ => (pieceS FC20_2_1_6_13 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_4_27 : FC20_2_1_4_1.all (fun z₁ => (pieceS FC20_2_1_6_13 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_4_1) 3 k20_2_1_10_4_27_p0 (all_split ((FC20_2_1_4_1).drop 3) 3 k20_2_1_10_4_27_p1 (all_split (((FC20_2_1_4_1).drop 3).drop 3) 3 k20_2_1_10_4_27_p2 (k20_2_1_10_4_27_p3)))
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
@@ -1290,19 +2068,39 @@ theorem k20_2_1_10_4_28 : FC20_2_1_4_2.all (fun z₁ => (pieceS FC20_2_1_6_0 z�
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_4_29 : FC20_2_1_4_2.all (fun z₁ => (pieceS FC20_2_1_6_1 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_4_29_p0 : ((FC20_2_1_4_2).take 3).all (fun z₁ => (pieceS FC20_2_1_6_1 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_4_29_p1 : ((FC20_2_1_4_2).drop 3).all (fun z₁ => (pieceS FC20_2_1_6_1 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_4_29 : FC20_2_1_4_2.all (fun z₁ => (pieceS FC20_2_1_6_1 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_4_2) 3 k20_2_1_10_4_29_p0 (k20_2_1_10_4_29_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_4_30 : FC20_2_1_4_2.all (fun z₁ => (pieceS FC20_2_1_6_2 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_4_30_p0 : ((FC20_2_1_4_2).take 2).all (fun z₁ => (pieceS FC20_2_1_6_2 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_4_30_p1 : ((FC20_2_1_4_2).drop 2).all (fun z₁ => (pieceS FC20_2_1_6_2 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_4_30 : FC20_2_1_4_2.all (fun z₁ => (pieceS FC20_2_1_6_2 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_4_2) 2 k20_2_1_10_4_30_p0 (k20_2_1_10_4_30_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_4_31 : FC20_2_1_4_2.all (fun z₁ => (pieceS FC20_2_1_6_3 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_4_31_p0 : ((FC20_2_1_4_2).take 2).all (fun z₁ => (pieceS FC20_2_1_6_3 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_4_31_p1 : ((FC20_2_1_4_2).drop 2).all (fun z₁ => (pieceS FC20_2_1_6_3 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_4_31 : FC20_2_1_4_2.all (fun z₁ => (pieceS FC20_2_1_6_3 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_4_2) 2 k20_2_1_10_4_31_p0 (k20_2_1_10_4_31_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_4_32 : FC20_2_1_4_2.all (fun z₁ => (pieceS FC20_2_1_6_4 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_4_32_p0 : ((FC20_2_1_4_2).take 3).all (fun z₁ => (pieceS FC20_2_1_6_4 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_4_32_p1 : ((FC20_2_1_4_2).drop 3).all (fun z₁ => (pieceS FC20_2_1_6_4 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_4_32 : FC20_2_1_4_2.all (fun z₁ => (pieceS FC20_2_1_6_4 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_4_2) 3 k20_2_1_10_4_32_p0 (k20_2_1_10_4_32_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
@@ -1310,35 +2108,75 @@ theorem k20_2_1_10_4_33 : FC20_2_1_4_2.all (fun z₁ => (pieceS FC20_2_1_6_5 z�
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_4_34 : FC20_2_1_4_2.all (fun z₁ => (pieceS FC20_2_1_6_6 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_4_34_p0 : ((FC20_2_1_4_2).take 2).all (fun z₁ => (pieceS FC20_2_1_6_6 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_4_34_p1 : ((FC20_2_1_4_2).drop 2).all (fun z₁ => (pieceS FC20_2_1_6_6 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_4_34 : FC20_2_1_4_2.all (fun z₁ => (pieceS FC20_2_1_6_6 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_4_2) 2 k20_2_1_10_4_34_p0 (k20_2_1_10_4_34_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_4_35 : FC20_2_1_4_2.all (fun z₁ => (pieceS FC20_2_1_6_7 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_4_35_p0 : ((FC20_2_1_4_2).take 2).all (fun z₁ => (pieceS FC20_2_1_6_7 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_4_35_p1 : ((FC20_2_1_4_2).drop 2).all (fun z₁ => (pieceS FC20_2_1_6_7 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_4_35 : FC20_2_1_4_2.all (fun z₁ => (pieceS FC20_2_1_6_7 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_4_2) 2 k20_2_1_10_4_35_p0 (k20_2_1_10_4_35_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_4_36 : FC20_2_1_4_2.all (fun z₁ => (pieceS FC20_2_1_6_8 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_4_36_p0 : ((FC20_2_1_4_2).take 2).all (fun z₁ => (pieceS FC20_2_1_6_8 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_4_36_p1 : ((FC20_2_1_4_2).drop 2).all (fun z₁ => (pieceS FC20_2_1_6_8 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_4_36 : FC20_2_1_4_2.all (fun z₁ => (pieceS FC20_2_1_6_8 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_4_2) 2 k20_2_1_10_4_36_p0 (k20_2_1_10_4_36_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_4_37 : FC20_2_1_4_2.all (fun z₁ => (pieceS FC20_2_1_6_9 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_4_37_p0 : ((FC20_2_1_4_2).take 3).all (fun z₁ => (pieceS FC20_2_1_6_9 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_4_37_p1 : ((FC20_2_1_4_2).drop 3).all (fun z₁ => (pieceS FC20_2_1_6_9 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_4_37 : FC20_2_1_4_2.all (fun z₁ => (pieceS FC20_2_1_6_9 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_4_2) 3 k20_2_1_10_4_37_p0 (k20_2_1_10_4_37_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_4_38 : FC20_2_1_4_2.all (fun z₁ => (pieceS FC20_2_1_6_10 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_4_38_p0 : ((FC20_2_1_4_2).take 3).all (fun z₁ => (pieceS FC20_2_1_6_10 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_4_38_p1 : ((FC20_2_1_4_2).drop 3).all (fun z₁ => (pieceS FC20_2_1_6_10 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_4_38 : FC20_2_1_4_2.all (fun z₁ => (pieceS FC20_2_1_6_10 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_4_2) 3 k20_2_1_10_4_38_p0 (k20_2_1_10_4_38_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_4_39 : FC20_2_1_4_2.all (fun z₁ => (pieceS FC20_2_1_6_11 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_4_39_p0 : ((FC20_2_1_4_2).take 2).all (fun z₁ => (pieceS FC20_2_1_6_11 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_4_39_p1 : ((FC20_2_1_4_2).drop 2).all (fun z₁ => (pieceS FC20_2_1_6_11 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_4_39 : FC20_2_1_4_2.all (fun z₁ => (pieceS FC20_2_1_6_11 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_4_2) 2 k20_2_1_10_4_39_p0 (k20_2_1_10_4_39_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_4_40 : FC20_2_1_4_2.all (fun z₁ => (pieceS FC20_2_1_6_12 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_4_40_p0 : ((FC20_2_1_4_2).take 2).all (fun z₁ => (pieceS FC20_2_1_6_12 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_4_40_p1 : ((FC20_2_1_4_2).drop 2).all (fun z₁ => (pieceS FC20_2_1_6_12 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_4_40 : FC20_2_1_4_2.all (fun z₁ => (pieceS FC20_2_1_6_12 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_4_2) 2 k20_2_1_10_4_40_p0 (k20_2_1_10_4_40_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_4_41 : FC20_2_1_4_2.all (fun z₁ => (pieceS FC20_2_1_6_13 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_4_41_p0 : ((FC20_2_1_4_2).take 3).all (fun z₁ => (pieceS FC20_2_1_6_13 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_4_41_p1 : ((FC20_2_1_4_2).drop 3).all (fun z₁ => (pieceS FC20_2_1_6_13 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_4_41 : FC20_2_1_4_2.all (fun z₁ => (pieceS FC20_2_1_6_13 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_4_2) 3 k20_2_1_10_4_41_p0 (k20_2_1_10_4_41_p1)
 
 theorem row20_2_1_10_4 : [FC20_2_1_4_0, FC20_2_1_4_1, FC20_2_1_4_2].all (fun a => [FC20_2_1_6_0, FC20_2_1_6_1, FC20_2_1_6_2, FC20_2_1_6_3, FC20_2_1_6_4, FC20_2_1_6_5, FC20_2_1_6_6, FC20_2_1_6_7, FC20_2_1_6_8, FC20_2_1_6_9, FC20_2_1_6_10, FC20_2_1_6_11, FC20_2_1_6_12, FC20_2_1_6_13].all
     (fun b => a.all (fun z₁ => (pieceS b z₁).all (okT ZT20)))) = true := by
@@ -1346,11 +2184,25 @@ theorem row20_2_1_10_4 : [FC20_2_1_4_0, FC20_2_1_4_1, FC20_2_1_4_2].all (fun a =
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_6_0 : FC20_2_1_6_0.all (fun z₁ => (pieceS FC20_2_1_4_0 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_6_0_p0 : ((FC20_2_1_6_0).take 4).all (fun z₁ => (pieceS FC20_2_1_4_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_6_0_p1 : (((FC20_2_1_6_0).drop 4).take 4).all (fun z₁ => (pieceS FC20_2_1_4_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_6_0_p2 : (((FC20_2_1_6_0).drop 4).drop 4).all (fun z₁ => (pieceS FC20_2_1_4_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_6_0 : FC20_2_1_6_0.all (fun z₁ => (pieceS FC20_2_1_4_0 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_6_0) 4 k20_2_1_10_6_0_p0 (all_split ((FC20_2_1_6_0).drop 4) 4 k20_2_1_10_6_0_p1 (k20_2_1_10_6_0_p2))
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_6_1 : FC20_2_1_6_0.all (fun z₁ => (pieceS FC20_2_1_4_1 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_6_1_p0 : ((FC20_2_1_6_0).take 4).all (fun z₁ => (pieceS FC20_2_1_4_1 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_6_1_p1 : (((FC20_2_1_6_0).drop 4).take 4).all (fun z₁ => (pieceS FC20_2_1_4_1 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_6_1_p2 : (((FC20_2_1_6_0).drop 4).drop 4).all (fun z₁ => (pieceS FC20_2_1_4_1 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_6_1 : FC20_2_1_6_0.all (fun z₁ => (pieceS FC20_2_1_4_1 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_6_0) 4 k20_2_1_10_6_1_p0 (all_split ((FC20_2_1_6_0).drop 4) 4 k20_2_1_10_6_1_p1 (k20_2_1_10_6_1_p2))
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
@@ -1358,59 +2210,173 @@ theorem k20_2_1_10_6_2 : FC20_2_1_6_0.all (fun z₁ => (pieceS FC20_2_1_4_2 z₁
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_6_3 : FC20_2_1_6_1.all (fun z₁ => (pieceS FC20_2_1_4_0 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_6_3_p0 : ((FC20_2_1_6_1).take 4).all (fun z₁ => (pieceS FC20_2_1_4_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_6_3_p1 : (((FC20_2_1_6_1).drop 4).take 3).all (fun z₁ => (pieceS FC20_2_1_4_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_6_3_p2 : ((((FC20_2_1_6_1).drop 4).drop 3).take 2).all (fun z₁ => (pieceS FC20_2_1_4_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_6_3_p3 : ((((FC20_2_1_6_1).drop 4).drop 3).drop 2).all (fun z₁ => (pieceS FC20_2_1_4_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_6_3 : FC20_2_1_6_1.all (fun z₁ => (pieceS FC20_2_1_4_0 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_6_1) 4 k20_2_1_10_6_3_p0 (all_split ((FC20_2_1_6_1).drop 4) 3 k20_2_1_10_6_3_p1 (all_split (((FC20_2_1_6_1).drop 4).drop 3) 2 k20_2_1_10_6_3_p2 (k20_2_1_10_6_3_p3)))
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_6_4 : FC20_2_1_6_1.all (fun z₁ => (pieceS FC20_2_1_4_1 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_6_4_p0 : ((FC20_2_1_6_1).take 4).all (fun z₁ => (pieceS FC20_2_1_4_1 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_6_4_p1 : (((FC20_2_1_6_1).drop 4).take 3).all (fun z₁ => (pieceS FC20_2_1_4_1 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_6_4_p2 : ((((FC20_2_1_6_1).drop 4).drop 3).take 2).all (fun z₁ => (pieceS FC20_2_1_4_1 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_6_4_p3 : ((((FC20_2_1_6_1).drop 4).drop 3).drop 2).all (fun z₁ => (pieceS FC20_2_1_4_1 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_6_4 : FC20_2_1_6_1.all (fun z₁ => (pieceS FC20_2_1_4_1 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_6_1) 4 k20_2_1_10_6_4_p0 (all_split ((FC20_2_1_6_1).drop 4) 3 k20_2_1_10_6_4_p1 (all_split (((FC20_2_1_6_1).drop 4).drop 3) 2 k20_2_1_10_6_4_p2 (k20_2_1_10_6_4_p3)))
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_6_5 : FC20_2_1_6_1.all (fun z₁ => (pieceS FC20_2_1_4_2 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_6_5_p0 : ((FC20_2_1_6_1).take 8).all (fun z₁ => (pieceS FC20_2_1_4_2 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_6_5_p1 : ((FC20_2_1_6_1).drop 8).all (fun z₁ => (pieceS FC20_2_1_4_2 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_6_5 : FC20_2_1_6_1.all (fun z₁ => (pieceS FC20_2_1_4_2 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_6_1) 8 k20_2_1_10_6_5_p0 (k20_2_1_10_6_5_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_6_6 : FC20_2_1_6_2.all (fun z₁ => (pieceS FC20_2_1_4_0 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_6_6_p0 : ((FC20_2_1_6_2).take 2).all (fun z₁ => (pieceS FC20_2_1_4_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_6_6_p1 : (((FC20_2_1_6_2).drop 2).take 2).all (fun z₁ => (pieceS FC20_2_1_4_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_6_6_p2 : ((((FC20_2_1_6_2).drop 2).drop 2).take 2).all (fun z₁ => (pieceS FC20_2_1_4_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_6_6_p3 : (((((FC20_2_1_6_2).drop 2).drop 2).drop 2).take 2).all (fun z₁ => (pieceS FC20_2_1_4_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_6_6_p4 : (((((FC20_2_1_6_2).drop 2).drop 2).drop 2).drop 2).all (fun z₁ => (pieceS FC20_2_1_4_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_6_6 : FC20_2_1_6_2.all (fun z₁ => (pieceS FC20_2_1_4_0 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_6_2) 2 k20_2_1_10_6_6_p0 (all_split ((FC20_2_1_6_2).drop 2) 2 k20_2_1_10_6_6_p1 (all_split (((FC20_2_1_6_2).drop 2).drop 2) 2 k20_2_1_10_6_6_p2 (all_split ((((FC20_2_1_6_2).drop 2).drop 2).drop 2) 2 k20_2_1_10_6_6_p3 (k20_2_1_10_6_6_p4))))
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_6_7 : FC20_2_1_6_2.all (fun z₁ => (pieceS FC20_2_1_4_1 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_6_7_p0 : ((FC20_2_1_6_2).take 2).all (fun z₁ => (pieceS FC20_2_1_4_1 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_6_7_p1 : (((FC20_2_1_6_2).drop 2).take 2).all (fun z₁ => (pieceS FC20_2_1_4_1 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_6_7_p2 : ((((FC20_2_1_6_2).drop 2).drop 2).take 2).all (fun z₁ => (pieceS FC20_2_1_4_1 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_6_7_p3 : (((((FC20_2_1_6_2).drop 2).drop 2).drop 2).take 2).all (fun z₁ => (pieceS FC20_2_1_4_1 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_6_7_p4 : (((((FC20_2_1_6_2).drop 2).drop 2).drop 2).drop 2).all (fun z₁ => (pieceS FC20_2_1_4_1 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_6_7 : FC20_2_1_6_2.all (fun z₁ => (pieceS FC20_2_1_4_1 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_6_2) 2 k20_2_1_10_6_7_p0 (all_split ((FC20_2_1_6_2).drop 2) 2 k20_2_1_10_6_7_p1 (all_split (((FC20_2_1_6_2).drop 2).drop 2) 2 k20_2_1_10_6_7_p2 (all_split ((((FC20_2_1_6_2).drop 2).drop 2).drop 2) 2 k20_2_1_10_6_7_p3 (k20_2_1_10_6_7_p4))))
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_6_8 : FC20_2_1_6_2.all (fun z₁ => (pieceS FC20_2_1_4_2 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_6_8_p0 : ((FC20_2_1_6_2).take 6).all (fun z₁ => (pieceS FC20_2_1_4_2 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_6_8_p1 : ((FC20_2_1_6_2).drop 6).all (fun z₁ => (pieceS FC20_2_1_4_2 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_6_8 : FC20_2_1_6_2.all (fun z₁ => (pieceS FC20_2_1_4_2 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_6_2) 6 k20_2_1_10_6_8_p0 (k20_2_1_10_6_8_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_6_9 : FC20_2_1_6_3.all (fun z₁ => (pieceS FC20_2_1_4_0 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_6_9_p0 : ((FC20_2_1_6_3).take 2).all (fun z₁ => (pieceS FC20_2_1_4_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_6_9_p1 : (((FC20_2_1_6_3).drop 2).take 2).all (fun z₁ => (pieceS FC20_2_1_4_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_6_9_p2 : ((((FC20_2_1_6_3).drop 2).drop 2).take 2).all (fun z₁ => (pieceS FC20_2_1_4_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_6_9_p3 : (((((FC20_2_1_6_3).drop 2).drop 2).drop 2).take 2).all (fun z₁ => (pieceS FC20_2_1_4_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_6_9_p4 : (((((FC20_2_1_6_3).drop 2).drop 2).drop 2).drop 2).all (fun z₁ => (pieceS FC20_2_1_4_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_6_9 : FC20_2_1_6_3.all (fun z₁ => (pieceS FC20_2_1_4_0 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_6_3) 2 k20_2_1_10_6_9_p0 (all_split ((FC20_2_1_6_3).drop 2) 2 k20_2_1_10_6_9_p1 (all_split (((FC20_2_1_6_3).drop 2).drop 2) 2 k20_2_1_10_6_9_p2 (all_split ((((FC20_2_1_6_3).drop 2).drop 2).drop 2) 2 k20_2_1_10_6_9_p3 (k20_2_1_10_6_9_p4))))
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_6_10 : FC20_2_1_6_3.all (fun z₁ => (pieceS FC20_2_1_4_1 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_6_10_p0 : ((FC20_2_1_6_3).take 2).all (fun z₁ => (pieceS FC20_2_1_4_1 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_6_10_p1 : (((FC20_2_1_6_3).drop 2).take 2).all (fun z₁ => (pieceS FC20_2_1_4_1 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_6_10_p2 : ((((FC20_2_1_6_3).drop 2).drop 2).take 2).all (fun z₁ => (pieceS FC20_2_1_4_1 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_6_10_p3 : (((((FC20_2_1_6_3).drop 2).drop 2).drop 2).take 2).all (fun z₁ => (pieceS FC20_2_1_4_1 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_6_10_p4 : (((((FC20_2_1_6_3).drop 2).drop 2).drop 2).drop 2).all (fun z₁ => (pieceS FC20_2_1_4_1 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_6_10 : FC20_2_1_6_3.all (fun z₁ => (pieceS FC20_2_1_4_1 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_6_3) 2 k20_2_1_10_6_10_p0 (all_split ((FC20_2_1_6_3).drop 2) 2 k20_2_1_10_6_10_p1 (all_split (((FC20_2_1_6_3).drop 2).drop 2) 2 k20_2_1_10_6_10_p2 (all_split ((((FC20_2_1_6_3).drop 2).drop 2).drop 2) 2 k20_2_1_10_6_10_p3 (k20_2_1_10_6_10_p4))))
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_6_11 : FC20_2_1_6_3.all (fun z₁ => (pieceS FC20_2_1_4_2 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_6_11_p0 : ((FC20_2_1_6_3).take 6).all (fun z₁ => (pieceS FC20_2_1_4_2 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_6_11_p1 : ((FC20_2_1_6_3).drop 6).all (fun z₁ => (pieceS FC20_2_1_4_2 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_6_11 : FC20_2_1_6_3.all (fun z₁ => (pieceS FC20_2_1_4_2 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_6_3) 6 k20_2_1_10_6_11_p0 (k20_2_1_10_6_11_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_6_12 : FC20_2_1_6_4.all (fun z₁ => (pieceS FC20_2_1_4_0 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_6_12_p0 : ((FC20_2_1_6_4).take 2).all (fun z₁ => (pieceS FC20_2_1_4_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_6_12_p1 : (((FC20_2_1_6_4).drop 2).take 2).all (fun z₁ => (pieceS FC20_2_1_4_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_6_12_p2 : ((((FC20_2_1_6_4).drop 2).drop 2).take 2).all (fun z₁ => (pieceS FC20_2_1_4_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_6_12_p3 : ((((FC20_2_1_6_4).drop 2).drop 2).drop 2).all (fun z₁ => (pieceS FC20_2_1_4_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_6_12 : FC20_2_1_6_4.all (fun z₁ => (pieceS FC20_2_1_4_0 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_6_4) 2 k20_2_1_10_6_12_p0 (all_split ((FC20_2_1_6_4).drop 2) 2 k20_2_1_10_6_12_p1 (all_split (((FC20_2_1_6_4).drop 2).drop 2) 2 k20_2_1_10_6_12_p2 (k20_2_1_10_6_12_p3)))
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_6_13 : FC20_2_1_6_4.all (fun z₁ => (pieceS FC20_2_1_4_1 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_6_13_p0 : ((FC20_2_1_6_4).take 2).all (fun z₁ => (pieceS FC20_2_1_4_1 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_6_13_p1 : (((FC20_2_1_6_4).drop 2).take 2).all (fun z₁ => (pieceS FC20_2_1_4_1 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_6_13_p2 : ((((FC20_2_1_6_4).drop 2).drop 2).take 2).all (fun z₁ => (pieceS FC20_2_1_4_1 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_6_13_p3 : ((((FC20_2_1_6_4).drop 2).drop 2).drop 2).all (fun z₁ => (pieceS FC20_2_1_4_1 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_6_13 : FC20_2_1_6_4.all (fun z₁ => (pieceS FC20_2_1_4_1 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_6_4) 2 k20_2_1_10_6_13_p0 (all_split ((FC20_2_1_6_4).drop 2) 2 k20_2_1_10_6_13_p1 (all_split (((FC20_2_1_6_4).drop 2).drop 2) 2 k20_2_1_10_6_13_p2 (k20_2_1_10_6_13_p3)))
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_6_14 : FC20_2_1_6_4.all (fun z₁ => (pieceS FC20_2_1_4_2 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_6_14_p0 : ((FC20_2_1_6_4).take 6).all (fun z₁ => (pieceS FC20_2_1_4_2 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_6_14_p1 : ((FC20_2_1_6_4).drop 6).all (fun z₁ => (pieceS FC20_2_1_4_2 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_6_14 : FC20_2_1_6_4.all (fun z₁ => (pieceS FC20_2_1_4_2 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_6_4) 6 k20_2_1_10_6_14_p0 (k20_2_1_10_6_14_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_6_15 : FC20_2_1_6_5.all (fun z₁ => (pieceS FC20_2_1_4_0 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_6_15_p0 : ((FC20_2_1_6_5).take 4).all (fun z₁ => (pieceS FC20_2_1_4_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_6_15_p1 : (((FC20_2_1_6_5).drop 4).take 4).all (fun z₁ => (pieceS FC20_2_1_4_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_6_15_p2 : (((FC20_2_1_6_5).drop 4).drop 4).all (fun z₁ => (pieceS FC20_2_1_4_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_6_15 : FC20_2_1_6_5.all (fun z₁ => (pieceS FC20_2_1_4_0 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_6_5) 4 k20_2_1_10_6_15_p0 (all_split ((FC20_2_1_6_5).drop 4) 4 k20_2_1_10_6_15_p1 (k20_2_1_10_6_15_p2))
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_6_16 : FC20_2_1_6_5.all (fun z₁ => (pieceS FC20_2_1_4_1 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_6_16_p0 : ((FC20_2_1_6_5).take 4).all (fun z₁ => (pieceS FC20_2_1_4_1 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_6_16_p1 : (((FC20_2_1_6_5).drop 4).take 4).all (fun z₁ => (pieceS FC20_2_1_4_1 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_6_16_p2 : (((FC20_2_1_6_5).drop 4).drop 4).all (fun z₁ => (pieceS FC20_2_1_4_1 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_6_16 : FC20_2_1_6_5.all (fun z₁ => (pieceS FC20_2_1_4_1 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_6_5) 4 k20_2_1_10_6_16_p0 (all_split ((FC20_2_1_6_5).drop 4) 4 k20_2_1_10_6_16_p1 (k20_2_1_10_6_16_p2))
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
@@ -1418,99 +2384,295 @@ theorem k20_2_1_10_6_17 : FC20_2_1_6_5.all (fun z₁ => (pieceS FC20_2_1_4_2 z�
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_6_18 : FC20_2_1_6_6.all (fun z₁ => (pieceS FC20_2_1_4_0 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_6_18_p0 : ((FC20_2_1_6_6).take 3).all (fun z₁ => (pieceS FC20_2_1_4_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_6_18_p1 : (((FC20_2_1_6_6).drop 3).take 2).all (fun z₁ => (pieceS FC20_2_1_4_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_6_18_p2 : ((((FC20_2_1_6_6).drop 3).drop 2).take 2).all (fun z₁ => (pieceS FC20_2_1_4_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_6_18_p3 : (((((FC20_2_1_6_6).drop 3).drop 2).drop 2).take 2).all (fun z₁ => (pieceS FC20_2_1_4_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_6_18_p4 : (((((FC20_2_1_6_6).drop 3).drop 2).drop 2).drop 2).all (fun z₁ => (pieceS FC20_2_1_4_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_6_18 : FC20_2_1_6_6.all (fun z₁ => (pieceS FC20_2_1_4_0 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_6_6) 3 k20_2_1_10_6_18_p0 (all_split ((FC20_2_1_6_6).drop 3) 2 k20_2_1_10_6_18_p1 (all_split (((FC20_2_1_6_6).drop 3).drop 2) 2 k20_2_1_10_6_18_p2 (all_split ((((FC20_2_1_6_6).drop 3).drop 2).drop 2) 2 k20_2_1_10_6_18_p3 (k20_2_1_10_6_18_p4))))
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_6_19 : FC20_2_1_6_6.all (fun z₁ => (pieceS FC20_2_1_4_1 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_6_19_p0 : ((FC20_2_1_6_6).take 3).all (fun z₁ => (pieceS FC20_2_1_4_1 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_6_19_p1 : (((FC20_2_1_6_6).drop 3).take 2).all (fun z₁ => (pieceS FC20_2_1_4_1 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_6_19_p2 : ((((FC20_2_1_6_6).drop 3).drop 2).take 2).all (fun z₁ => (pieceS FC20_2_1_4_1 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_6_19_p3 : (((((FC20_2_1_6_6).drop 3).drop 2).drop 2).take 2).all (fun z₁ => (pieceS FC20_2_1_4_1 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_6_19_p4 : (((((FC20_2_1_6_6).drop 3).drop 2).drop 2).drop 2).all (fun z₁ => (pieceS FC20_2_1_4_1 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_6_19 : FC20_2_1_6_6.all (fun z₁ => (pieceS FC20_2_1_4_1 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_6_6) 3 k20_2_1_10_6_19_p0 (all_split ((FC20_2_1_6_6).drop 3) 2 k20_2_1_10_6_19_p1 (all_split (((FC20_2_1_6_6).drop 3).drop 2) 2 k20_2_1_10_6_19_p2 (all_split ((((FC20_2_1_6_6).drop 3).drop 2).drop 2) 2 k20_2_1_10_6_19_p3 (k20_2_1_10_6_19_p4))))
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_6_20 : FC20_2_1_6_6.all (fun z₁ => (pieceS FC20_2_1_4_2 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_6_20_p0 : ((FC20_2_1_6_6).take 7).all (fun z₁ => (pieceS FC20_2_1_4_2 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_6_20_p1 : ((FC20_2_1_6_6).drop 7).all (fun z₁ => (pieceS FC20_2_1_4_2 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_6_20 : FC20_2_1_6_6.all (fun z₁ => (pieceS FC20_2_1_4_2 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_6_6) 7 k20_2_1_10_6_20_p0 (k20_2_1_10_6_20_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_6_21 : FC20_2_1_6_7.all (fun z₁ => (pieceS FC20_2_1_4_0 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_6_21_p0 : ((FC20_2_1_6_7).take 2).all (fun z₁ => (pieceS FC20_2_1_4_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_6_21_p1 : (((FC20_2_1_6_7).drop 2).take 2).all (fun z₁ => (pieceS FC20_2_1_4_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_6_21_p2 : ((((FC20_2_1_6_7).drop 2).drop 2).take 2).all (fun z₁ => (pieceS FC20_2_1_4_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_6_21_p3 : (((((FC20_2_1_6_7).drop 2).drop 2).drop 2).take 2).all (fun z₁ => (pieceS FC20_2_1_4_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_6_21_p4 : (((((FC20_2_1_6_7).drop 2).drop 2).drop 2).drop 2).all (fun z₁ => (pieceS FC20_2_1_4_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_6_21 : FC20_2_1_6_7.all (fun z₁ => (pieceS FC20_2_1_4_0 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_6_7) 2 k20_2_1_10_6_21_p0 (all_split ((FC20_2_1_6_7).drop 2) 2 k20_2_1_10_6_21_p1 (all_split (((FC20_2_1_6_7).drop 2).drop 2) 2 k20_2_1_10_6_21_p2 (all_split ((((FC20_2_1_6_7).drop 2).drop 2).drop 2) 2 k20_2_1_10_6_21_p3 (k20_2_1_10_6_21_p4))))
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_6_22 : FC20_2_1_6_7.all (fun z₁ => (pieceS FC20_2_1_4_1 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_6_22_p0 : ((FC20_2_1_6_7).take 2).all (fun z₁ => (pieceS FC20_2_1_4_1 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_6_22_p1 : (((FC20_2_1_6_7).drop 2).take 2).all (fun z₁ => (pieceS FC20_2_1_4_1 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_6_22_p2 : ((((FC20_2_1_6_7).drop 2).drop 2).take 2).all (fun z₁ => (pieceS FC20_2_1_4_1 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_6_22_p3 : (((((FC20_2_1_6_7).drop 2).drop 2).drop 2).take 2).all (fun z₁ => (pieceS FC20_2_1_4_1 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_6_22_p4 : (((((FC20_2_1_6_7).drop 2).drop 2).drop 2).drop 2).all (fun z₁ => (pieceS FC20_2_1_4_1 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_6_22 : FC20_2_1_6_7.all (fun z₁ => (pieceS FC20_2_1_4_1 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_6_7) 2 k20_2_1_10_6_22_p0 (all_split ((FC20_2_1_6_7).drop 2) 2 k20_2_1_10_6_22_p1 (all_split (((FC20_2_1_6_7).drop 2).drop 2) 2 k20_2_1_10_6_22_p2 (all_split ((((FC20_2_1_6_7).drop 2).drop 2).drop 2) 2 k20_2_1_10_6_22_p3 (k20_2_1_10_6_22_p4))))
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_6_23 : FC20_2_1_6_7.all (fun z₁ => (pieceS FC20_2_1_4_2 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_6_23_p0 : ((FC20_2_1_6_7).take 6).all (fun z₁ => (pieceS FC20_2_1_4_2 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_6_23_p1 : ((FC20_2_1_6_7).drop 6).all (fun z₁ => (pieceS FC20_2_1_4_2 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_6_23 : FC20_2_1_6_7.all (fun z₁ => (pieceS FC20_2_1_4_2 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_6_7) 6 k20_2_1_10_6_23_p0 (k20_2_1_10_6_23_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_6_24 : FC20_2_1_6_8.all (fun z₁ => (pieceS FC20_2_1_4_0 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_6_24_p0 : ((FC20_2_1_6_8).take 2).all (fun z₁ => (pieceS FC20_2_1_4_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_6_24_p1 : (((FC20_2_1_6_8).drop 2).take 2).all (fun z₁ => (pieceS FC20_2_1_4_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_6_24_p2 : ((((FC20_2_1_6_8).drop 2).drop 2).take 2).all (fun z₁ => (pieceS FC20_2_1_4_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_6_24_p3 : (((((FC20_2_1_6_8).drop 2).drop 2).drop 2).take 2).all (fun z₁ => (pieceS FC20_2_1_4_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_6_24_p4 : (((((FC20_2_1_6_8).drop 2).drop 2).drop 2).drop 2).all (fun z₁ => (pieceS FC20_2_1_4_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_6_24 : FC20_2_1_6_8.all (fun z₁ => (pieceS FC20_2_1_4_0 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_6_8) 2 k20_2_1_10_6_24_p0 (all_split ((FC20_2_1_6_8).drop 2) 2 k20_2_1_10_6_24_p1 (all_split (((FC20_2_1_6_8).drop 2).drop 2) 2 k20_2_1_10_6_24_p2 (all_split ((((FC20_2_1_6_8).drop 2).drop 2).drop 2) 2 k20_2_1_10_6_24_p3 (k20_2_1_10_6_24_p4))))
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_6_25 : FC20_2_1_6_8.all (fun z₁ => (pieceS FC20_2_1_4_1 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_6_25_p0 : ((FC20_2_1_6_8).take 2).all (fun z₁ => (pieceS FC20_2_1_4_1 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_6_25_p1 : (((FC20_2_1_6_8).drop 2).take 2).all (fun z₁ => (pieceS FC20_2_1_4_1 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_6_25_p2 : ((((FC20_2_1_6_8).drop 2).drop 2).take 2).all (fun z₁ => (pieceS FC20_2_1_4_1 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_6_25_p3 : (((((FC20_2_1_6_8).drop 2).drop 2).drop 2).take 2).all (fun z₁ => (pieceS FC20_2_1_4_1 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_6_25_p4 : (((((FC20_2_1_6_8).drop 2).drop 2).drop 2).drop 2).all (fun z₁ => (pieceS FC20_2_1_4_1 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_6_25 : FC20_2_1_6_8.all (fun z₁ => (pieceS FC20_2_1_4_1 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_6_8) 2 k20_2_1_10_6_25_p0 (all_split ((FC20_2_1_6_8).drop 2) 2 k20_2_1_10_6_25_p1 (all_split (((FC20_2_1_6_8).drop 2).drop 2) 2 k20_2_1_10_6_25_p2 (all_split ((((FC20_2_1_6_8).drop 2).drop 2).drop 2) 2 k20_2_1_10_6_25_p3 (k20_2_1_10_6_25_p4))))
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_6_26 : FC20_2_1_6_8.all (fun z₁ => (pieceS FC20_2_1_4_2 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_6_26_p0 : ((FC20_2_1_6_8).take 6).all (fun z₁ => (pieceS FC20_2_1_4_2 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_6_26_p1 : ((FC20_2_1_6_8).drop 6).all (fun z₁ => (pieceS FC20_2_1_4_2 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_6_26 : FC20_2_1_6_8.all (fun z₁ => (pieceS FC20_2_1_4_2 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_6_8) 6 k20_2_1_10_6_26_p0 (k20_2_1_10_6_26_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_6_27 : FC20_2_1_6_9.all (fun z₁ => (pieceS FC20_2_1_4_0 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_6_27_p0 : ((FC20_2_1_6_9).take 2).all (fun z₁ => (pieceS FC20_2_1_4_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_6_27_p1 : (((FC20_2_1_6_9).drop 2).take 4).all (fun z₁ => (pieceS FC20_2_1_4_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_6_27_p2 : (((FC20_2_1_6_9).drop 2).drop 4).all (fun z₁ => (pieceS FC20_2_1_4_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_6_27 : FC20_2_1_6_9.all (fun z₁ => (pieceS FC20_2_1_4_0 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_6_9) 2 k20_2_1_10_6_27_p0 (all_split ((FC20_2_1_6_9).drop 2) 4 k20_2_1_10_6_27_p1 (k20_2_1_10_6_27_p2))
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_6_28 : FC20_2_1_6_9.all (fun z₁ => (pieceS FC20_2_1_4_1 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_6_28_p0 : ((FC20_2_1_6_9).take 2).all (fun z₁ => (pieceS FC20_2_1_4_1 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_6_28_p1 : (((FC20_2_1_6_9).drop 2).take 4).all (fun z₁ => (pieceS FC20_2_1_4_1 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_6_28_p2 : (((FC20_2_1_6_9).drop 2).drop 4).all (fun z₁ => (pieceS FC20_2_1_4_1 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_6_28 : FC20_2_1_6_9.all (fun z₁ => (pieceS FC20_2_1_4_1 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_6_9) 2 k20_2_1_10_6_28_p0 (all_split ((FC20_2_1_6_9).drop 2) 4 k20_2_1_10_6_28_p1 (k20_2_1_10_6_28_p2))
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_6_29 : FC20_2_1_6_9.all (fun z₁ => (pieceS FC20_2_1_4_2 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_6_29_p0 : ((FC20_2_1_6_9).take 9).all (fun z₁ => (pieceS FC20_2_1_4_2 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_6_29_p1 : ((FC20_2_1_6_9).drop 9).all (fun z₁ => (pieceS FC20_2_1_4_2 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_6_29 : FC20_2_1_6_9.all (fun z₁ => (pieceS FC20_2_1_4_2 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_6_9) 9 k20_2_1_10_6_29_p0 (k20_2_1_10_6_29_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_6_30 : FC20_2_1_6_10.all (fun z₁ => (pieceS FC20_2_1_4_0 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_6_30_p0 : ((FC20_2_1_6_10).take 4).all (fun z₁ => (pieceS FC20_2_1_4_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_6_30_p1 : (((FC20_2_1_6_10).drop 4).take 4).all (fun z₁ => (pieceS FC20_2_1_4_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_6_30_p2 : (((FC20_2_1_6_10).drop 4).drop 4).all (fun z₁ => (pieceS FC20_2_1_4_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_6_30 : FC20_2_1_6_10.all (fun z₁ => (pieceS FC20_2_1_4_0 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_6_10) 4 k20_2_1_10_6_30_p0 (all_split ((FC20_2_1_6_10).drop 4) 4 k20_2_1_10_6_30_p1 (k20_2_1_10_6_30_p2))
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_6_31 : FC20_2_1_6_10.all (fun z₁ => (pieceS FC20_2_1_4_1 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_6_31_p0 : ((FC20_2_1_6_10).take 4).all (fun z₁ => (pieceS FC20_2_1_4_1 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_6_31_p1 : (((FC20_2_1_6_10).drop 4).take 4).all (fun z₁ => (pieceS FC20_2_1_4_1 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_6_31_p2 : (((FC20_2_1_6_10).drop 4).drop 4).all (fun z₁ => (pieceS FC20_2_1_4_1 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_6_31 : FC20_2_1_6_10.all (fun z₁ => (pieceS FC20_2_1_4_1 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_6_10) 4 k20_2_1_10_6_31_p0 (all_split ((FC20_2_1_6_10).drop 4) 4 k20_2_1_10_6_31_p1 (k20_2_1_10_6_31_p2))
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_6_32 : FC20_2_1_6_10.all (fun z₁ => (pieceS FC20_2_1_4_2 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_6_32_p0 : ((FC20_2_1_6_10).take 9).all (fun z₁ => (pieceS FC20_2_1_4_2 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_6_32_p1 : ((FC20_2_1_6_10).drop 9).all (fun z₁ => (pieceS FC20_2_1_4_2 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_6_32 : FC20_2_1_6_10.all (fun z₁ => (pieceS FC20_2_1_4_2 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_6_10) 9 k20_2_1_10_6_32_p0 (k20_2_1_10_6_32_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_6_33 : FC20_2_1_6_11.all (fun z₁ => (pieceS FC20_2_1_4_0 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_6_33_p0 : ((FC20_2_1_6_11).take 2).all (fun z₁ => (pieceS FC20_2_1_4_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_6_33_p1 : (((FC20_2_1_6_11).drop 2).take 2).all (fun z₁ => (pieceS FC20_2_1_4_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_6_33_p2 : ((((FC20_2_1_6_11).drop 2).drop 2).take 2).all (fun z₁ => (pieceS FC20_2_1_4_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_6_33_p3 : (((((FC20_2_1_6_11).drop 2).drop 2).drop 2).take 2).all (fun z₁ => (pieceS FC20_2_1_4_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_6_33_p4 : (((((FC20_2_1_6_11).drop 2).drop 2).drop 2).drop 2).all (fun z₁ => (pieceS FC20_2_1_4_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_6_33 : FC20_2_1_6_11.all (fun z₁ => (pieceS FC20_2_1_4_0 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_6_11) 2 k20_2_1_10_6_33_p0 (all_split ((FC20_2_1_6_11).drop 2) 2 k20_2_1_10_6_33_p1 (all_split (((FC20_2_1_6_11).drop 2).drop 2) 2 k20_2_1_10_6_33_p2 (all_split ((((FC20_2_1_6_11).drop 2).drop 2).drop 2) 2 k20_2_1_10_6_33_p3 (k20_2_1_10_6_33_p4))))
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_6_34 : FC20_2_1_6_11.all (fun z₁ => (pieceS FC20_2_1_4_1 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_6_34_p0 : ((FC20_2_1_6_11).take 2).all (fun z₁ => (pieceS FC20_2_1_4_1 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_6_34_p1 : (((FC20_2_1_6_11).drop 2).take 2).all (fun z₁ => (pieceS FC20_2_1_4_1 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_6_34_p2 : ((((FC20_2_1_6_11).drop 2).drop 2).take 2).all (fun z₁ => (pieceS FC20_2_1_4_1 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_6_34_p3 : (((((FC20_2_1_6_11).drop 2).drop 2).drop 2).take 2).all (fun z₁ => (pieceS FC20_2_1_4_1 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_6_34_p4 : (((((FC20_2_1_6_11).drop 2).drop 2).drop 2).drop 2).all (fun z₁ => (pieceS FC20_2_1_4_1 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_6_34 : FC20_2_1_6_11.all (fun z₁ => (pieceS FC20_2_1_4_1 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_6_11) 2 k20_2_1_10_6_34_p0 (all_split ((FC20_2_1_6_11).drop 2) 2 k20_2_1_10_6_34_p1 (all_split (((FC20_2_1_6_11).drop 2).drop 2) 2 k20_2_1_10_6_34_p2 (all_split ((((FC20_2_1_6_11).drop 2).drop 2).drop 2) 2 k20_2_1_10_6_34_p3 (k20_2_1_10_6_34_p4))))
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_6_35 : FC20_2_1_6_11.all (fun z₁ => (pieceS FC20_2_1_4_2 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_6_35_p0 : ((FC20_2_1_6_11).take 6).all (fun z₁ => (pieceS FC20_2_1_4_2 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_6_35_p1 : ((FC20_2_1_6_11).drop 6).all (fun z₁ => (pieceS FC20_2_1_4_2 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_6_35 : FC20_2_1_6_11.all (fun z₁ => (pieceS FC20_2_1_4_2 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_6_11) 6 k20_2_1_10_6_35_p0 (k20_2_1_10_6_35_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_6_36 : FC20_2_1_6_12.all (fun z₁ => (pieceS FC20_2_1_4_0 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_6_36_p0 : ((FC20_2_1_6_12).take 2).all (fun z₁ => (pieceS FC20_2_1_4_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_6_36_p1 : (((FC20_2_1_6_12).drop 2).take 2).all (fun z₁ => (pieceS FC20_2_1_4_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_6_36_p2 : ((((FC20_2_1_6_12).drop 2).drop 2).take 2).all (fun z₁ => (pieceS FC20_2_1_4_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_6_36_p3 : (((((FC20_2_1_6_12).drop 2).drop 2).drop 2).take 2).all (fun z₁ => (pieceS FC20_2_1_4_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_6_36_p4 : (((((FC20_2_1_6_12).drop 2).drop 2).drop 2).drop 2).all (fun z₁ => (pieceS FC20_2_1_4_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_6_36 : FC20_2_1_6_12.all (fun z₁ => (pieceS FC20_2_1_4_0 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_6_12) 2 k20_2_1_10_6_36_p0 (all_split ((FC20_2_1_6_12).drop 2) 2 k20_2_1_10_6_36_p1 (all_split (((FC20_2_1_6_12).drop 2).drop 2) 2 k20_2_1_10_6_36_p2 (all_split ((((FC20_2_1_6_12).drop 2).drop 2).drop 2) 2 k20_2_1_10_6_36_p3 (k20_2_1_10_6_36_p4))))
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_6_37 : FC20_2_1_6_12.all (fun z₁ => (pieceS FC20_2_1_4_1 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_6_37_p0 : ((FC20_2_1_6_12).take 2).all (fun z₁ => (pieceS FC20_2_1_4_1 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_6_37_p1 : (((FC20_2_1_6_12).drop 2).take 2).all (fun z₁ => (pieceS FC20_2_1_4_1 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_6_37_p2 : ((((FC20_2_1_6_12).drop 2).drop 2).take 2).all (fun z₁ => (pieceS FC20_2_1_4_1 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_6_37_p3 : (((((FC20_2_1_6_12).drop 2).drop 2).drop 2).take 2).all (fun z₁ => (pieceS FC20_2_1_4_1 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_6_37_p4 : (((((FC20_2_1_6_12).drop 2).drop 2).drop 2).drop 2).all (fun z₁ => (pieceS FC20_2_1_4_1 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_6_37 : FC20_2_1_6_12.all (fun z₁ => (pieceS FC20_2_1_4_1 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_6_12) 2 k20_2_1_10_6_37_p0 (all_split ((FC20_2_1_6_12).drop 2) 2 k20_2_1_10_6_37_p1 (all_split (((FC20_2_1_6_12).drop 2).drop 2) 2 k20_2_1_10_6_37_p2 (all_split ((((FC20_2_1_6_12).drop 2).drop 2).drop 2) 2 k20_2_1_10_6_37_p3 (k20_2_1_10_6_37_p4))))
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_6_38 : FC20_2_1_6_12.all (fun z₁ => (pieceS FC20_2_1_4_2 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_6_38_p0 : ((FC20_2_1_6_12).take 6).all (fun z₁ => (pieceS FC20_2_1_4_2 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_6_38_p1 : ((FC20_2_1_6_12).drop 6).all (fun z₁ => (pieceS FC20_2_1_4_2 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_6_38 : FC20_2_1_6_12.all (fun z₁ => (pieceS FC20_2_1_4_2 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_6_12) 6 k20_2_1_10_6_38_p0 (k20_2_1_10_6_38_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_6_39 : FC20_2_1_6_13.all (fun z₁ => (pieceS FC20_2_1_4_0 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_6_39_p0 : ((FC20_2_1_6_13).take 2).all (fun z₁ => (pieceS FC20_2_1_4_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_6_39_p1 : (((FC20_2_1_6_13).drop 2).take 2).all (fun z₁ => (pieceS FC20_2_1_4_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_6_39_p2 : ((((FC20_2_1_6_13).drop 2).drop 2).take 2).all (fun z₁ => (pieceS FC20_2_1_4_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_6_39_p3 : ((((FC20_2_1_6_13).drop 2).drop 2).drop 2).all (fun z₁ => (pieceS FC20_2_1_4_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_6_39 : FC20_2_1_6_13.all (fun z₁ => (pieceS FC20_2_1_4_0 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_6_13) 2 k20_2_1_10_6_39_p0 (all_split ((FC20_2_1_6_13).drop 2) 2 k20_2_1_10_6_39_p1 (all_split (((FC20_2_1_6_13).drop 2).drop 2) 2 k20_2_1_10_6_39_p2 (k20_2_1_10_6_39_p3)))
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_6_40 : FC20_2_1_6_13.all (fun z₁ => (pieceS FC20_2_1_4_1 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_6_40_p0 : ((FC20_2_1_6_13).take 2).all (fun z₁ => (pieceS FC20_2_1_4_1 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_6_40_p1 : (((FC20_2_1_6_13).drop 2).take 2).all (fun z₁ => (pieceS FC20_2_1_4_1 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_6_40_p2 : ((((FC20_2_1_6_13).drop 2).drop 2).take 2).all (fun z₁ => (pieceS FC20_2_1_4_1 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_6_40_p3 : ((((FC20_2_1_6_13).drop 2).drop 2).drop 2).all (fun z₁ => (pieceS FC20_2_1_4_1 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_6_40 : FC20_2_1_6_13.all (fun z₁ => (pieceS FC20_2_1_4_1 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_6_13) 2 k20_2_1_10_6_40_p0 (all_split ((FC20_2_1_6_13).drop 2) 2 k20_2_1_10_6_40_p1 (all_split (((FC20_2_1_6_13).drop 2).drop 2) 2 k20_2_1_10_6_40_p2 (k20_2_1_10_6_40_p3)))
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_6_41 : FC20_2_1_6_13.all (fun z₁ => (pieceS FC20_2_1_4_2 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_6_41_p0 : ((FC20_2_1_6_13).take 6).all (fun z₁ => (pieceS FC20_2_1_4_2 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_6_41_p1 : ((FC20_2_1_6_13).drop 6).all (fun z₁ => (pieceS FC20_2_1_4_2 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_6_41 : FC20_2_1_6_13.all (fun z₁ => (pieceS FC20_2_1_4_2 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_6_13) 6 k20_2_1_10_6_41_p0 (k20_2_1_10_6_41_p1)
 
 theorem row20_2_1_10_6 : [FC20_2_1_6_0, FC20_2_1_6_1, FC20_2_1_6_2, FC20_2_1_6_3, FC20_2_1_6_4, FC20_2_1_6_5, FC20_2_1_6_6, FC20_2_1_6_7, FC20_2_1_6_8, FC20_2_1_6_9, FC20_2_1_6_10, FC20_2_1_6_11, FC20_2_1_6_12, FC20_2_1_6_13].all (fun a => [FC20_2_1_4_0, FC20_2_1_4_1, FC20_2_1_4_2].all
     (fun b => a.all (fun z₁ => (pieceS b z₁).all (okT ZT20)))) = true := by
@@ -1518,7 +2680,12 @@ theorem row20_2_1_10_6 : [FC20_2_1_6_0, FC20_2_1_6_1, FC20_2_1_6_2, FC20_2_1_6_3
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_8_0 : FC20_2_1_8_0_0.all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_8_0_p0 : ((FC20_2_1_8_0_0).take 8).all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_8_0_p1 : ((FC20_2_1_8_0_0).drop 8).all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_8_0 : FC20_2_1_8_0_0.all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_8_0_0) 8 k20_2_1_10_8_0_p0 (k20_2_1_10_8_0_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
@@ -1526,7 +2693,12 @@ theorem k20_2_1_10_8_1 : FC20_2_1_8_0_1.all (fun z₁ => (pieceS FC20_2_1_2_0 z�
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_8_2 : FC20_2_1_8_0_2.all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_8_2_p0 : ((FC20_2_1_8_0_2).take 9).all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_8_2_p1 : ((FC20_2_1_8_0_2).drop 9).all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_8_2 : FC20_2_1_8_0_2.all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_8_0_2) 9 k20_2_1_10_8_2_p0 (k20_2_1_10_8_2_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
@@ -1538,7 +2710,12 @@ theorem k20_2_1_10_8_4 : FC20_2_1_8_0_4.all (fun z₁ => (pieceS FC20_2_1_2_0 z�
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_8_5 : FC20_2_1_8_1_0.all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_8_5_p0 : ((FC20_2_1_8_1_0).take 8).all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_8_5_p1 : ((FC20_2_1_8_1_0).drop 8).all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_8_5 : FC20_2_1_8_1_0.all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_8_1_0) 8 k20_2_1_10_8_5_p0 (k20_2_1_10_8_5_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
@@ -1546,7 +2723,12 @@ theorem k20_2_1_10_8_6 : FC20_2_1_8_1_1.all (fun z₁ => (pieceS FC20_2_1_2_0 z�
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_8_7 : FC20_2_1_8_1_2.all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_8_7_p0 : ((FC20_2_1_8_1_2).take 8).all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_8_7_p1 : ((FC20_2_1_8_1_2).drop 8).all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_8_7 : FC20_2_1_8_1_2.all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_8_1_2) 8 k20_2_1_10_8_7_p0 (k20_2_1_10_8_7_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
@@ -1554,7 +2736,12 @@ theorem k20_2_1_10_8_8 : FC20_2_1_8_1_3.all (fun z₁ => (pieceS FC20_2_1_2_0 z�
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_8_9 : FC20_2_1_8_2_0.all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_8_9_p0 : ((FC20_2_1_8_2_0).take 8).all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_8_9_p1 : ((FC20_2_1_8_2_0).drop 8).all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_8_9 : FC20_2_1_8_2_0.all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_8_2_0) 8 k20_2_1_10_8_9_p0 (k20_2_1_10_8_9_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
@@ -1562,7 +2749,12 @@ theorem k20_2_1_10_8_10 : FC20_2_1_8_2_1.all (fun z₁ => (pieceS FC20_2_1_2_0 z
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_8_11 : FC20_2_1_8_2_2.all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_8_11_p0 : ((FC20_2_1_8_2_2).take 8).all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_8_11_p1 : ((FC20_2_1_8_2_2).drop 8).all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_8_11 : FC20_2_1_8_2_2.all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_8_2_2) 8 k20_2_1_10_8_11_p0 (k20_2_1_10_8_11_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
@@ -1570,19 +2762,39 @@ theorem k20_2_1_10_8_12 : FC20_2_1_8_2_3.all (fun z₁ => (pieceS FC20_2_1_2_0 z
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_8_13 : FC20_2_1_8_3_0.all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_8_13_p0 : ((FC20_2_1_8_3_0).take 8).all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_8_13_p1 : ((FC20_2_1_8_3_0).drop 8).all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_8_13 : FC20_2_1_8_3_0.all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_8_3_0) 8 k20_2_1_10_8_13_p0 (k20_2_1_10_8_13_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_8_14 : FC20_2_1_8_3_1.all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_8_14_p0 : ((FC20_2_1_8_3_1).take 6).all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_8_14_p1 : ((FC20_2_1_8_3_1).drop 6).all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_8_14 : FC20_2_1_8_3_1.all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_8_3_1) 6 k20_2_1_10_8_14_p0 (k20_2_1_10_8_14_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_8_15 : FC20_2_1_8_3_2.all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_8_15_p0 : ((FC20_2_1_8_3_2).take 5).all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_8_15_p1 : ((FC20_2_1_8_3_2).drop 5).all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_8_15 : FC20_2_1_8_3_2.all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_8_3_2) 5 k20_2_1_10_8_15_p0 (k20_2_1_10_8_15_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_8_16 : FC20_2_1_8_3_3.all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_8_16_p0 : ((FC20_2_1_8_3_3).take 5).all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_8_16_p1 : ((FC20_2_1_8_3_3).drop 5).all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_8_16 : FC20_2_1_8_3_3.all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_8_3_3) 5 k20_2_1_10_8_16_p0 (k20_2_1_10_8_16_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
@@ -1590,35 +2802,75 @@ theorem k20_2_1_10_8_17 : FC20_2_1_8_3_4.all (fun z₁ => (pieceS FC20_2_1_2_0 z
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_8_18 : FC20_2_1_8_4_0.all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_8_18_p0 : ((FC20_2_1_8_4_0).take 8).all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_8_18_p1 : ((FC20_2_1_8_4_0).drop 8).all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_8_18 : FC20_2_1_8_4_0.all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_8_4_0) 8 k20_2_1_10_8_18_p0 (k20_2_1_10_8_18_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_8_19 : FC20_2_1_8_4_1.all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_8_19_p0 : ((FC20_2_1_8_4_1).take 6).all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_8_19_p1 : ((FC20_2_1_8_4_1).drop 6).all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_8_19 : FC20_2_1_8_4_1.all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_8_4_1) 6 k20_2_1_10_8_19_p0 (k20_2_1_10_8_19_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_8_20 : FC20_2_1_8_4_2.all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_8_20_p0 : ((FC20_2_1_8_4_2).take 5).all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_8_20_p1 : ((FC20_2_1_8_4_2).drop 5).all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_8_20 : FC20_2_1_8_4_2.all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_8_4_2) 5 k20_2_1_10_8_20_p0 (k20_2_1_10_8_20_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_8_21 : FC20_2_1_8_4_3.all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_8_21_p0 : ((FC20_2_1_8_4_3).take 5).all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_8_21_p1 : ((FC20_2_1_8_4_3).drop 5).all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_8_21 : FC20_2_1_8_4_3.all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_8_4_3) 5 k20_2_1_10_8_21_p0 (k20_2_1_10_8_21_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_8_22 : FC20_2_1_8_5_0.all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_8_22_p0 : ((FC20_2_1_8_5_0).take 8).all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_8_22_p1 : ((FC20_2_1_8_5_0).drop 8).all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_8_22 : FC20_2_1_8_5_0.all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_8_5_0) 8 k20_2_1_10_8_22_p0 (k20_2_1_10_8_22_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_8_23 : FC20_2_1_8_5_1.all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_8_23_p0 : ((FC20_2_1_8_5_1).take 6).all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_8_23_p1 : ((FC20_2_1_8_5_1).drop 6).all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_8_23 : FC20_2_1_8_5_1.all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_8_5_1) 6 k20_2_1_10_8_23_p0 (k20_2_1_10_8_23_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_8_24 : FC20_2_1_8_5_2.all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_8_24_p0 : ((FC20_2_1_8_5_2).take 5).all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_8_24_p1 : ((FC20_2_1_8_5_2).drop 5).all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_8_24 : FC20_2_1_8_5_2.all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_8_5_2) 5 k20_2_1_10_8_24_p0 (k20_2_1_10_8_24_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_8_25 : FC20_2_1_8_5_3.all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_8_25_p0 : ((FC20_2_1_8_5_3).take 5).all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_8_25_p1 : ((FC20_2_1_8_5_3).drop 5).all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_8_25 : FC20_2_1_8_5_3.all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_8_5_3) 5 k20_2_1_10_8_25_p0 (k20_2_1_10_8_25_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
@@ -1626,23 +2878,48 @@ theorem k20_2_1_10_8_26 : FC20_2_1_8_5_4.all (fun z₁ => (pieceS FC20_2_1_2_0 z
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_8_27 : FC20_2_1_8_6_0.all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_8_27_p0 : ((FC20_2_1_8_6_0).take 8).all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_8_27_p1 : ((FC20_2_1_8_6_0).drop 8).all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_8_27 : FC20_2_1_8_6_0.all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_8_6_0) 8 k20_2_1_10_8_27_p0 (k20_2_1_10_8_27_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_8_28 : FC20_2_1_8_6_1.all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_8_28_p0 : ((FC20_2_1_8_6_1).take 6).all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_8_28_p1 : ((FC20_2_1_8_6_1).drop 6).all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_8_28 : FC20_2_1_8_6_1.all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_8_6_1) 6 k20_2_1_10_8_28_p0 (k20_2_1_10_8_28_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_8_29 : FC20_2_1_8_6_2.all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_8_29_p0 : ((FC20_2_1_8_6_2).take 5).all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_8_29_p1 : ((FC20_2_1_8_6_2).drop 5).all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_8_29 : FC20_2_1_8_6_2.all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_8_6_2) 5 k20_2_1_10_8_29_p0 (k20_2_1_10_8_29_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_8_30 : FC20_2_1_8_6_3.all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_8_30_p0 : ((FC20_2_1_8_6_3).take 5).all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_8_30_p1 : ((FC20_2_1_8_6_3).drop 5).all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_8_30 : FC20_2_1_8_6_3.all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_8_6_3) 5 k20_2_1_10_8_30_p0 (k20_2_1_10_8_30_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_8_31 : FC20_2_1_8_7_0.all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_8_31_p0 : ((FC20_2_1_8_7_0).take 8).all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_8_31_p1 : ((FC20_2_1_8_7_0).drop 8).all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_8_31 : FC20_2_1_8_7_0.all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_8_7_0) 8 k20_2_1_10_8_31_p0 (k20_2_1_10_8_31_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
@@ -1650,7 +2927,12 @@ theorem k20_2_1_10_8_32 : FC20_2_1_8_7_1.all (fun z₁ => (pieceS FC20_2_1_2_0 z
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_8_33 : FC20_2_1_8_7_2.all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_8_33_p0 : ((FC20_2_1_8_7_2).take 8).all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_8_33_p1 : ((FC20_2_1_8_7_2).drop 8).all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_8_33 : FC20_2_1_8_7_2.all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_8_7_2) 8 k20_2_1_10_8_33_p0 (k20_2_1_10_8_33_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
@@ -1658,7 +2940,12 @@ theorem k20_2_1_10_8_34 : FC20_2_1_8_7_3.all (fun z₁ => (pieceS FC20_2_1_2_0 z
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_8_35 : FC20_2_1_8_8_0.all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_8_35_p0 : ((FC20_2_1_8_8_0).take 8).all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_8_35_p1 : ((FC20_2_1_8_8_0).drop 8).all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_8_35 : FC20_2_1_8_8_0.all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_8_8_0) 8 k20_2_1_10_8_35_p0 (k20_2_1_10_8_35_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
@@ -1666,7 +2953,12 @@ theorem k20_2_1_10_8_36 : FC20_2_1_8_8_1.all (fun z₁ => (pieceS FC20_2_1_2_0 z
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_8_37 : FC20_2_1_8_8_2.all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_8_37_p0 : ((FC20_2_1_8_8_2).take 9).all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_8_37_p1 : ((FC20_2_1_8_8_2).drop 9).all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_8_37 : FC20_2_1_8_8_2.all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_8_8_2) 9 k20_2_1_10_8_37_p0 (k20_2_1_10_8_37_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
@@ -1678,7 +2970,12 @@ theorem k20_2_1_10_8_39 : FC20_2_1_8_8_4.all (fun z₁ => (pieceS FC20_2_1_2_0 z
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_8_40 : FC20_2_1_8_9_0.all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_8_40_p0 : ((FC20_2_1_8_9_0).take 8).all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_8_40_p1 : ((FC20_2_1_8_9_0).drop 8).all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_8_40 : FC20_2_1_8_9_0.all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_8_9_0) 8 k20_2_1_10_8_40_p0 (k20_2_1_10_8_40_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
@@ -1686,7 +2983,12 @@ theorem k20_2_1_10_8_41 : FC20_2_1_8_9_1.all (fun z₁ => (pieceS FC20_2_1_2_0 z
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_8_42 : FC20_2_1_8_9_2.all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_8_42_p0 : ((FC20_2_1_8_9_2).take 8).all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_8_42_p1 : ((FC20_2_1_8_9_2).drop 8).all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_8_42 : FC20_2_1_8_9_2.all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_8_9_2) 8 k20_2_1_10_8_42_p0 (k20_2_1_10_8_42_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
@@ -1694,19 +2996,39 @@ theorem k20_2_1_10_8_43 : FC20_2_1_8_9_3.all (fun z₁ => (pieceS FC20_2_1_2_0 z
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_8_44 : FC20_2_1_8_10_0.all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_8_44_p0 : ((FC20_2_1_8_10_0).take 8).all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_8_44_p1 : ((FC20_2_1_8_10_0).drop 8).all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_8_44 : FC20_2_1_8_10_0.all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_8_10_0) 8 k20_2_1_10_8_44_p0 (k20_2_1_10_8_44_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_8_45 : FC20_2_1_8_10_1.all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_8_45_p0 : ((FC20_2_1_8_10_1).take 6).all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_8_45_p1 : ((FC20_2_1_8_10_1).drop 6).all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_8_45 : FC20_2_1_8_10_1.all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_8_10_1) 6 k20_2_1_10_8_45_p0 (k20_2_1_10_8_45_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_8_46 : FC20_2_1_8_10_2.all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_8_46_p0 : ((FC20_2_1_8_10_2).take 5).all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_8_46_p1 : ((FC20_2_1_8_10_2).drop 5).all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_8_46 : FC20_2_1_8_10_2.all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_8_10_2) 5 k20_2_1_10_8_46_p0 (k20_2_1_10_8_46_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_8_47 : FC20_2_1_8_10_3.all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_8_47_p0 : ((FC20_2_1_8_10_3).take 5).all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_8_47_p1 : ((FC20_2_1_8_10_3).drop 5).all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_8_47 : FC20_2_1_8_10_3.all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_8_10_3) 5 k20_2_1_10_8_47_p0 (k20_2_1_10_8_47_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
@@ -1714,51 +3036,111 @@ theorem k20_2_1_10_8_48 : FC20_2_1_8_10_4.all (fun z₁ => (pieceS FC20_2_1_2_0 
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_8_49 : FC20_2_1_8_11_0.all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_8_49_p0 : ((FC20_2_1_8_11_0).take 8).all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_8_49_p1 : ((FC20_2_1_8_11_0).drop 8).all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_8_49 : FC20_2_1_8_11_0.all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_8_11_0) 8 k20_2_1_10_8_49_p0 (k20_2_1_10_8_49_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_8_50 : FC20_2_1_8_11_1.all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_8_50_p0 : ((FC20_2_1_8_11_1).take 6).all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_8_50_p1 : ((FC20_2_1_8_11_1).drop 6).all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_8_50 : FC20_2_1_8_11_1.all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_8_11_1) 6 k20_2_1_10_8_50_p0 (k20_2_1_10_8_50_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_8_51 : FC20_2_1_8_11_2.all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_8_51_p0 : ((FC20_2_1_8_11_2).take 5).all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_8_51_p1 : ((FC20_2_1_8_11_2).drop 5).all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_8_51 : FC20_2_1_8_11_2.all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_8_11_2) 5 k20_2_1_10_8_51_p0 (k20_2_1_10_8_51_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_8_52 : FC20_2_1_8_11_3.all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_8_52_p0 : ((FC20_2_1_8_11_3).take 5).all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_8_52_p1 : ((FC20_2_1_8_11_3).drop 5).all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_8_52 : FC20_2_1_8_11_3.all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_8_11_3) 5 k20_2_1_10_8_52_p0 (k20_2_1_10_8_52_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_8_53 : FC20_2_1_8_12_0.all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_8_53_p0 : ((FC20_2_1_8_12_0).take 8).all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_8_53_p1 : ((FC20_2_1_8_12_0).drop 8).all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_8_53 : FC20_2_1_8_12_0.all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_8_12_0) 8 k20_2_1_10_8_53_p0 (k20_2_1_10_8_53_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_8_54 : FC20_2_1_8_12_1.all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_8_54_p0 : ((FC20_2_1_8_12_1).take 6).all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_8_54_p1 : ((FC20_2_1_8_12_1).drop 6).all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_8_54 : FC20_2_1_8_12_1.all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_8_12_1) 6 k20_2_1_10_8_54_p0 (k20_2_1_10_8_54_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_8_55 : FC20_2_1_8_12_2.all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_8_55_p0 : ((FC20_2_1_8_12_2).take 5).all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_8_55_p1 : ((FC20_2_1_8_12_2).drop 5).all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_8_55 : FC20_2_1_8_12_2.all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_8_12_2) 5 k20_2_1_10_8_55_p0 (k20_2_1_10_8_55_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_8_56 : FC20_2_1_8_12_3.all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_8_56_p0 : ((FC20_2_1_8_12_3).take 5).all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_8_56_p1 : ((FC20_2_1_8_12_3).drop 5).all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_8_56 : FC20_2_1_8_12_3.all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_8_12_3) 5 k20_2_1_10_8_56_p0 (k20_2_1_10_8_56_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_8_57 : FC20_2_1_8_13_0.all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_8_57_p0 : ((FC20_2_1_8_13_0).take 8).all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_8_57_p1 : ((FC20_2_1_8_13_0).drop 8).all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_8_57 : FC20_2_1_8_13_0.all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_8_13_0) 8 k20_2_1_10_8_57_p0 (k20_2_1_10_8_57_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_8_58 : FC20_2_1_8_13_1.all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_8_58_p0 : ((FC20_2_1_8_13_1).take 6).all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_8_58_p1 : ((FC20_2_1_8_13_1).drop 6).all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_8_58 : FC20_2_1_8_13_1.all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_8_13_1) 6 k20_2_1_10_8_58_p0 (k20_2_1_10_8_58_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_8_59 : FC20_2_1_8_13_2.all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_8_59_p0 : ((FC20_2_1_8_13_2).take 5).all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_8_59_p1 : ((FC20_2_1_8_13_2).drop 5).all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_8_59 : FC20_2_1_8_13_2.all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_8_13_2) 5 k20_2_1_10_8_59_p0 (k20_2_1_10_8_59_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_8_60 : FC20_2_1_8_13_3.all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_8_60_p0 : ((FC20_2_1_8_13_3).take 5).all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_8_60_p1 : ((FC20_2_1_8_13_3).drop 5).all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_8_60 : FC20_2_1_8_13_3.all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_8_13_3) 5 k20_2_1_10_8_60_p0 (k20_2_1_10_8_60_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
@@ -1766,7 +3148,12 @@ theorem k20_2_1_10_8_61 : FC20_2_1_8_13_4.all (fun z₁ => (pieceS FC20_2_1_2_0 
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_8_62 : FC20_2_1_8_14_0.all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_8_62_p0 : ((FC20_2_1_8_14_0).take 8).all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_8_62_p1 : ((FC20_2_1_8_14_0).drop 8).all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_8_62 : FC20_2_1_8_14_0.all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_8_14_0) 8 k20_2_1_10_8_62_p0 (k20_2_1_10_8_62_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
@@ -1774,7 +3161,12 @@ theorem k20_2_1_10_8_63 : FC20_2_1_8_14_1.all (fun z₁ => (pieceS FC20_2_1_2_0 
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_8_64 : FC20_2_1_8_14_2.all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_8_64_p0 : ((FC20_2_1_8_14_2).take 8).all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_8_64_p1 : ((FC20_2_1_8_14_2).drop 8).all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_8_64 : FC20_2_1_8_14_2.all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_8_14_2) 8 k20_2_1_10_8_64_p0 (k20_2_1_10_8_64_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
@@ -1782,7 +3174,12 @@ theorem k20_2_1_10_8_65 : FC20_2_1_8_14_3.all (fun z₁ => (pieceS FC20_2_1_2_0 
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_8_66 : FC20_2_1_8_15_0.all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_8_66_p0 : ((FC20_2_1_8_15_0).take 8).all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_8_66_p1 : ((FC20_2_1_8_15_0).drop 8).all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_8_66 : FC20_2_1_8_15_0.all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_8_15_0) 8 k20_2_1_10_8_66_p0 (k20_2_1_10_8_66_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
@@ -1790,7 +3187,12 @@ theorem k20_2_1_10_8_67 : FC20_2_1_8_15_1.all (fun z₁ => (pieceS FC20_2_1_2_0 
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_8_68 : FC20_2_1_8_15_2.all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_8_68_p0 : ((FC20_2_1_8_15_2).take 8).all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_8_68_p1 : ((FC20_2_1_8_15_2).drop 8).all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_8_68 : FC20_2_1_8_15_2.all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_8_15_2) 8 k20_2_1_10_8_68_p0 (k20_2_1_10_8_68_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
@@ -1798,7 +3200,12 @@ theorem k20_2_1_10_8_69 : FC20_2_1_8_15_3.all (fun z₁ => (pieceS FC20_2_1_2_0 
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_8_70 : FC20_2_1_8_16_0.all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_8_70_p0 : ((FC20_2_1_8_16_0).take 8).all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_8_70_p1 : ((FC20_2_1_8_16_0).drop 8).all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_8_70 : FC20_2_1_8_16_0.all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_8_16_0) 8 k20_2_1_10_8_70_p0 (k20_2_1_10_8_70_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
@@ -1806,7 +3213,12 @@ theorem k20_2_1_10_8_71 : FC20_2_1_8_16_1.all (fun z₁ => (pieceS FC20_2_1_2_0 
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_8_72 : FC20_2_1_8_16_2.all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_8_72_p0 : ((FC20_2_1_8_16_2).take 9).all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_8_72_p1 : ((FC20_2_1_8_16_2).drop 9).all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_8_72 : FC20_2_1_8_16_2.all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_8_16_2) 9 k20_2_1_10_8_72_p0 (k20_2_1_10_8_72_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
@@ -1818,35 +3230,75 @@ theorem k20_2_1_10_8_74 : FC20_2_1_8_16_4.all (fun z₁ => (pieceS FC20_2_1_2_0 
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_8_75 : FC20_2_1_8_17_0.all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_8_75_p0 : ((FC20_2_1_8_17_0).take 8).all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_8_75_p1 : ((FC20_2_1_8_17_0).drop 8).all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_8_75 : FC20_2_1_8_17_0.all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_8_17_0) 8 k20_2_1_10_8_75_p0 (k20_2_1_10_8_75_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_8_76 : FC20_2_1_8_17_1.all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_8_76_p0 : ((FC20_2_1_8_17_1).take 6).all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_8_76_p1 : ((FC20_2_1_8_17_1).drop 6).all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_8_76 : FC20_2_1_8_17_1.all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_8_17_1) 6 k20_2_1_10_8_76_p0 (k20_2_1_10_8_76_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_8_77 : FC20_2_1_8_17_2.all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_8_77_p0 : ((FC20_2_1_8_17_2).take 5).all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_8_77_p1 : ((FC20_2_1_8_17_2).drop 5).all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_8_77 : FC20_2_1_8_17_2.all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_8_17_2) 5 k20_2_1_10_8_77_p0 (k20_2_1_10_8_77_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_8_78 : FC20_2_1_8_17_3.all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_8_78_p0 : ((FC20_2_1_8_17_3).take 5).all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_8_78_p1 : ((FC20_2_1_8_17_3).drop 5).all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_8_78 : FC20_2_1_8_17_3.all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_8_17_3) 5 k20_2_1_10_8_78_p0 (k20_2_1_10_8_78_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_8_79 : FC20_2_1_8_18_0.all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_8_79_p0 : ((FC20_2_1_8_18_0).take 8).all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_8_79_p1 : ((FC20_2_1_8_18_0).drop 8).all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_8_79 : FC20_2_1_8_18_0.all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_8_18_0) 8 k20_2_1_10_8_79_p0 (k20_2_1_10_8_79_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_8_80 : FC20_2_1_8_18_1.all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_8_80_p0 : ((FC20_2_1_8_18_1).take 6).all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_8_80_p1 : ((FC20_2_1_8_18_1).drop 6).all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_8_80 : FC20_2_1_8_18_1.all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_8_18_1) 6 k20_2_1_10_8_80_p0 (k20_2_1_10_8_80_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_8_81 : FC20_2_1_8_18_2.all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_8_81_p0 : ((FC20_2_1_8_18_2).take 5).all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_8_81_p1 : ((FC20_2_1_8_18_2).drop 5).all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_8_81 : FC20_2_1_8_18_2.all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_8_18_2) 5 k20_2_1_10_8_81_p0 (k20_2_1_10_8_81_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_8_82 : FC20_2_1_8_18_3.all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_8_82_p0 : ((FC20_2_1_8_18_3).take 5).all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_8_82_p1 : ((FC20_2_1_8_18_3).drop 5).all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_8_82 : FC20_2_1_8_18_3.all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_8_18_3) 5 k20_2_1_10_8_82_p0 (k20_2_1_10_8_82_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
@@ -1854,35 +3306,75 @@ theorem k20_2_1_10_8_83 : FC20_2_1_8_18_4.all (fun z₁ => (pieceS FC20_2_1_2_0 
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_8_84 : FC20_2_1_8_19_0.all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_8_84_p0 : ((FC20_2_1_8_19_0).take 8).all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_8_84_p1 : ((FC20_2_1_8_19_0).drop 8).all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_8_84 : FC20_2_1_8_19_0.all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_8_19_0) 8 k20_2_1_10_8_84_p0 (k20_2_1_10_8_84_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_8_85 : FC20_2_1_8_19_1.all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_8_85_p0 : ((FC20_2_1_8_19_1).take 6).all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_8_85_p1 : ((FC20_2_1_8_19_1).drop 6).all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_8_85 : FC20_2_1_8_19_1.all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_8_19_1) 6 k20_2_1_10_8_85_p0 (k20_2_1_10_8_85_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_8_86 : FC20_2_1_8_19_2.all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_8_86_p0 : ((FC20_2_1_8_19_2).take 5).all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_8_86_p1 : ((FC20_2_1_8_19_2).drop 5).all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_8_86 : FC20_2_1_8_19_2.all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_8_19_2) 5 k20_2_1_10_8_86_p0 (k20_2_1_10_8_86_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_8_87 : FC20_2_1_8_19_3.all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_8_87_p0 : ((FC20_2_1_8_19_3).take 5).all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_8_87_p1 : ((FC20_2_1_8_19_3).drop 5).all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_8_87 : FC20_2_1_8_19_3.all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_8_19_3) 5 k20_2_1_10_8_87_p0 (k20_2_1_10_8_87_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_8_88 : FC20_2_1_8_20_0.all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_8_88_p0 : ((FC20_2_1_8_20_0).take 8).all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_8_88_p1 : ((FC20_2_1_8_20_0).drop 8).all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_8_88 : FC20_2_1_8_20_0.all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_8_20_0) 8 k20_2_1_10_8_88_p0 (k20_2_1_10_8_88_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_8_89 : FC20_2_1_8_20_1.all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_8_89_p0 : ((FC20_2_1_8_20_1).take 6).all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_8_89_p1 : ((FC20_2_1_8_20_1).drop 6).all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_8_89 : FC20_2_1_8_20_1.all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_8_20_1) 6 k20_2_1_10_8_89_p0 (k20_2_1_10_8_89_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_8_90 : FC20_2_1_8_20_2.all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_8_90_p0 : ((FC20_2_1_8_20_2).take 5).all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_8_90_p1 : ((FC20_2_1_8_20_2).drop 5).all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_8_90 : FC20_2_1_8_20_2.all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_8_20_2) 5 k20_2_1_10_8_90_p0 (k20_2_1_10_8_90_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k20_2_1_10_8_91 : FC20_2_1_8_20_3.all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+theorem k20_2_1_10_8_91_p0 : ((FC20_2_1_8_20_3).take 5).all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_8_91_p1 : ((FC20_2_1_8_20_3).drop 5).all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true := by decide +kernel
+
+theorem k20_2_1_10_8_91 : FC20_2_1_8_20_3.all (fun z₁ => (pieceS FC20_2_1_2_0 z₁).all (okT ZT20)) = true :=
+  all_split (FC20_2_1_8_20_3) 5 k20_2_1_10_8_91_p0 (k20_2_1_10_8_91_p1)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in

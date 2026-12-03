@@ -43,4 +43,9 @@ theorem ZT20_perm : ZT20.toList.isPerm C20 = true := by decide +kernel
 
 theorem ZT20_sub : ∀ x ∈ ZT20.toList, x ∈ C20 := fun x hx => (List.isPerm_iff.mp ZT20_perm).mem_iff.mp hx
 
+/-- A Boolean check over a list from checks over its first `t` entries and the rest (to split a kernel check into pieces). -/
+theorem all_split {α : Type*} {f : α → Bool} (l : List α) (t : ℕ) (h1 : (l.take t).all f = true)
+    (h2 : (l.drop t).all f = true) : l.all f = true := by
+  rw [← List.take_append_drop t l, List.all_append, h1, h2]; rfl
+
 end LoopEqualityProof
