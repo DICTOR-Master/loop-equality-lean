@@ -78,7 +78,7 @@ and the count is proved at every single site, not on average.
   Finiteness, EverySite, Witness; for Theorem B: Linkage, Product, Degree, Parts,
   Transfer, Counting, TheoremB, Pairings, BSym; for Theorem 5 (b) at 18: ArcTable,
   FlipChange, Eighteen, Mt18, ShapeVal18, LetterLocal18, Complete18, CandTable,
-  Prep18, Val18, Check18, CheckU, Cand2, CodeU, Data18T, Data18C, Data18V,
+  Prep18, Val18, Check18, CheckU, Cand2, CodeU, ArcSplit, Data18T, Data18C, Data18V,
   Law18a–Law18e; for Theorem 5 (a): Split, MinRoot,
   Pairing14, Fourteen, FourPoint, Meet, Path, Enum, PathPairs, ArcCounts,
   Matching, Mt, Regroup, Sixteen, Weighted, ShapeVal, ArcLen, Height,
@@ -182,8 +182,10 @@ The proof follows #102, Section 2, with two changes.
      (`sum18_regroup`, `shape_sum18`);
    * completeness: every translation class with a non-zero term lies in a
      listed set of 131 shape classes, found from the meeting pairs of the arc
-     tables (`candQuadsN_sub`, `G18_complete`), checked in 276 pieces
-     (`check_of_piecesZ`, `hc6_of`, `hc8_of`);
+     tables (`candQuadsN_sub`, `G18_complete`), checked in 444 pieces
+     (`check_of_piecesZ`, `hc6_of`, `hc8_of`); where one first arc has many partner
+     arcs, its piece is checked in slices of partner arcs (`arcOK_of_slices`), so
+     each kernel evaluation stays small;
    * the kernel evaluates the shape values from the tables (`shapeVal18_eq`)
      and the 80 sums, one per letter pattern on each side and kind of site
      (`S18_of`, `sumG18_val`).

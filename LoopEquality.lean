@@ -65,6 +65,7 @@ public import LoopEquality.Check18
 public import LoopEquality.CheckU
 public import LoopEquality.Cand2
 public import LoopEquality.CodeU
+public import LoopEquality.ArcSplit
 public import LoopEquality.Data18T
 public import LoopEquality.Data18C
 public import LoopEquality.Data18V
