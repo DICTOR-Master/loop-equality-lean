@@ -57,6 +57,11 @@ them. Then:
   #102's law term `law18`: for the lower atom of bilayer j,
   `12 h_{j-2} + 30 h_{j-1} + 42 h_j + 24 h_{j+1}` (h = 1 for the letter h), and the
   mirror image for the upper atom.
+* **Theorem 5 (b) of #102 at length 20** (`theorem5b_20`). At every site of every
+  stacking the polygons of length 20 through the site are diamond's number minus
+  #102's law term `law20`: for the lower atom of bilayer j,
+  `30 h_{j-2} + 114 h_{j-1} + 204 h_j + 12 h_{j+1}`, and the mirror image for the
+  upper atom.
 
 The non-backtracking loops are the rooted cycles counted by the Ihara zeta
 function. For finite or periodic graphs, loop counts are usually reached through
@@ -66,7 +71,7 @@ and the count is proved at every single site, not on average.
 ## Files
 
 - `Challenge.lean`: the statement surface (definitions and statements, every
-  proof `sorry`), 29 compared theorems; read this first.
+  proof `sorry`), 30 compared theorems; read this first.
 - `Solution.lean`: the same definitions and statements with proofs. Each proof
   transfers a theorem of the proof library (namespace `LoopEqualityProof`, whose
   definitions are copies of the Challenge's) by definitional unfolding, with
@@ -79,11 +84,16 @@ and the count is proved at every single site, not on average.
   Transfer, Counting, TheoremB, Pairings, BSym; for Theorem 5 (b) at 18: ArcTable,
   FlipChange, Eighteen, Mt18, ShapeVal18, LetterLocal18, Complete18, CandTable,
   Prep18, Val18, Check18, CheckU, Cand2, CodeU, ArcSplit, Data18T, Data18C, Data18V,
-  Law18a–Law18e; for Theorem 5 (a): Split, MinRoot,
+  Law18a–Law18e; for Theorem 5 (b) at 20: Symmetry20, Equivariance20, ShapeSym,
+  OrbitSum, Orbits18, Assembly18, ExtAdd, Data20T, Orbits20, CodeU20, Data20C,
+  Data20C_1_0, Data20C_1_2, Complete20, FarNeg20, Twenty, LetterLocal20, Val20,
+  RowAll20, Rows20A_x_y, Rows20W_x_y, Reduced20, ShapeVal20, Law20a, Assembly20,
+  Law20b, Law20c (and, as a control of the orbit reduction at 18, Reduced18 and
+  Final18r); for Theorem 5 (a): Split, MinRoot,
   Pairing14, Fourteen, FourPoint, Meet, Path, Enum, PathPairs, ArcCounts,
   Matching, Mt, Regroup, Sixteen, Weighted, ShapeVal, ArcLen, Height,
   LetterLocal, Complete16, Final16, Split16, Data16, Law16).
-- `comparator.json`: the 29 compared theorems and the permitted axioms.
+- `comparator.json`: the 30 compared theorems and the permitted axioms.
 - `formalization.yaml`: metadata (v0.4).
 
 ## Proof account
@@ -198,12 +208,38 @@ The proof follows #102, Section 2, with two changes.
    agree on a window around v and are joined by finitely many flips outside it
    (step 6), so F18 is the same for every stacking (`corollaryF18`); at
    diamond Φ = 0, which is `theorem5b_18`.
+10. **Theorem 5 (b) at length 20** (`theorem5b_20`). At l = 20 only the terms
+   with four crossing points and sides of (6, 10), (8, 8) or (10, 6) bonds
+   remain (`Twenty`: `sumWc_20_iff`, `G20`); each side has at most 10 bonds, so
+   each arc has at most 8 and the terms see the letters of bilayers k − 2 to
+   k + 2 only (`G20_congr`). The steps of l = 18 are repeated with 8-bond arc
+   tables (`Data20T`) and 536 shape classes (`Orbits20`: `U20`), with two
+   reductions that keep every kernel evaluation small:
+   * the six maps of the column (rotations by a third of a turn and mirrors)
+     and translations by multiples of 3 keep the network and the shape values
+     (`Symmetry20`, `Equivariance20`, `ShapeSym`, `OrbitSum`), so the 536 classes
+     fall into 96 orbits and the sum over the classes is the sum over 96
+     representatives times the orbit sizes (`U20_sum_reduce`), checked against
+     the registered length-18 data first (`Reduced18`, `Final18r`);
+   * the half-turn maps the network of a stacking onto that of the negated
+     stacking (`isSym_neg`), so the far asymmetries for the far letters (2, 0)
+     and (2, 1) are those of (1, 0) and (1, 2) with the opposite sign
+     (`aFL_neg`, `rows_RA20_neg`), and completeness carries over (`afc_neg`).
+   Completeness (`Complete20`, `Af20_complete_x_y`) is checked in pieces of at
+   most 450 candidate shapes (`Data20C_x_y`, `all_split`), the shape values
+   from the tables one orbit representative at a time (`Rows20A_x_y`,
+   `Rows20W_x_y`, with the five kinds of site in one pass, `rowAll`), and the 80
+   sums (`Reduced20`, `S20_of`) give one flip exactly with c = 204, 12, 114 or 30
+   (`coefK20`, `flip20`). As at 18, F20 = p20 + Φ20 (`Phi20`) does not change
+   under any flip (`corollaryF20`), and at diamond Φ20 = 0: `theorem5b_20`.
 
 Computational components: the values for m ≤ 34, the Domb comparison for n < 10,
 the Ihara–Bass comparison for m ≤ 12, the word check for positions < 100, the
 length-16 certificates of step 8 (`Data16`) and the length-18 certificates of
 step 9 (`Data18T`: arc tables, `Data18C`: completeness pieces, `Data18V`: shape
-sums; Lean's time limit lifted for them) are kernel evaluations (`decide`, `decide +kernel`). No `native_decide`, no `sorry`
+sums) and the length-20 certificates of step 10 (`Data20T`, `Orbits20`,
+`Data20C_x_y`, `Rows20A_x_y`, `Rows20W_x_y`, `Reduced20`; Lean's time limit lifted
+for them) are kernel evaluations (`decide`, `decide +kernel`). No `native_decide`, no `sorry`
 outside `Challenge.lean`; `#print axioms` gives only `propext`,
 `Classical.choice` and `Quot.sound` (module `LoopEquality.Axioms`).
 
@@ -222,13 +258,15 @@ outside `Challenge.lean`; `#print axioms` gives only `propext`,
 | Corollary A at every site, finite, not empty | `corollaryA_everySite`, `polysAtMostTwice_finite`, `polysAtMostTwice_diamond_six_pos` |
 | Corollary A for each crossing profile | `polysWithProfile`, `corollaryA_profile`, `profileFrom`, `corollaryA_everySite_profile` |
 | product structure (a polygon = two linkages joined at the cut, one cycle) | library: `polygon_deg_le_two`, `parts_to_polygon`, `polygon_to_parts`, `flip_transfer` |
+| Theorem 5 (a) | `theorem5a_short`, `theorem5a_upto17`, `polysThrough_finite` |
+| Theorem 5 (b) at lengths 18 and 20 | `hLetter`, `law18`, `theorem5b_18`, `law20`, `theorem5b_20` |
 | Theorem B | `theoremB` (counting form: `flipPairs`, `stayPairs`, `window`), `theoremB_symmetric` (#102's form: `rootCount`, `farCount`, `asymBelow`, `asymAbove`, `crossingFamily`, `pairingIndex`) |
 
 **Not formalised:** the Ihara–Bass series for all m; Bala's identity for all n;
 the cut-and-project = substitution identity of the Fibonacci word at every
 position (classical, Morse–Hedlund 1940, Lothaire 2002); #102 Corollaries 1–3
-and Lemma 2 (c); Theorem A for four or more crossings (its symmetric cases),
-Theorem 5 (b) at length 20; equality of the vertical and slanted bond walk counts (not
+and Lemma 2 (c); Theorem A for four or more crossings (its symmetric cases);
+diamond's polygon numbers themselves; equality of the vertical and slanted bond walk counts (not
 needed).
 
 ## Literature and novelty
@@ -281,6 +319,14 @@ python3 scripts/check-lean-sources.py
 ```
 
 Toolchain `leanprover/lean4:v4.35.0-rc2`, Mathlib `v4.35.0-rc2`.
+
+The heavy certificate modules are chained by imports, so a parallel build never
+compiles two of them at once, and each kernel declaration stays near 1 GB in the
+independent checkers. Measured from a clean clone of the Lean files of this
+release, with 16 CPUs and 32 GB (the size of Palomar's verification runner), `lake build` plus `./scripts/verify-comparator.sh` (Lean's kernel,
+NanoDa and con-ron at their default worker counts, 30 theorems) take 229 minutes
+(build 89, con-ron 21, NanoDa 21, Lean's kernel 99) with a peak of 20.2 GB. The continuous integration builds and compares in
+separate jobs, each allowed 360 minutes.
 
 Submission, when the author decides: <https://submit.palomar-registry.org/>.
 

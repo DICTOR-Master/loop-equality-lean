@@ -30,7 +30,8 @@
     "DictoLoopEquality.theorem5a_short",
     "DictoLoopEquality.theorem5a_upto17",
     "DictoLoopEquality.polysThrough_finite",
-    "DictoLoopEquality.theorem5b_18"
+    "DictoLoopEquality.theorem5b_18",
+    "DictoLoopEquality.theorem5b_20"
   ],
   "definition_names": [],
   "permitted_axioms": [

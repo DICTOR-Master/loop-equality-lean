@@ -101,6 +101,16 @@ jobs:
       - uses: leanprover/lean-action@38fbc41a8c28c4cbaec22d7f7de508ec2e7c0dd9
         with:
           build: false
+      - name: Give the documentation build memory headroom
+        # The doc-gen4 build of Mathlib's documentation failed with "resource exhausted (error code: 12, not enough
+        # memory)" when Lake started its many source-link processes; extra swap and memory overcommit let those start.
+        run: |
+          sudo sysctl -w vm.overcommit_memory=1
+          sudo fallocate -l 16G /docbuild.swap
+          sudo chmod 600 /docbuild.swap
+          sudo mkswap /docbuild.swap
+          sudo swapon /docbuild.swap
+          free -g
       - name: Build doc-gen4 output
         working-directory: docbuild
         env:
