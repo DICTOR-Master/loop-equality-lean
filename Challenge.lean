@@ -45,9 +45,11 @@ zeta function.
   diamond (#102, Theorem 1).
 * `loop_count_eq`: that number is `loopCount m`, an explicit computable integer
   (#102, "Explicitly"); `loopCount_values` and `loopCount_values_34` give the
-  values for `m ≤ 34` listed in #102; `closedWalks_domb_small` and
-  `loopCount_eq_iharaBass_small` compare the formula with the Domb numbers and
-  with #102's Ihara–Bass series for small lengths.
+  values for `m ≤ 34` listed in #102; `chainWalks_eq_domb` and
+  `closedWalks_domb` prove Bala's identity between the chain form and Domb's
+  closed form for every `n` (`closedWalks_domb_small` is its kernel check for
+  `n < 10`); `loopCount_eq_iharaBass_small` compares the formula with #102's
+  Ihara–Bass series for small lengths.
 * `W_closed`, `bond_iff`: the number of closed walks at every atom of every
   stacking is `closedWalks i` (Thorpe 1972 for periodic polytypes; #102 Lemma 2
   (a) and Proposition); the neighbour function `nbr` used there is the bond
@@ -61,7 +63,9 @@ zeta function.
   `fibonacci_layer_type`, `isH_eq_word`, `fibonacci_not_periodic`,
   `fibonacci_loop_equality`: the Fibonacci stacking is an aperiodic close-packed
   stacking whose hexagonal layers follow the Fibonacci word, and the Loop
-  Equality holds on it with the same explicit count.
+  Equality holds on it with the same explicit count; `isH_eq_word_all` and
+  `isH_eq_word_every`: the cut-and-project letters are the letters of the
+  substitution word at every position.
 * `corollaryA1`, `polysAtMostTwice_finite`, `corollaryA_everySite`,
   `polysAtMostTwice_diamond_six_pos`: a polygon is a minimal nonempty set of
   bonds with every atom of even degree. The polygons through a site with `l`
@@ -303,9 +307,19 @@ theorem loopCount_values_34 :
       loopCount 32 = 3315331754256 ∧ loopCount 34 = 27416593190640 := by
   sorry
 
-/-- The closed walks at a site are the Domb numbers for `i = 2n`, `n < 10`.
-The identity for all `n` (Bala's comment on OEIS A002895) is not stated here. -/
+/-- The closed walks at a site are the Domb numbers for `i = 2n`, `n < 10`
+(kernel check; the identity for every `n` is `closedWalks_domb`). -/
 theorem closedWalks_domb_small : ∀ n < 10, closedWalks (2 * n) = domb n := by
+  sorry
+
+/-- **Bala's identity** (Peter Bala's comment on OEIS A002895: the Domb numbers
+are the row sums of the cube of the triangle `C(n, k)²`): the chain form equals
+Domb's closed form, for every `n`. -/
+theorem chainWalks_eq_domb (n : ℕ) : chainWalks n = domb n := by
+  sorry
+
+/-- The closed walks of length `2n` at a site are the Domb numbers, for every `n`. -/
+theorem closedWalks_domb (n : ℕ) : closedWalks (2 * n) = domb n := by
   sorry
 
 /-- The coefficient of `u^m` in #102's Ihara–Bass series, times `m`. -/
@@ -373,9 +387,21 @@ def fibSubst (w : List Bool) : List Bool := w.flatMap fun b => if b then [false]
 def fibWord (n : ℕ) : List Bool := (fibSubst)^[n] [false]
 
 /-- The cut-and-project letters agree with the substitution word at positions
-`0, …, 99`. Equality at every position is the classical Sturmian
-characterisation and is not stated here. -/
+`0, …, 99` (kernel check; every position: `isH_eq_word_all`, `isH_eq_word_every`). -/
 theorem isH_eq_word (k : ℕ) (hk : k < 100) : IsH k ↔ (fibWord 10).getD k false = true := by
+  sorry
+
+/-- **The two forms of the Fibonacci word agree at every position**: for every
+`n` and every position `k` of `fibWord n`, the cut-and-project letter is the
+letter of the substitution word (the Fibonacci word is the characteristic
+Sturmian word of slope `(3 − √5)/2`; Lothaire 2002, Ch. 2). -/
+theorem isH_eq_word_all (n k : ℕ) (hk : k < (fibWord n).length) :
+    IsH k ↔ (fibWord n).getD k false = true := by
+  sorry
+
+/-- At every position `k`, the cut-and-project letter is the letter of the
+substitution word `fibWord (k + 1)`, which has more than `k` letters. -/
+theorem isH_eq_word_every (k : ℕ) : IsH k ↔ (fibWord (k + 1)).getD k false = true := by
   sorry
 
 /-- **The Fibonacci stacking is not periodic.** -/

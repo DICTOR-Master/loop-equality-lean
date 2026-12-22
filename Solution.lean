@@ -31,6 +31,10 @@ Proof architecture (#102, Section 2; details in the module docstrings):
   `loopCount`, `loop_count_eq`.
 * `LoopEquality.Fibonacci`: the Fibonacci stacking, its aperiodicity, and the
   corollary.
+* `LoopEquality.Bala`: Bala's identity, the chain form equals Domb's closed form
+  for every `n` (row sums of the cube of the triangle `C(n, k)²`).
+* `LoopEquality.FibonacciWord`: the cut-and-project and substitution forms of
+  the Fibonacci word agree at every position.
 -/
 
 namespace DictoLoopEquality
@@ -285,6 +289,16 @@ The identity for all `n` (Bala's comment on OEIS A002895) is not stated here. -/
 theorem closedWalks_domb_small : ∀ n < 10, closedWalks (2 * n) = domb n := by
   decide +kernel
 
+/-- **Bala's identity** (Peter Bala's comment on OEIS A002895: the Domb numbers
+are the row sums of the cube of the triangle `C(n, k)²`): the chain form equals
+Domb's closed form, for every `n`. -/
+theorem chainWalks_eq_domb (n : ℕ) : chainWalks n = domb n := by
+  exact LoopEqualityProof.chainWalks_eq_domb n
+
+/-- The closed walks of length `2n` at a site are the Domb numbers, for every `n`. -/
+theorem closedWalks_domb (n : ℕ) : closedWalks (2 * n) = domb n := by
+  exact LoopEqualityProof.closedWalks_domb n
+
 /-- The coefficient of `u^m` in #102's Ihara–Bass series, times `m`. -/
 def iharaBass (m : ℕ) : ℚ :=
   (if m % 2 = 0 then 2 else 0) +
@@ -354,6 +368,19 @@ def fibWord (n : ℕ) : List Bool := (fibSubst)^[n] [false]
 characterisation and is not stated here. -/
 theorem isH_eq_word (k : ℕ) (hk : k < 100) : IsH k ↔ (fibWord 10).getD k false = true := by
   exact LoopEqualityProof.isH_eq_word k hk
+
+/-- **The two forms of the Fibonacci word agree at every position**: for every
+`n` and every position `k` of `fibWord n`, the cut-and-project letter is the
+letter of the substitution word (the Fibonacci word is the characteristic
+Sturmian word of slope `(3 − √5)/2`; Lothaire 2002, Ch. 2). -/
+theorem isH_eq_word_all (n k : ℕ) (hk : k < (fibWord n).length) :
+    IsH k ↔ (fibWord n).getD k false = true := by
+  exact LoopEqualityProof.isH_eq_word_all n k hk
+
+/-- At every position `k`, the cut-and-project letter is the letter of the
+substitution word `fibWord (k + 1)`, which has more than `k` letters. -/
+theorem isH_eq_word_every (k : ℕ) : IsH k ↔ (fibWord (k + 1)).getD k false = true := by
+  exact LoopEqualityProof.isH_eq_word_every k
 
 /-- **The Fibonacci stacking is not periodic.** -/
 theorem fibonacci_not_periodic (p : ℤ) (hp : p ≠ 0) : ¬ ∀ k, fibonacci (k + p) = fibonacci k := by

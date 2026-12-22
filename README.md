@@ -24,7 +24,9 @@ them. Then:
 * **Closed walks** (`W_closed`, with `bond_iff`). At every atom of every stacking
   the closed walks of length 2n number Σ_a C(n,a)² H(a), with H(a) the
   honeycomb closed-walk numbers: the Domb numbers 1, 4, 28, 256, 2716, …
-  (`closedWalks_domb_small` for n < 10).
+  (Bala's identity between this chain form and Domb's closed form, for every n:
+  `chainWalks_eq_domb`, `closedWalks_domb`; `closedWalks_domb_small` is the
+  kernel check for n < 10).
 * **Local loop formula** (`Graph.loops_ncard_eq_FD`). In any graph, finite or
   infinite, in which every vertex has q + 1 neighbours and the same closed-walk
   counts, the closed non-backtracking loops at a vertex are an explicit integer
@@ -33,6 +35,9 @@ them. Then:
   `isH_eq_word`, `fibonacci_not_periodic`, `fibonacci_loop_equality`). The
   stacking whose hexagonal layers follow the Fibonacci word is an aperiodic
   close-packed stacking, and the Loop Equality holds on it with the same count.
+  The letters, defined by the cut-and-project form, are those of the
+  substitution c ↦ ch, h ↦ c at every position (`isH_eq_word_all`,
+  `isH_eq_word_every`; `isH_eq_word` is the kernel check at positions < 100).
 * **Polygons crossing each bilayer at most twice: Corollary A of #102**
   (`corollaryA1`, `corollaryA_everySite`, `polysAtMostTwice_finite`,
   `polysAtMostTwice_diamond_six_pos`). Polygons are minimal nonempty sets of bonds
@@ -71,14 +76,15 @@ and the count is proved at every single site, not on average.
 ## Files
 
 - `Challenge.lean`: the statement surface (definitions and statements, every
-  proof `sorry`), 30 compared theorems; read this first.
+  proof `sorry`), 34 compared theorems; read this first.
 - `Solution.lean`: the same definitions and statements with proofs. Each proof
   transfers a theorem of the proof library (namespace `LoopEqualityProof`, whose
   definitions are copies of the Challenge's) by definitional unfolding, with
   small transfer lemmas for the recursive definitions; the values are checked
   again by kernel evaluation.
 - `LoopEquality/`: the proof library (Defs, Graph, Levels, Network, Counts, Main,
-  ClosedWalks, LocalFormula, Explicit, Fibonacci, Axioms; for Corollary A: Twist,
+  ClosedWalks, LocalFormula, Explicit, Fibonacci, Bala, FibonacciWord, Axioms;
+  for Corollary A: Twist,
   Surgery, Polygons, TheoremA, CorollaryA1, Relabel, FlipRuns, Locality, Assembly,
   Finiteness, EverySite, Witness; for Theorem B: Linkage, Product, Degree, Parts,
   Transfer, Counting, TheoremB, Pairings, BSym; for Theorem 5 (b) at 18: ArcTable,
@@ -93,7 +99,7 @@ and the count is proved at every single site, not on average.
   Pairing14, Fourteen, FourPoint, Meet, Path, Enum, PathPairs, ArcCounts,
   Matching, Mt, Regroup, Sixteen, Weighted, ShapeVal, ArcLen, Height,
   LetterLocal, Complete16, Final16, Split16, Data16, Law16).
-- `comparator.json`: the 30 compared theorems and the permitted axioms.
+- `comparator.json`: the 34 compared theorems and the permitted axioms.
 - `formalization.yaml`: metadata (v0.4).
 
 ## Proof account
@@ -123,9 +129,24 @@ The proof follows #102, Section 2, with two changes.
 4. **Closed walks** (`ClosedWalks`). On diamond two steps from an even level give
    (1 + gY)(1 + ḡY⁻¹) in ℤ[ℤ²][Y, Y⁻¹]; its n-th power's constant term is
    Σ_a C(n,a)² (gḡ)^a, and the constant term of (gḡ)^a is H(a).
+   **Bala's identity** (`Bala`), as in Peter Bala's comment on OEIS A002895
+   (the Domb numbers are the row sums of the cube of the triangle C(n,k)²):
+   H(a) = Σ_k C(a,k)² C(2k,k) (`honeycomb_eq`), and after exchanging the sums,
+   C(n,a) C(a,k) = C(n,k) C(n−k,a−k) and Σ_j C(m,j)² = C(2m,m) (Mathlib
+   `Nat.choose_mul`, `Nat.sum_range_choose_sq`) give
+   Σ_a C(n,a)² H(a) = Σ_k C(n,k)² C(2k,k) C(2n−2k,n−k) for every n
+   (`chainWalks_eq_domb`).
 5. **Fibonacci** (`Fibonacci`). The letter at k is h iff ⌊(k+2)α⌋ ≠ ⌊(k+1)α⌋,
    α = (3 − √5)/2; steps follow Jagodzinski's rule. If the stacking had a period
    p, then ⌊(np+2)α⌋ = nc for all n, forcing pα = c and √5 rational.
+   **Every position** (`FibonacciWord`). The substitution words satisfy
+   s(n+2) = s(n+1) s(n), of lengths F(n+2). With F(m+2)α − F(m) = (−r)^(m+2),
+   r = (√5 − 1)/2 (`fibEps_eq`), and |tα − q| (1 + t√5) ≥ 1 for t ≥ 1 and the
+   two integers q next to tα, because (tα − q)(tα − q + t√5) = t² − 3tq + q² is a
+   nonzero integer (`sep`), the floors satisfy ⌊(F(n+3) + t)α⌋ = F(n+1) + ⌊tα⌋
+   for n ≥ 4 and 1 ≤ t ≤ F(n+2) + 1 (`floor_shift`). So the letter at
+   F(n+3) + i is the letter at i for i < F(n+2), which is the recursion of the
+   words; s(0), …, s(5) are checked by kernel evaluation (`isH_eq_word_all`).
 
 6. **Corollary A** (`Twist` to `Witness`). Flipping the c/h letter of bilayer k
    is the same as turning the far side of the cut at k (the vertical bonds of
@@ -233,8 +254,10 @@ The proof follows #102, Section 2, with two changes.
    (`coefK20`, `flip20`). As at 18, F20 = p20 + Φ20 (`Phi20`) does not change
    under any flip (`corollaryF20`), and at diamond Φ20 = 0: `theorem5b_20`.
 
-Computational components: the values for m ≤ 34, the Domb comparison for n < 10,
-the Ihara–Bass comparison for m ≤ 12, the word check for positions < 100, the
+Computational components: the values for m ≤ 34, the Domb comparison for n < 10
+(proved for every n by `closedWalks_domb`), the Ihara–Bass comparison for
+m ≤ 12, the word check for positions < 100 and the words s(0), …, s(5) (proved
+at every position by `isH_eq_word_all`), the
 length-16 certificates of step 8 (`Data16`) and the length-18 certificates of
 step 9 (`Data18T`: arc tables, `Data18C`: completeness pieces, `Data18V`: shape
 sums) and the length-20 certificates of step 10 (`Data20T`, `Orbits20`,
@@ -251,9 +274,11 @@ outside `Challenge.lean`; `#print axioms` gives only `propext`,
 | Theorem 1 | `loop_equality`, `nbLoops_finite` |
 | Theorem 1, "Explicitly", and the table of t_m | `loopCount`, `loop_count_eq`, `loopCount_values`, `loopCount_values_34` |
 | Ihara–Bass series | `iharaBass`, `loopCount_eq_iharaBass_small` (m ≤ 12 only) |
-| Lemma 2 (a), Proposition | `W_closed`, `closedWalks`, `closedWalks_domb_small` (n < 10 only) |
+| Lemma 2 (a), Proposition | `W_closed`, `closedWalks` |
+| Proposition: Bala's identity (chain form = Domb's closed form) | `chainWalks_eq_domb`, `closedWalks_domb` (every n), `closedWalks_domb_small` (kernel check, n < 10) |
 | Lemma 3 | `Graph.transfer`; summed: `Graph.loops_ncard_eq_FD` |
-| Fibonacci stacking (#102 checks) | `fibonacci`, `fibonacci_*`, `isH_eq_word` |
+| Fibonacci stacking (#102 checks) | `fibonacci`, `fibonacci_*`, `isH_eq_word` (kernel check, positions < 100) |
+| cut-and-project = substitution form of the Fibonacci word | `isH_eq_word_all`, `isH_eq_word_every` (every position) |
 | Lemmas 1, 2 (one flip is one twist); Theorem A for polygons crossing a bilayer at most twice; Corollary A (every stacking) | `IsPolygon`, `IsAbove`, `Crosses`, `crossings`, `polysAtMostTwice`, `corollaryA1` (library: `flip_is_twist`, `halfturn_two_points`, `surgery_polygon`, `bijOn_two_crossings`, `ncard_polysA1_flip`, `polysA1_local`) |
 | Corollary A at every site, finite, not empty | `corollaryA_everySite`, `polysAtMostTwice_finite`, `polysAtMostTwice_diamond_six_pos` |
 | Corollary A for each crossing profile | `polysWithProfile`, `corollaryA_profile`, `profileFrom`, `corollaryA_everySite_profile` |
@@ -262,9 +287,7 @@ outside `Challenge.lean`; `#print axioms` gives only `propext`,
 | Theorem 5 (b) at lengths 18 and 20 | `hLetter`, `law18`, `theorem5b_18`, `law20`, `theorem5b_20` |
 | Theorem B | `theoremB` (counting form: `flipPairs`, `stayPairs`, `window`), `theoremB_symmetric` (#102's form: `rootCount`, `farCount`, `asymBelow`, `asymAbove`, `crossingFamily`, `pairingIndex`) |
 
-**Not formalised:** the Ihara–Bass series for all m; Bala's identity for all n;
-the cut-and-project = substitution identity of the Fibonacci word at every
-position (classical, Morse–Hedlund 1940, Lothaire 2002); #102 Corollaries 1–3
+**Not formalised:** the Ihara–Bass series for all m; #102 Corollaries 1–3
 and Lemma 2 (c); Theorem A for four or more crossings (its symmetric cases);
 diamond's polygon numbers themselves; equality of the vertical and slanted bond walk counts (not
 needed).
@@ -277,8 +300,13 @@ all close-packed stackings through a layer gauge (He–Wilson–Ganesh 2024);
 the non-backtracking recursion and the Ihara–Bass formula (Ihara 1966,
 Hashimoto 1989, Bass 1992); for periodic stackings, the **site-averaged** loop
 counts follow from Thorpe together with the Bass formula for periodic graphs
-(Guido–Isola–Lapidus 2008); the Domb numbers (Domb 1960; OEIS A002895, with
-Bala's chain form); Sturmian words (Morse–Hedlund 1940; Lothaire 2002).
+(Guido–Isola–Lapidus 2008); the Domb numbers (Domb 1960; OEIS A002895) and
+Peter Bala's comment on A002895 (the Domb numbers are the row sums of the cube of
+the triangle C(n,k)²), which is the identity `chainWalks_eq_domb` proved here
+for every n; Sturmian words (Morse–Hedlund 1940) and the Fibonacci word as the
+characteristic Sturmian word of slope (3 − √5)/2 (Lothaire 2002, Chapter 2),
+which is `isH_eq_word_all`; its proof here is direct (the recursion of the
+words and a norm bound in ℤ[√5]), not Lothaire's.
 
 A literature search (web and arXiv queries on non-backtracking walks, Ihara zeta
 functions, walk-regular infinite graphs and polytypes; the 17 works citing
@@ -322,9 +350,9 @@ Toolchain `leanprover/lean4:v4.35.0-rc2`, Mathlib `v4.35.0-rc2`.
 
 The heavy certificate modules are chained by imports, so a parallel build never
 compiles two of them at once, and each kernel declaration stays near 1 GB in the
-independent checkers. Measured from a clean clone of the Lean files of this
-release, with 16 CPUs and 32 GB (the size of Palomar's verification runner), `lake build` plus `./scripts/verify-comparator.sh` (Lean's kernel,
-NanoDa and con-ron at their default worker counts, 30 theorems) take 229 minutes
+independent checkers. Measured from a clean clone of the Lean files without the
+modules Bala and FibonacciWord (they compile in about 10 and 14 seconds), with 16 CPUs and 32 GB (the size of Palomar's verification runner), `lake build` plus `./scripts/verify-comparator.sh` (Lean's kernel,
+NanoDa and con-ron at their default worker counts) take 229 minutes
 (build 89, con-ron 21, NanoDa 21, Lean's kernel 99) with a peak of 20.2 GB. The continuous integration builds and compares in
 separate jobs, each allowed 360 minutes.
 

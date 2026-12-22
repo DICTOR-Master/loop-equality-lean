@@ -5,6 +5,8 @@ public import LoopEquality.ClosedWalks
 public import LoopEquality.LocalFormula
 public import LoopEquality.Explicit
 public import LoopEquality.Fibonacci
+public import LoopEquality.Bala
+public import LoopEquality.FibonacciWord
 public import LoopEquality.Axioms
 public import LoopEquality.Assembly
 public import LoopEquality.Finiteness
