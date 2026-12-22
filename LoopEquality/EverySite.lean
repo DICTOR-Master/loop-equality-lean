@@ -14,7 +14,7 @@ public import LoopEquality.Assembly
 /-!
 # Every site counts the same (Lean paper, Milestone 2g)
 
-The Fable review of 28 November 2026 found that `corollaryA1` compares one fixed atom across stackings; here
+`corollaryA1` compares one fixed atom across stackings; here
 the count at any site of any stacking is compared with the count at diamond's site `(0, (0, 0), 0)`.
 
 * `ncard_polysA1_iso`: a bijection of atoms that carries bonds to bonds in both directions and keeps the

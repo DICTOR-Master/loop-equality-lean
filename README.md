@@ -288,7 +288,8 @@ outside `Challenge.lean`; `#print axioms` gives only `propext`,
 | Theorem B | `theoremB` (counting form: `flipPairs`, `stayPairs`, `window`), `theoremB_symmetric` (#102's form: `rootCount`, `farCount`, `asymBelow`, `asymAbove`, `crossingFamily`, `pairingIndex`) |
 
 **Not formalised:** the Ihara–Bass series for all m; #102 Corollaries 1–3
-and Lemma 2 (c); Theorem A for four or more crossings (its symmetric cases);
+and Lemma 2 (c); #102 Theorem 4 (strong rings are blind to stacking) and
+Corollary 6 (period averages of p₁₈ and p₂₀); Theorem A for four or more crossings (its symmetric cases);
 diamond's polygon numbers themselves; equality of the vertical and slanted bond walk counts (not
 needed).
 

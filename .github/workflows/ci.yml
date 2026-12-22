@@ -180,6 +180,8 @@ jobs:
           for f in LoopEquality/*.lean; do m=$(echo "${f%.lean}" | tr / .); echo "== $m"; lake build "$m"; done
           lake build
       - name: Run the toolchain's lake comparator
+        # This entry's kernel declarations stay near 1 GB each, so con-ron runs with one job per runner core (4);
+        # with one job the three kernels do not finish within the 360-minute job limit.
         env:
-          CON_RON_JOBS: "1"
+          CON_RON_JOBS: "4"
         run: ./scripts/verify-comparator.sh
