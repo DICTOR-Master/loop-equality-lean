@@ -8,7 +8,7 @@ project:
     On the tetrahedral bond network of any close-packed stacking (diamond,
     lonsdaleite, every polytype, and every aperiodic stacking), every site has
     the same number of closed non-backtracking loops of each length m, and this
-    number is an explicit integer loopCount m (0 for odd m; 24, 48, 480, 3432,
+    number is an explicit integer loopCount m (0 for m = 3, 4, 5, 7; 24, 48, 480, 3432,
     ... for m = 6, 8, 10, 12, ...), computed from the closed-walk counts (Domb
     numbers, in Bala's chain form) by the non-backtracking recursion of
     Hashimoto and Bass. The development also proves the closed-walk equality at
@@ -30,7 +30,7 @@ project:
     Theorem 5 (b) at lengths 18 and 20 of DICTO's paper #102. It also proves
     Bala's identity between the chain form of the closed walks and Domb's closed
     form for every n, and that the cut-and-project and substitution forms of the
-    Fibonacci word agree at every position.
+    Fibonacci word agree at every position k >= 0.
   authors:
     - "DICTO"
   license: "Apache-2.0"
@@ -205,7 +205,7 @@ status:
     stacking; law terms 12, 30, 42, 24 and 30, 114, 204, 12); Bala's identity
     between the chain form and Domb's closed form for every n
     (chainWalks_eq_domb, closedWalks_domb); the equality of the cut-and-project
-    and substitution forms of the Fibonacci word at every position
+    and substitution forms of the Fibonacci word at every position k >= 0
     (isH_eq_word_all, isH_eq_word_every).
     Not formalised: diamond's polygon numbers themselves (349236 at length 18 is
     Guttmann and Jensen's count; 2362200 at length 20); the identity of loopCount with #102's Ihara-Bass series for
@@ -293,7 +293,7 @@ alignment:
       module: "Challenge"
       status: "proved"
       note: "loopCount is the Hashimoto-Bass recursion applied to the closed walks; values in loopCount_values and loopCount_values_34."
-    - source: "#102 values t_m for m = 3..34"
+    - source: "#102 values t_m for m = 3 to 8 and the even m from 10 to 34"
       lean: "DictoLoopEquality.loopCount_values_34"
       module: "Challenge"
       status: "proved"

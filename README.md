@@ -19,24 +19,25 @@ them. Then:
   number of closed non-backtracking loops of length m equals the number at a
   site of diamond, for every m.
 * **Explicit count** (`loop_count_eq`). That number is `loopCount m`, an
-  explicit computable integer: 0 for odd m, and 24, 48, 480, 3432, 25704, …,
-  27416593190640 for m = 6, 8, …, 34 (`loopCount_values`, `loopCount_values_34`).
+  explicit computable integer: 0 for m = 3, 4, 5, 7, and 24, 48, 480, 3432, 25704, …,
+  27416593190640 for m = 6, 8, …, 34 (`loopCount_values`, `loopCount_values_34`;
+  that it is 0 for every odd m is not a compared statement).
 * **Closed walks** (`W_closed`, with `bond_iff`). At every atom of every stacking
   the closed walks of length 2n number Σ_a C(n,a)² H(a), with H(a) the
   honeycomb closed-walk numbers: the Domb numbers 1, 4, 28, 256, 2716, …
   (Bala's identity between this chain form and Domb's closed form, for every n:
   `chainWalks_eq_domb`, `closedWalks_domb`; `closedWalks_domb_small` is the
   kernel check for n < 10).
-* **Local loop formula** (`Graph.loops_ncard_eq_FD`). In any graph, finite or
+* **Local loop formula** (`Graph.loops_ncard_eq_FD`). In any symmetric loopless graph, finite or
   infinite, in which every vertex has q + 1 neighbours and the same closed-walk
-  counts, the closed non-backtracking loops at a vertex are an explicit integer
-  combination of those counts.
+  counts, the closed non-backtracking loops of length m ≥ 3 at a vertex are
+  finitely many, and their number is an explicit integer combination of those counts.
 * **Fibonacci stacking** (`fibonacci_isStacking`, `fibonacci_layer_type`,
   `isH_eq_word`, `fibonacci_not_periodic`, `fibonacci_loop_equality`). The
   stacking whose hexagonal layers follow the Fibonacci word is an aperiodic
   close-packed stacking, and the Loop Equality holds on it with the same count.
   The letters, defined by the cut-and-project form, are those of the
-  substitution c ↦ ch, h ↦ c at every position (`isH_eq_word_all`,
+  substitution c ↦ ch, h ↦ c at every position k ≥ 0 (`isH_eq_word_all`,
   `isH_eq_word_every`, with `fibWord_length`: `fibWord n` has F(n+2) letters; `isH_eq_word` is the
   kernel check at positions < 100).
 * **Polygons crossing each bilayer at most twice: Corollary A of #102**
@@ -332,7 +333,10 @@ What the entry adds is the explicit per-site statement for every close-packed
 stacking, the explicit count, and a complete machine-checked proof. The
 Fibonacci stacking and its aperiodicity are classical; only the loop statement
 on it is new, as an instance of the main theorem. We know of no earlier Lean
-formalisation of these statements.
+formalisation of these statements. Related Palomar entry:
+PALOMAR-2026-12-04-000047 (DICTO, heptahedron-diamond-stackings-lean), on the same
+close-packed stackings; it cites the Loop Equality for a contrast with its
+Proposition 4. No definition, theorem or code is shared with it.
 
 Research context: polytypes and stacking disorder in close-packed materials,
 spin ice and the residual entropy of ice polytypes (Isaev–McKay–Zhang 2024;
