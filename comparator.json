@@ -21,6 +21,7 @@
     "DictoLoopEquality.isH_eq_word",
     "DictoLoopEquality.isH_eq_word_all",
     "DictoLoopEquality.isH_eq_word_every",
+    "DictoLoopEquality.fibWord_length",
     "DictoLoopEquality.fibonacci_not_periodic",
     "DictoLoopEquality.fibonacci_loop_equality",
     "DictoLoopEquality.corollaryA1",

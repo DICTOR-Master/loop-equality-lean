@@ -183,7 +183,11 @@ sources:
     relationship: "background"
     note: "The c/h layer notation used for the Fibonacci stacking."
 
-related_formalizations: []
+related_formalizations:
+  - id: "PALOMAR-2026-12-04-000047"
+    relationship: "other"
+    note: "DICTO's entry heptahedron-diamond-stackings-lean, on the same close-packed stackings; it cites the Loop Equality (#102) for the contrast with its Proposition 4 (the contact-network walk counts depend on the stacking)."
+
 
 status:
   scope: >-
@@ -260,7 +264,7 @@ review:
     - "none"
   notes: >-
     The statement file was compared with #102 Theorem 1 and its Proposition
-    (correspondence table in README.md). Positive and negative controls: the
+    (correspondence table in README.md). Positive and negative controls (the negative ones run during development, not part of this repository): the
     fifteen listed values are proved by kernel evaluation and a deliberately
     wrong value (loopCount 24 = 750276793) is rejected; changing one coefficient
     of the law term at length 18 (42 -> 41) or 20 (204 -> 203) in the statement
@@ -323,7 +327,7 @@ alignment:
       lean: "DictoLoopEquality.isH_eq_word_all"
       module: "Challenge"
       status: "proved"
-      note: "Every n and every position of fibWord n; isH_eq_word_every states it at every position k with fibWord (k + 1); isH_eq_word is the kernel check at positions < 100."
+      note: "Every n and every position of fibWord n; isH_eq_word_every states it at every position k with fibWord (k + 1), which has F(k+3) > k letters by fibWord_length; isH_eq_word is the kernel check at positions < 100."
 
 acknowledgements: >-
   Mathlib and the Lean FRO toolchain; the Palomar template. Mathematical

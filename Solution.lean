@@ -291,7 +291,9 @@ theorem closedWalks_domb_small : ∀ n < 10, closedWalks (2 * n) = domb n := by
 
 /-- **Bala's identity** (Peter Bala's comment on OEIS A002895: the Domb numbers
 are the row sums of the cube of the triangle `C(n, k)²`): the chain form equals
-Domb's closed form, for every `n`. -/
+Domb's closed form, for every `n`. Here `honeycomb a` is the double sum above; that it equals the row sum
+`Σ_k C(a, k)² C(2k, k)` of the square of the triangle is the library lemma
+`honeycomb_eq` (a step of the proof, not compared). -/
 theorem chainWalks_eq_domb (n : ℕ) : chainWalks n = domb n := by
   exact LoopEqualityProof.chainWalks_eq_domb n
 
@@ -378,9 +380,14 @@ theorem isH_eq_word_all (n k : ℕ) (hk : k < (fibWord n).length) :
   exact LoopEqualityProof.isH_eq_word_all n k hk
 
 /-- At every position `k`, the cut-and-project letter is the letter of the
-substitution word `fibWord (k + 1)`, which has more than `k` letters. -/
+substitution word `fibWord (k + 1)`, which has more than `k` letters (`fibWord_length`: `fibWord n` has `F(n+2)`
+letters, and `F(k+3) > k`). -/
 theorem isH_eq_word_every (k : ℕ) : IsH k ↔ (fibWord (k + 1)).getD k false = true := by
   exact LoopEqualityProof.isH_eq_word_every k
+
+/-- **Length of the substitution word**: `fibWord n` has `F(n+2)` letters. -/
+theorem fibWord_length (n : ℕ) : (fibWord n).length = Nat.fib (n + 2) := by
+  exact LoopEqualityProof.fibWord_length n
 
 /-- **The Fibonacci stacking is not periodic.** -/
 theorem fibonacci_not_periodic (p : ℤ) (hp : p ≠ 0) : ¬ ∀ k, fibonacci (k + p) = fibonacci k := by

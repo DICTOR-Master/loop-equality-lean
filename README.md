@@ -37,7 +37,8 @@ them. Then:
   close-packed stacking, and the Loop Equality holds on it with the same count.
   The letters, defined by the cut-and-project form, are those of the
   substitution c ↦ ch, h ↦ c at every position (`isH_eq_word_all`,
-  `isH_eq_word_every`; `isH_eq_word` is the kernel check at positions < 100).
+  `isH_eq_word_every`, with `fibWord_length`: `fibWord n` has F(n+2) letters; `isH_eq_word` is the
+  kernel check at positions < 100).
 * **Polygons crossing each bilayer at most twice: Corollary A of #102**
   (`corollaryA1`, `corollaryA_everySite`, `polysAtMostTwice_finite`,
   `polysAtMostTwice_diamond_six_pos`). Polygons are minimal nonempty sets of bonds
@@ -76,7 +77,7 @@ and the count is proved at every single site, not on average.
 ## Files
 
 - `Challenge.lean`: the statement surface (definitions and statements, every
-  proof `sorry`), 34 compared theorems; read this first.
+  proof `sorry`), 35 compared theorems; read this first.
 - `Solution.lean`: the same definitions and statements with proofs. Each proof
   transfers a theorem of the proof library (namespace `LoopEqualityProof`, whose
   definitions are copies of the Challenge's) by definitional unfolding, with
@@ -99,7 +100,7 @@ and the count is proved at every single site, not on average.
   Pairing14, Fourteen, FourPoint, Meet, Path, Enum, PathPairs, ArcCounts,
   Matching, Mt, Regroup, Sixteen, Weighted, ShapeVal, ArcLen, Height,
   LetterLocal, Complete16, Final16, Split16, Data16, Law16).
-- `comparator.json`: the 34 compared theorems and the permitted axioms.
+- `comparator.json`: the 35 compared theorems and the permitted axioms.
 - `formalization.yaml`: metadata (v0.4).
 
 ## Proof account
@@ -278,7 +279,7 @@ outside `Challenge.lean`; `#print axioms` gives only `propext`,
 | Proposition: Bala's identity (chain form = Domb's closed form) | `chainWalks_eq_domb`, `closedWalks_domb` (every n), `closedWalks_domb_small` (kernel check, n < 10) |
 | Lemma 3 | `Graph.transfer`; summed: `Graph.loops_ncard_eq_FD` |
 | Fibonacci stacking (#102 checks) | `fibonacci`, `fibonacci_*`, `isH_eq_word` (kernel check, positions < 100) |
-| cut-and-project = substitution form of the Fibonacci word | `isH_eq_word_all`, `isH_eq_word_every` (every position) |
+| cut-and-project = substitution form of the Fibonacci word | `isH_eq_word_all`, `isH_eq_word_every` (every position), `fibWord_length` |
 | Lemmas 1, 2 (one flip is one twist); Theorem A for polygons crossing a bilayer at most twice; Corollary A (every stacking) | `IsPolygon`, `IsAbove`, `Crosses`, `crossings`, `polysAtMostTwice`, `corollaryA1` (library: `flip_is_twist`, `halfturn_two_points`, `surgery_polygon`, `bijOn_two_crossings`, `ncard_polysA1_flip`, `polysA1_local`) |
 | Corollary A at every site, finite, not empty | `corollaryA_everySite`, `polysAtMostTwice_finite`, `polysAtMostTwice_diamond_six_pos` |
 | Corollary A for each crossing profile | `polysWithProfile`, `corollaryA_profile`, `profileFrom`, `corollaryA_everySite_profile` |
