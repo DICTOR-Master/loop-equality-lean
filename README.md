@@ -1,5 +1,7 @@
 # The Loop Equality in Lean
 
+[![Palomar](https://data.palomar-registry.org/badges/PALOMAR-2026-11-28-000087.svg)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-28-000087)
+
 A Lean 4 / Mathlib formalisation of **Theorem 1 of DICTO's paper #102**,
 *Every Site Hears the Same: the Loop Equality Is a Theorem* (Zenodo 2026,
 [doi:10.5281/zenodo.24127070](https://doi.org/10.5281/zenodo.24127070)),
